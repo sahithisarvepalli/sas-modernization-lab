@@ -1,0 +1,16 @@
+# Progress Log
+
+What was built, when, and what it taught. Newest first. One entry per merged change that adds
+or fixes something real. Entries describe this repo only.
+
+| Date | Change | What it shows | Lesson |
+| --- | --- | --- | --- |
+| 2026-12 | SAS field guide in `study/`; doc templates; doc path fixes | Ten revision topics tied to pipeline code; build briefs with acceptance criteria | A review of the repo against its own docs found stale paths, a missing notebook, and open-code `%IF` without `%DO` |
+| 2026-07 | ACA pipeline stages 00 to 04; `sas_code/` layout | BRONZE to GOLD layering; hash lookups, arrays, `LAST.` dedup; `INTCK`/`INTNX`; ODS Excel and PDF | Keeping SAS and Python in separate trees made CI checks simpler |
+| 2026-07 | Dev container, CI, SAS static checker, saspy and Viya REST helpers | Repeatable environment; automated checks on every PR | Static checks catch structure and header issues, not SAS logic; no SAS runtime in CI |
+
+## How to Add an Entry
+
+When a build exercise is merged, add a row: the month, what was built, what it demonstrates,
+and one honest lesson (what broke, what you would do differently). No metrics you did not
+measure in this repo.

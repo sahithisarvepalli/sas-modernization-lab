@@ -27,7 +27,25 @@ REQUIRED_PATHS = [
     # Python interop layer (src/ is Python-only)
     "src/python/interop_entry.py",
     "config/.env.example",
+    # Study guide and doc templates
+    "study/README.md",
+    "study/production_notes/production_readiness.md",
+    "study/debug_drills/drills.md",
+    "study/debug_drills/answers.md",
+    "docs/templates/technical_spec.md",
+    "docs/templates/test_plan.md",
+    "docs/PROGRESS_LOG.md",
 ]
+
+REVISION_TOPICS = 10
+BUILD_EXERCISES = 8
+
+
+def test_study_guide_is_complete() -> None:
+    revision = sorted(Path("study/revision").glob("[0-9][0-9]_*.md"))
+    exercises = sorted(Path("study/exercises").glob("build_[0-9]_*.md"))
+    assert len(revision) == REVISION_TOPICS, [p.name for p in revision]
+    assert len(exercises) == BUILD_EXERCISES, [p.name for p in exercises]
 
 
 def test_required_paths_exist() -> None:

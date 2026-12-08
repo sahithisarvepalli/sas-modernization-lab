@@ -23,6 +23,25 @@ Primary example: ACA Healthcare Payer analytics pipeline.
 
 Reusable SAS examples live under `sas_code/macros/` and `sas_code/modules/`.
 
+## What Is Built
+
+| Area | Status |
+| --- | --- |
+| Pipeline stages 00 to 04 | Built |
+| Stage 00 macros: `%AUDIT_LOG`, `%ASSERT_ROWCOUNT`, `%CHECK_NULLS`, `%PROFILE_DATASET` | Built ([production readiness notes](study/production_notes/production_readiness.md)) |
+| `sas_code/macros/` logging and validation helpers | Built (overlap with stage 00 is [Build 3](study/exercises/build_3_validation_macro.md)) |
+| Modules A, B, C | Stubs ([Build 4 to 6](docs/ROADMAP.md)) |
+| saspy and Viya REST helpers in `src/python/` | Built, not tested against a live SAS server |
+| Execution notebook | Planned, not in the repo yet |
+| Tests | Structure and Python smoke tests only; no test runs SAS code yet |
+
+## Study Guide
+
+[`study/`](study/README.md) is a SAS field guide built on this repo: ten topic pages, debug
+drills, eight build exercises, and production readiness notes. Each topic page points at the
+pipeline code where the technique is used. Useful for revising SAS Base and Macros or preparing
+for SAS programming interviews. What changed and when is in [`docs/PROGRESS_LOG.md`](docs/PROGRESS_LOG.md).
+
 ## Repository Layout
 
 ```text
@@ -33,7 +52,7 @@ sas-modernization-lab/
 │   ├── raw/
 │   └── processed/
 ├── docs/
-├── notebooks/
+│   └── templates/
 ├── pipelines/
 ├── sas_code/
 │   ├── 00_config_and_macros.sas
@@ -44,6 +63,11 @@ sas-modernization-lab/
 │   ├── macros/
 │   └── modules/
 ├── scripts/
+├── study/
+│   ├── revision/
+│   ├── debug_drills/
+│   ├── exercises/
+│   └── production_notes/
 ├── src/
 │   └── python/
 ├── tests/
@@ -101,12 +125,24 @@ sas.endsas()
 
 ## Running The Pipeline
 
-Open `notebooks/saspy_execution.ipynb` and run cells in order. The notebook:
+Run the stages in order from a SAS session (SAS Studio, SAS 9.4, or Viya), or submit them
+through `saspy`:
 
-- connects to SAS through `saspy`
-- runs stages 01 to 04
-- previews Bronze, Silver, and Gold datasets in pandas
-- writes ODS outputs to `data/processed/reports/`
+```python
+import saspy
+
+sas = saspy.SASsession(cfgfile='saspy_config.py', cfgname='stdio_local')
+for stage in ['01_data_ingestion', '02_data_cleaning',
+              '03_aca_business_logic', '04_ods_reporting']:
+    result = sas.submit(open(f'sas_code/{stage}.sas').read())
+    print(result['LOG'][-2000:])
+sas.endsas()
+```
+
+Each stage `%include`s stage 00 itself. Both stage 00 and those `%include` lines assume the repo
+sits at `/workspaces/sas-modernization-lab` (the dev container path); making that configurable is
+[Build 1](study/exercises/build_1_project_root.md). This snippet has not been run against a live SAS
+session from this repo. ODS outputs land in `data/processed/reports/`. A notebook version is planned but not in the repo yet.
 
 Useful commands:
 
