@@ -2,7 +2,7 @@
 Purpose: Bootstrap advanced SAS core patterns for shared module A examples.
 Inputs: Source data assigned by the calling environment.
 Outputs: Logged execution flow and placeholder transformed datasets.
-Usage: %include "src/macros/logging.sas"; %include "src/macros/validation.sas"; %include "src/sas/module_a_advanced_core/main.sas";
+Usage: %include "sas_code/modules/module_a_advanced_core/main.sas";
 */
 %include "sas_code/macros/logging.sas";
 %include "sas_code/macros/validation.sas";

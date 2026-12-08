@@ -10,8 +10,8 @@ environments while keeping the open-source toolchain self-contained.
 │                  VS Code Dev Container                   │
 │  ┌─────────────┐  ┌───────────────┐  ┌───────────────┐  │
 │  │  SAS files  │  │ SASPy (IOM /  │  │  SAS Viya     │  │
-│  │  src/sas/   │  │ HTTP bridge)  │  │  python-swat  │  │
-│  │  src/macros/│  │               │  │  REST client  │  │
+│  │  sas_code/  │  │ HTTP bridge)  │  │  python-swat  │  │
+│  │             │  │               │  │  REST client  │  │
 │  └─────────────┘  └───────┬───────┘  └───────┬───────┘  │
 └──────────────────────────┬┴──────────────────┴──────────┘
                            │                   │
@@ -35,9 +35,11 @@ See `config/sascfg_personal.py.example` for the full template.
 
 ## Source layout
 
-- `src/sas/` — SAS module programs; one subdirectory per module, each with
-  a `main.sas` and a required header block
-- `src/macros/` — shared SAS macros (logging, dataset validation); included
+- `sas_code/00_*.sas` to `sas_code/04_*.sas` — the ACA pipeline stages
+  (BRONZE → SILVER → GOLD → REPORTS)
+- `sas_code/modules/` — SAS module programs; one subdirectory per module, each
+  with a `main.sas` and a required header block
+- `sas_code/macros/` — shared SAS macros (logging, dataset validation); included
   by modules via `%include`
 - `src/python/` — Python interop layer:
   - `saspy_session.py` — context manager for SASPy sessions
