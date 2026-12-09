@@ -43,7 +43,6 @@ silently. Rename or drop them.
 ## References
 
 - [SAS-Tutorials Base Certification guide](https://github.com/sahithisarvepalli/SAS-Tutorials/blob/HEAD/Base_Certification_Resource_Guide.md), "Combine SAS Data Sets"
-- [my-learning-hub `sas/data_cleaning.md`](https://github.com/sahithisarvepalli/my-learning-hub/blob/HEAD/sas/data_cleaning.md), section 10 (merge to pandas)
 
 ## Still Shaky
 
