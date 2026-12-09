@@ -42,7 +42,6 @@ These are forks of other people's work, linked rather than copied:
 - [sas-code-examples](https://github.com/sahithisarvepalli/sas-code-examples) (fork of sassoftware, Apache 2.0): short examples by syntax
 - [SAS-Tutorials](https://github.com/sahithisarvepalli/SAS-Tutorials) (fork of statgeek, GPL 2.0): macro conversion tutorial, Base certification links
 - [SAS-in-Practice](https://github.com/sahithisarvepalli/SAS-in-Practice) (fork of Packt, MIT): course code, Section 7 covers errors and debugging
-- [my-learning-hub](https://github.com/sahithisarvepalli/my-learning-hub): SAS to pandas and SQL notes
 
 ## Honest Limits
 

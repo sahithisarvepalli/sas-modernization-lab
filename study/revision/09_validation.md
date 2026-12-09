@@ -42,8 +42,6 @@ makes everything look different.
 - Built: `%ASSERT_ROWCOUNT`, `%CHECK_NULLS`, and the reference checks in stage 02.
 - Not built: any `PROC COMPARE` or double-programming check. The restatement path in
   [Build 7](../exercises/build_7_restatement.md) is the place to add one.
-- [my-learning-hub `sql/queries.md`](https://github.com/sahithisarvepalli/my-learning-hub/blob/HEAD/sql/queries.md),
-  section 6, lists data-quality checks you could port to `PROC SQL`.
 
 ## Interview Questions
 

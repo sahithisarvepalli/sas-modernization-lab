@@ -16,8 +16,7 @@ handoff and an audit trail at each boundary.
   On Viya, `python-swat` talks to CAS, and REST APIs manage jobs and files.
 - **SAS to Python mapping** for migration work: DATA step to pandas, `PROC SQL` to SQL via
   SQLAlchemy, `PROC SORT NODUPKEY` to `drop_duplicates(subset=...)`, macros to functions.
-  See [my-learning-hub `sas/data_cleaning.md`](https://github.com/sahithisarvepalli/my-learning-hub/blob/HEAD/sas/data_cleaning.md)
-  and [`sas-to-python-project-ideas/concept_1.md`](https://github.com/sahithisarvepalli/sas-to-python-project-ideas/blob/HEAD/concept_1.md).
+  See [`sas-to-python-project-ideas/concept_1.md`](https://github.com/sahithisarvepalli/sas-to-python-project-ideas/blob/HEAD/concept_1.md).
 - **Parity check:** after migrating, compare SAS and Python outputs on the same input
   (topic 09). Without it, "migrated" is just a claim.
 

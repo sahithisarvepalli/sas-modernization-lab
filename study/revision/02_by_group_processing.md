@@ -30,9 +30,8 @@ run;
 
 ## The Trap
 
-`NODUPRECS` is not "dedup by key". In
-[my-learning-hub `sas/data_cleaning.md`](https://github.com/sahithisarvepalli/my-learning-hub/blob/HEAD/sas/data_cleaning.md),
-`proc sort noduprecs; by claim_id;` is mapped to `drop_duplicates(subset=['claim_id'])`. The
+`NODUPRECS` is not "dedup by key". A common mistake is to map
+`proc sort noduprecs; by claim_id;` to `drop_duplicates(subset=['claim_id'])`. The
 pandas call matches `NODUPKEY`; `NODUPRECS` matches `drop_duplicates()` on all columns (and
 only for adjacent rows).
 

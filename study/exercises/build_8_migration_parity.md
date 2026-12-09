@@ -9,8 +9,7 @@ small healthcare flow in SAS, rebuild it in Python, and prove the outputs match.
 ## Hints
 
 1. Pick a flow you can explain: for example, stage 02 cleaning of `plan_enrollments.csv`.
-2. Map each SAS step to pandas using
-   [my-learning-hub `sas/data_cleaning.md`](https://github.com/sahithisarvepalli/my-learning-hub/blob/HEAD/sas/data_cleaning.md).
+2. Map each SAS step to its pandas equivalent.
    Watch the `NODUPRECS` vs. `NODUPKEY` mapping ([topic 02](../revision/02_by_group_processing.md)).
 3. Parity: export both outputs to CSV with the same sort and column order, then compare in Python
    (`pandas.testing.assert_frame_equal`) or in SAS (`PROC COMPARE`).
