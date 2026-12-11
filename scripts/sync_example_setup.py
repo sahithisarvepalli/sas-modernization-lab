@@ -12,7 +12,9 @@ from pathlib import Path
 
 EXAMPLES_DIR = Path("study/examples")
 SETUP_FILE = EXAMPLES_DIR / "_setup.sas"
-BLOCK_PATTERN = re.compile(r"^/\* ---- SETUP BEGIN\b.*?^/\* ---- SETUP END ---- \*/$", re.DOTALL | re.MULTILINE)
+BLOCK_PATTERN = re.compile(
+    r"^/\* ---- SETUP BEGIN\b.*?^/\* ---- SETUP END ---- \*/$", re.DOTALL | re.MULTILINE
+)
 
 
 def master_block() -> str:
