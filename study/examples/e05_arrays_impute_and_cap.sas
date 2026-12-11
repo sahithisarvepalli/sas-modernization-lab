@@ -148,12 +148,16 @@ data work.e05_hours;
   /* Monthly cap = days in month x 16 hours (2025 calendar). _TEMPORARY_
      keeps it in memory only: no cap1-cap12 columns in the output, and the
      values stay put from row to row without a RETAIN. */
+  /* REMEMBER: _TEMPORARY_ arrays are not written out and are retained
+     automatically. Use them for lookup constants indexed by position. */
   array cap{12} _temporary_ (496 448 496 480 496 480 496 496 480 496 480 496);
 
   n_negative = 0;
   n_capped   = 0;
   n_imputed  = 0;
 
+  /* REMEMBER: Loop with  do i = 1 to dim(arr);  never a hard-coded upper
+     bound. Going past the end is "ERROR: Array subscript out of range". */
   /* Pass 1: remove impossible values. DIM() keeps the loop right if the
      array ever changes size. */
   do m = 1 to dim(hrs);
@@ -167,6 +171,8 @@ data work.e05_hours;
     end;
   end;
 
+  /* REMEMBER: Clean bad values before you compute a fill value from the
+     same data, or the bad values leak into every filled cell. */
   /* Pass 2: impute. The mean is taken after pass 1, so a -8 or a 900
      cannot pull it. MEAN(OF hrs{*}) skips missing months. */
   emp_mean = mean(of hrs{*});

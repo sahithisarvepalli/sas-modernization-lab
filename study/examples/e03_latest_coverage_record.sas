@@ -138,6 +138,8 @@ run;
    rec_seq is the tie-break. Without it, which of M200's two 2025-01-01
    rows is "latest" depends on feed order (see WHAT BREAKS IT).
    ========================================================================== */
+/* REMEMBER: "Latest" needs an explicit tie-breaker (load sequence or
+   timestamp) in the sort keys. Without one, the answer depends on feed order. */
 proc sort data=work.e03_cov_raw out=work.e03_sorted_a;
   where not missing(member_id);
   by member_id cov_start rec_seq;
@@ -160,6 +162,8 @@ proc sort data=work.e03_cov_raw out=work.e03_sorted_b;
   by member_id descending cov_start descending rec_seq;
 run;
 
+/* REMEMBER: NODUPKEY keeps the FIRST row per BY key (EQUALS is the
+   default). Sort so the row you want comes first. DUPOUT= keeps the rest. */
 proc sort data=work.e03_sorted_b out=work.e03_latest_b
           nodupkey dupout=work.e03_dropped_b;
   by member_id;
@@ -179,6 +183,8 @@ run;
    2024-07 HDHP, 2024-07 HDHP, 2025-01 HMO, 2024-07 HDHP.
    The second row matches the first and goes; the fourth does not match the
    third, so it stays even though it is a duplicate. */
+/* REMEMBER: NODUPRECS only removes a row identical to the row just
+   written. Non-adjacent duplicates survive. Sort BY _ALL_ to be safe. */
 proc sort data=work.e03_cov_norec out=work.e03_dr_by_key noduprecs;
   by member_id;
 run;

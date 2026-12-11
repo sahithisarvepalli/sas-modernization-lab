@@ -142,6 +142,9 @@ proc sort data=work.e10_feed out=work.e10_feed_sorted;
 run;
 
 /* Each table on the DATA statement gets its own KEEP/DROP. */
+/* REMEMBER: Any explicit OUTPUT turns off the implicit one. Dataset
+   options on the DATA statement give each output its own columns; a KEEP or
+   DROP statement applies to all of them. */
 data work.e10_valid  (drop=reject_reason all_reasons)
      work.e10_reject;
   set work.e10_feed_sorted;
@@ -155,6 +158,8 @@ data work.e10_valid  (drop=reject_reason all_reasons)
   /* SELECT stops at the first true WHEN, so the order is the priority of
      the reasons. OTHERWISE is required: without it, a row that matches no
      WHEN stops the step with an ERROR. */
+  /* REMEMBER: SELECT runs the FIRST true WHEN only. Without OTHERWISE, a
+     row that matches no WHEN stops the step with an ERROR. */
   select;
     when (missing(member_id))                   reject_reason = 'Missing member_id';
     when (not first.member_id)                  reject_reason = 'Duplicate member_id';
@@ -198,6 +203,8 @@ title;
 
 /* Reconcile: rows in = valid + reject. NOBS= is filled at compile time, so
    IF 0 THEN SET reads no data, and STOP ends the step after one loop. */
+/* REMEMBER: Reconcile every split: rows in = rows out across all
+   outputs. NOBS= is known at compile time, so no data is read. */
 data _null_;
   if 0 then set work.e10_feed  (keep=rec_seq) nobs=n_in;
   if 0 then set work.e10_valid (keep=rec_seq) nobs=n_valid;

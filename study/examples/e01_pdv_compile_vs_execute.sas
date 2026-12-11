@@ -138,6 +138,8 @@ run;
    2. The technique
    2a. Compile time only: IF 0 THEN SET
    ========================================================================== */
+/* REMEMBER: IF 0 THEN SET reads the table's structure at compile time
+   and never reads a row. Use it to get columns, attributes or NOBS= for free. */
 data work.e01_shell;
   /* IF 0 is never true, so SET never reads a row. The compiler still reads
      the descriptor of E01_ELIG_RAW, so every column and attribute lands in
@@ -156,6 +158,9 @@ run;
 /* ==========================================================================
    2b. Execution: what is in the PDV at the top and bottom of each loop
    ========================================================================== */
+/* REMEMBER: At the top of each loop, variables from SET/MERGE keep the
+   last row's values; variables created by assignment or INPUT are reset to
+   missing. RETAIN on a SET variable is pointless: the next SET overwrites it. */
 data work.e01_trace;
   /* Top of the loop. Columns read by SET still hold the PREVIOUS row,
      because SAS does not reset them. ft_flag is made by an assignment, so
@@ -181,6 +186,9 @@ run;
 /* ==========================================================================
    2c. _N_ counts loops, not output rows
    ========================================================================== */
+/* REMEMBER: _N_ counts DATA step loops, not output rows. WHERE filters
+   before the PDV (fewer loops); a subsetting IF filters after (every row
+   still loops). */
 data work.e01_ft_if;
   set work.e01_elig_raw;
   /* Subsetting IF: every row still enters the PDV and still bumps _N_.
@@ -234,6 +242,9 @@ quit;
 /* ==========================================================================
    4. WHAT BREAKS IT
    The first mention of a variable fixes its type and length at compile
+   REMEMBER: The first mention of a variable fixes its type and length at
+   compile time. Put LENGTH before any assignment to a new character variable.
+
    time. Below, hours_band first appears with 'FT' (2 characters), so 'PART'
    is stored as 'PA'.
 

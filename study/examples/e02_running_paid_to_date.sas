@@ -136,6 +136,8 @@ run;
    ========================================================================== */
 /* BY needs sorted input. Sort by date inside claimant too, or "running"
    means "in whatever order the feed arrived". */
+/* REMEMBER: BY needs data sorted (or indexed) on the BY variables. Reset
+   accumulators on FIRST., output totals on LAST. */
 proc sort data=work.e02_claims_raw out=work.e02_claims_sorted;
   by claimant_id paid_dt;
 run;
@@ -153,6 +155,8 @@ data work.e02_ptd (keep=claimant_id paid_dt paid_amt ptd ptd_retain n_pay suspec
     ptd   = 0;
     n_pay = 0;
   end;
+  /* REMEMBER: The sum statement  var + expr;  implies RETAIN, starts at 0
+     and treats missing as 0.  var = var + expr;  does none of that. */
   ptd + paid_amt;
   n_pay + 1;
 
@@ -201,6 +205,8 @@ proc sql;
   order by claimant_id;
 quit;
 
+/* REMEMBER: A silent wrong total (missing FIRST. reset) gives a clean
+   log. Only an independent reconciliation catches it. */
 proc compare base=work.e02_sql_final compare=work.e02_ptd_final
              method=absolute criterion=0.005;
   id claimant_id;

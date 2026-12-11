@@ -132,6 +132,9 @@ run;
    2a. Check keys first. A duplicate employee becomes a duplicate
    employee-month in the long table, and the transpose back then fails.
    ========================================================================== */
+/* REMEMBER: Check the key is unique before PROC TRANSPOSE. Long to wide
+   with a repeated ID value in a BY group is an ERROR; wide to long with a
+   repeated BY group silently makes COL2, COL3. */
 proc sort data=work.e06_wide_raw out=work.e06_wide nodupkey dupout=work.e06_wide_dups;
   where not missing(emp_id);
   by emp_id;
@@ -191,6 +194,9 @@ run;
    The ARRAY comes first, so hrs1-hrs12 sit before emp_id in the column
    order; PROC COMPARE does not care about order.
    -------------------------------------------------------------------------- */
+/* REMEMBER: DO UNTIL(LAST.key) around SET reads one whole group per
+   DATA step loop, so the implicit OUTPUT writes one row per group and
+   assigned variables reset between groups. */
 data work.e06_wide_a;
   array h{12} hrs1-hrs12;
   do until (last.emp_id);

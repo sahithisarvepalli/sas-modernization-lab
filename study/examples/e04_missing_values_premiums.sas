@@ -140,6 +140,8 @@ data work.e04_prem;
   length plan_cd_fix $4;
 
   /* + gives missing if any term is missing, and writes the NOTE. */
+  /* REMEMBER: Operators (+ - * /) propagate missing; SUM(), MEAN(), N()
+     skip it. SUM(0, ...) turns "nothing" into 0. */
   q_total_plus = prem_m1 + prem_m2 + prem_m3;
 
   /* SUM() skips missing terms; it is missing only when every term is. */
@@ -162,11 +164,15 @@ data work.e04_prem;
 
   /* "= ." matches only the ordinary missing value, not .W. MISSING()
      matches every missing value of either type. */
+  /* REMEMBER: Use MISSING(x): it works for character and numeric and
+     catches special missing values (.A-.Z, ._) that "= ." misses. */
   m1_is_dot  = (prem_m1 = .);
   m1_missing = missing(prem_m1);
   m1_waived  = (prem_m1 = .W);
 
   /* Missing sorts below every number, so "< 100" is true for missing. */
+  /* REMEMBER: Missing sorts below every number. Any "<" or "<=" test
+     needs  not missing(x) and  in front of it, in IF, WHERE and SQL alike. */
   low_naive = (prem_m1 < 100);
   low_safe  = (not missing(prem_m1) and prem_m1 < 100);
 

@@ -60,6 +60,15 @@ Once an example runs clean, change it and predict the log before you submit:
 6. MY REAL-WORK LINK: one line for you to fill in
 ```
 
+Points worth memorising for interviews are marked `REMEMBER:` in a comment next to the code
+they explain. To revise just those, search the folder:
+
+```sh
+grep -n "REMEMBER:" study/examples/*.sas
+```
+
+In SAS Studio, use **Edit > Find** on `REMEMBER:` inside an open example.
+
 ## Index
 
 JD skills are from the Accenture Custom Software Engineer JD (SAS Base & Macros).

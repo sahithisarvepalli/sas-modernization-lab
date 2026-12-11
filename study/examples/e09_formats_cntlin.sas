@@ -152,6 +152,8 @@ run;
    A repeated start value makes PROC FORMAT fail, so dedupe first. NODUPKEY
    keeps the first row per key, so the current name wins.
    ========================================================================== */
+/* REMEMBER: A CNTLIN table needs FMTNAME, START, LABEL, TYPE, and START
+   must be unique per format. HLO='O' is the OTHER range. */
 proc sort data=work.e09_plan_ref out=work.e09_plan_ref_dedup nodupkey;
   by plan_cd;
 run;
@@ -185,6 +187,8 @@ run;
    LOW does not include missing for numeric formats, so missing needs its
    own range. Ranges may not overlap; two ranges can share a label.
    -------------------------------------------------------------------------- */
+/* REMEMBER: In a numeric format, LOW does not include missing. Give
+   missing its own range ( . = 'Missing' ). */
 proc format;
   value ageband
     .          = 'Missing age'
@@ -215,6 +219,8 @@ run;
 data work.e09_decoded;
   set work.e09_members;
   length plan_desc $40 age_band $12;
+  /* REMEMBER: PUT always returns character. INPUT returns whatever the
+     informat makes. VALUE builds a format (for PUT), INVALUE an informat (for INPUT). */
   plan_desc = put(upcase(plan_cd), $plands.);
   age_band  = put(age, ageband.);
   tier_num  = input(tier, tiernum.);

@@ -110,6 +110,8 @@ footnote;
 
 /* ANYDTDTE. reads 03/04/1995 as March 4 or April 3 depending on DATESTYLE=.
    The default (LOCALE) follows the session locale, so set it explicitly. */
+/* REMEMBER: Set DATESTYLE= explicitly when using ANYDTDTE.; the default
+   follows the locale. In production, read each field with its exact informat. */
 options datestyle=mdy;
 
 %let E07_ASOF = 30JUN2025;   /* as-of date for age and tenure */
@@ -143,6 +145,8 @@ run;
    2. The technique
    2a. Discrete vs continuous on one pair of dates
    ========================================================================== */
+/* REMEMBER: INTCK default (discrete) counts boundaries crossed; 'C'
+   (continuous) counts whole intervals elapsed. Age and service = 'C'. */
 data _null_;
   /* Discrete counts month boundaries crossed: Jan 31 -> Feb 1 crosses one. */
   disc = intck('month', '31JAN2025'd, '01FEB2025'd);
@@ -161,6 +165,8 @@ data work.e07_dates;
   /* ?? stops INPUT from writing "Invalid argument" NOTEs and setting
      _ERROR_ for text that does not parse. The value is still missing, so
      the reject test below catches it. Only use ?? when you check after. */
+  /* REMEMBER: ?? hides the NOTE and leaves _ERROR_ at 0. Only use it when
+     the next lines test for "text present but value missing". */
   dob     = input(dob_txt,  ?? anydtdte12.);
   hire_dt = input(hire_txt, ?? anydtdte12.);
 
@@ -181,6 +187,8 @@ data work.e07_dates;
     cov_start       = intnx('month', hire_dt, 1, 'b');
     hire_month_end  = intnx('month', hire_dt, 0, 'e');
     /* 's' keeps the same day; 29 Feb 2024 + 1 year becomes 28 Feb 2025. */
+    /* REMEMBER: INTNX alignment: 'b' first day, 'e' last day, 's' same day
+       (clipped to month end, so 29 Feb -> 28 Feb). */
     anniv_1         = intnx('year', hire_dt, 1, 's');
   end;
 

@@ -136,10 +136,14 @@ data work.e08_roster;
   set work.e08_roster_raw;
   /* Declare lengths. Without this, PROPCASE takes its argument's length and
      CATX defaults to 200 characters. */
+  /* REMEMBER: Always declare LENGTH for derived character variables. CATX
+     and the CAT functions default to 200; PROPCASE/UPCASE take the argument's length. */
   length id_clean $14 first_clean last_clean $20 full_name $42;
 
   /* COMPRESS with no characters to remove and modifiers 'kad' means KEEP
      only alphabetic and digit characters: blanks and hyphens go. */
+  /* REMEMBER: COMPRESS modifiers: k = keep instead of remove; a = letters,
+     d = digits, s = whitespace, w = printable. 'kad' keeps letters and digits. */
   id_clean = upcase(compress(raw_id, , 'kad'));
 
   /* The pattern is a constant, so SAS compiles it once for the whole step.
@@ -210,6 +214,9 @@ run;
    Log: clean. full_name is $41 and reads "JEAN-LUC", thirteen blanks
    (twelve of padding plus the separator), then "  o'brien". || keeps every
    trailing blank of each piece.
+
+   REMEMBER: In an = comparison SAS ignores trailing blanks, but leading
+   blanks and case always count. STRIP and UPCASE both sides of a key match.
 
    (b) Compare before cleaning:
 
