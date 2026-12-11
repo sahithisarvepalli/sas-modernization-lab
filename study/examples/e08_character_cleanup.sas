@@ -16,13 +16,96 @@
  * Inputs:  None. Step 1 makes the input.
  * Outputs: WORK.E08_ROSTER_RAW, WORK.E08_ROSTER, WORK.E08_EXPECTED,
  *          WORK.E08_DUP_IDS.
- * Usage:   %let PROJECT_ROOT = ~/sas-modernization-lab;   (once per session)
- *          %include "&PROJECT_ROOT./study/examples/e08_character_cleanup.sas";
+ * Usage:   Paste or upload this file into SAS Studio (SAS OnDemand for
+ *          Academics or any SAS 9.4) and submit it. It needs no other file:
+ *          the SETUP block below holds the options and check macros.
  *
  * EXPECTED LOG: no ERROR, no WARNING; PASS lines from the checks.
  */
 
-%include "&PROJECT_ROOT./study/examples/_setup.sas";
+/* ---- SETUP BEGIN: copied from study/examples/_setup.sas; edit there, then run scripts/sync_example_setup.py ---- */
+/* Stage 00 turns on MPRINT, MLOGIC and SYMBOLGEN. Here they are off so each
+   example's log shows only what that example is about. Examples that teach
+   macro debugging turn them on locally. COMPRESS=NO because compressing
+   tiny tables only adds "increased size" NOTEs. */
+options nomprint nomlogic nosymbolgen nofullstimer
+        compress=no msglevel=n validvarname=v7
+        nocenter nodate nonumber linesize=132 pagesize=max;
+title;
+footnote;
+
+/* %str(E)RROR resolves to ERROR when the macro runs, but the source line
+   echoed in the log does not contain the word, so only real failures match
+   a log search for "ERROR:". Stage 00 does the same with %str(W)ARN. */
+
+/* --------------------------------------------------------------------------
+   %EX_ASSERT_ROWS
+   Writes PASS as a NOTE or FAIL as an ERROR. Blank max= means no upper limit.
+   Usage: %EX_ASSERT_ROWS(ds=work.e01_elig_raw, min=10, max=10, label=e01 raw)
+   -------------------------------------------------------------------------- */
+%macro EX_ASSERT_ROWS(ds=, min=0, max=, label=);
+  %local _dsid _nobs _rc _max_txt;
+
+  %if %length(&ds.) = 0 %then %do;
+    %put %str(E)RROR: [EX_ASSERT_ROWS] ds= is required.;
+    %return;
+  %end;
+  %if %length(&label.) = 0 %then %let label = &ds.;
+
+  %let _dsid = %sysfunc(open(&ds.));
+  %if &_dsid. = 0 %then %do;
+    %put %str(E)RROR: [EX_ASSERT_ROWS] &label.: cannot open &ds..;
+    %return;
+  %end;
+
+  /* NLOBS counts rows not marked deleted. It is -1 for views. */
+  %let _nobs = %sysfunc(attrn(&_dsid., nlobs));
+  %let _rc   = %sysfunc(close(&_dsid.));
+
+  %if &_nobs. < 0 %then %do;
+    %put %str(E)RROR: [EX_ASSERT_ROWS] &label.: &ds. is a view, so count it into a table first.;
+    %return;
+  %end;
+
+  /* %EVAL does not short-circuit, so a blank max= must never reach a
+     comparison. Swap in the row count itself: "n > n" is always false. */
+  %if %length(&max.) = 0 %then %do;
+    %let _max_txt = no limit;
+    %let max = &_nobs.;
+  %end;
+  %else %let _max_txt = &max.;
+
+  %if &_nobs. < &min. or &_nobs. > &max. %then
+    %put %str(E)RROR: [EX_ASSERT_ROWS] FAIL &label.: &_nobs. rows, expected &min. to &_max_txt..;
+  %else
+    %put NOTE: [EX_ASSERT_ROWS] PASS &label.: &_nobs. rows (expected &min. to &_max_txt.).;
+%mend EX_ASSERT_ROWS;
+
+/* --------------------------------------------------------------------------
+   %EX_COMPARE_OK
+   Call it straight after PROC COMPARE's RUN, before any other step, because
+   the next step overwrites SYSINFO.
+   SYSINFO is a sum of bit flags. 1-32 are attribute differences (labels,
+   formats, lengths). 64 and up mean rows, variables or values differ.
+   Usage: proc compare base=work.expected compare=work.actual; id key; run;
+          %EX_COMPARE_OK(label=e02 totals)
+   -------------------------------------------------------------------------- */
+%macro EX_COMPARE_OK(label=);
+  %local _rc _data_bits;
+  %let _rc = &sysinfo.;
+  /* 65472 = 64+128+...+32768: every flag about rows, variables or values */
+  %let _data_bits = %sysfunc(band(&_rc., 65472));
+
+  %if &_data_bits. ne 0 %then
+    %put %str(E)RROR: [EX_COMPARE_OK] FAIL &label.: SYSINFO=&_rc.. Rows, variables or values differ.;
+  %else %if &_rc. ne 0 %then
+    %put NOTE: [EX_COMPARE_OK] PASS &label.: data matches, attribute-only differences (SYSINFO=&_rc.).;
+  %else
+    %put NOTE: [EX_COMPARE_OK] PASS &label.: datasets match exactly.;
+%mend EX_COMPARE_OK;
+
+%put NOTE: study/examples setup loaded.;
+/* ---- SETUP END ---- */
 
 /* ==========================================================================
    1. Make the input

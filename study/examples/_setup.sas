@@ -11,10 +11,12 @@
  *          (reads SYSINFO after PROC COMPARE).
  * Inputs:  None.
  * Outputs: Macros %EX_ASSERT_ROWS and %EX_COMPARE_OK; global options.
- * Usage:   Once per session, point PROJECT_ROOT at your copy of the repo:
- *            %let PROJECT_ROOT = ~/sas-modernization-lab;
- *          Then run any example; each one starts with
- *            %include "&PROJECT_ROOT./study/examples/_setup.sas";
+ * Usage:   This is the master copy. Every example carries the block between
+ *          the SETUP BEGIN and SETUP END lines, so each file runs on its
+ *          own. After editing the block here, run
+ *            python scripts/sync_example_setup.py
+ *          to copy it into the examples. The static checker fails if a copy
+ *          drifts.
  *
  * Why not stage 00? sas_code/00_config_and_macros.sas hard-codes a dev
  * container path and %AUDIT_LOG writes a file under it, so it errors in SAS
@@ -22,6 +24,7 @@
  * %ASSERT_ROWCOUNT but only writes to the log and never stops the session.
  */
 
+/* ---- SETUP BEGIN: copied from study/examples/_setup.sas; edit there, then run scripts/sync_example_setup.py ---- */
 /* Stage 00 turns on MPRINT, MLOGIC and SYMBOLGEN. Here they are off so each
    example's log shows only what that example is about. Examples that teach
    macro debugging turn them on locally. COMPRESS=NO because compressing
@@ -32,6 +35,10 @@ options nomprint nomlogic nosymbolgen nofullstimer
 title;
 footnote;
 
+/* %str(E)RROR resolves to ERROR when the macro runs, but the source line
+   echoed in the log does not contain the word, so only real failures match
+   a log search for "ERROR:". Stage 00 does the same with %str(W)ARN. */
+
 /* --------------------------------------------------------------------------
    %EX_ASSERT_ROWS
    Writes PASS as a NOTE or FAIL as an ERROR. Blank max= means no upper limit.
@@ -41,14 +48,14 @@ footnote;
   %local _dsid _nobs _rc _max_txt;
 
   %if %length(&ds.) = 0 %then %do;
-    %put ERROR: [EX_ASSERT_ROWS] ds= is required.;
+    %put %str(E)RROR: [EX_ASSERT_ROWS] ds= is required.;
     %return;
   %end;
   %if %length(&label.) = 0 %then %let label = &ds.;
 
   %let _dsid = %sysfunc(open(&ds.));
   %if &_dsid. = 0 %then %do;
-    %put ERROR: [EX_ASSERT_ROWS] &label.: cannot open &ds..;
+    %put %str(E)RROR: [EX_ASSERT_ROWS] &label.: cannot open &ds..;
     %return;
   %end;
 
@@ -57,7 +64,7 @@ footnote;
   %let _rc   = %sysfunc(close(&_dsid.));
 
   %if &_nobs. < 0 %then %do;
-    %put ERROR: [EX_ASSERT_ROWS] &label.: &ds. is a view; count it into a table first.;
+    %put %str(E)RROR: [EX_ASSERT_ROWS] &label.: &ds. is a view, so count it into a table first.;
     %return;
   %end;
 
@@ -70,7 +77,7 @@ footnote;
   %else %let _max_txt = &max.;
 
   %if &_nobs. < &min. or &_nobs. > &max. %then
-    %put ERROR: [EX_ASSERT_ROWS] FAIL &label.: &_nobs. rows, expected &min. to &_max_txt..;
+    %put %str(E)RROR: [EX_ASSERT_ROWS] FAIL &label.: &_nobs. rows, expected &min. to &_max_txt..;
   %else
     %put NOTE: [EX_ASSERT_ROWS] PASS &label.: &_nobs. rows (expected &min. to &_max_txt.).;
 %mend EX_ASSERT_ROWS;
@@ -91,11 +98,12 @@ footnote;
   %let _data_bits = %sysfunc(band(&_rc., 65472));
 
   %if &_data_bits. ne 0 %then
-    %put ERROR: [EX_COMPARE_OK] FAIL &label.: SYSINFO=&_rc.. Rows, variables or values differ.;
+    %put %str(E)RROR: [EX_COMPARE_OK] FAIL &label.: SYSINFO=&_rc.. Rows, variables or values differ.;
   %else %if &_rc. ne 0 %then
-    %put NOTE: [EX_COMPARE_OK] PASS &label.: data matches; attribute-only differences (SYSINFO=&_rc.).;
+    %put NOTE: [EX_COMPARE_OK] PASS &label.: data matches, attribute-only differences (SYSINFO=&_rc.).;
   %else
     %put NOTE: [EX_COMPARE_OK] PASS &label.: datasets match exactly.;
 %mend EX_COMPARE_OK;
 
 %put NOTE: study/examples setup loaded.;
+/* ---- SETUP END ---- */

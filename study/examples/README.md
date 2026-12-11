@@ -10,28 +10,44 @@ code, layout or numbers.
 
 ## How to Run
 
-1. Copy the repo (or just `study/examples/`) to SAS OnDemand for Academics or any SAS 9.4
-   session.
-2. Once per session, set the repo root:
+Each example is a single file. Nothing else is needed: no repo checkout, no `%include`, no
+libname, no input files.
 
-   ```sas
-   %let PROJECT_ROOT = ~/sas-modernization-lab;
-   ```
+1. In SAS OnDemand for Academics, open SAS Studio, then **New SAS Program**.
+2. Paste the contents of one `eNN_*.sas` file (or upload it to **Files (Home)** and open it).
+3. Submit the whole program (F3). Everything it makes goes to `WORK`.
+4. Read the log against the **EXPECTED LOG** line in the header. Check results appear as
+   `NOTE: [EX_ASSERT_ROWS] PASS ...` or `NOTE: [EX_COMPARE_OK] PASS ...`; a failed check is
+   an `ERROR:` line with `FAIL`.
 
-3. Open an example and submit it. Each one starts with
-   `%include "&PROJECT_ROOT./study/examples/_setup.sas";`, which sets quiet options and defines
-   two log-only checks:
-   - `%EX_ASSERT_ROWS(ds=, min=, max=, label=)`: same parameters as `%ASSERT_ROWCOUNT` in stage
-     00, but it writes `PASS` as a NOTE or `FAIL` as an ERROR and never stops the session.
-   - `%EX_COMPARE_OK(label=)`: call right after `PROC COMPARE`; it reads `SYSINFO`.
-4. Read the log. Each header has an **EXPECTED LOG** line. Anything else is worth a look.
+The SETUP block near the top of each file sets quiet options and defines two log-only
+checks:
 
-Stage 00 is not included because it hard-codes the dev container path and `%AUDIT_LOG`
-writes a file under it. That fix is [Build 1](../exercises/build_1_project_root.md).
+- `%EX_ASSERT_ROWS(ds=, min=, max=, label=)`: same parameters as `%ASSERT_ROWCOUNT` in stage
+  00, but it only writes to the log and never stops the session.
+- `%EX_COMPARE_OK(label=)`: call right after `PROC COMPARE`; it reads `SYSINFO`.
+
+The block is copied from [`_setup.sas`](_setup.sas). To change it, edit `_setup.sas` and run
+`python scripts/sync_example_setup.py`; the static checker fails if any copy drifts.
+
+Stage 00 is not used because it hard-codes the dev container path and `%AUDIT_LOG` writes a
+file under it. That fix is [Build 1](../exercises/build_1_project_root.md).
 
 These examples have not been run from this repo: CI has no SAS. The static checker
 (`python scripts/check_sas_static.py`) covers this folder for header tags, absolute
-libnames and shell-execution patterns only.
+libnames, shell-execution patterns and SETUP block drift only.
+
+## Exploring
+
+Once an example runs clean, change it and predict the log before you submit:
+
+- Edit the DATALINES or the planted bad values in step 1. The checks in step 3 should catch
+  it; if they do not, work out why.
+- Uncomment the WHAT BREAKS IT block and submit just that part (highlight it, then F3).
+  Compare the real log message with the one in the comment.
+- Turn on `options mprint mlogic symbolgen;` and rerun a check macro to see how it resolves.
+- Examples only write `WORK` tables named `eNN_...` (plus e09's formats in `WORK.FORMATS`), so you can run several in one session
+  without clashes. `e04` sets `missing W;`, which stays on for the rest of the session.
 
 ## File Layout
 
