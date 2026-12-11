@@ -1,0 +1,181 @@
+/* EXAMPLE  : e01 - What the PDV holds at each step (compile vs execute)
+ * SCENARIO : Practice scenario on synthetic data. A monthly eligibility file
+ *            lists member, month, plan and hours worked. Before writing any
+ *            rules on it, trace what the PDV holds row by row.
+ * TOPIC    : Compile vs execute, PUT _ALL_, _N_, _ERROR_, IF 0 THEN SET
+ * JD SKILL : SAS Base data manipulation; debugging
+ * SOURCES  : SAS 9.4 Language Reference: Concepts, "How the DATA Step Works";
+ *            DATA Step Statements reference (PUT, SET, LENGTH), both on
+ *            documentation.sas.com. No paper followed.
+ * REVISION : study/revision/01_data_step_pdv.md
+ *
+ * Purpose: Show which PDV values survive from one loop to the next, which are
+ *          reset, and what _N_ and _ERROR_ really count.
+ * Inputs:  None. Step 1 makes the input.
+ * Outputs: WORK.E01_ELIG_RAW, WORK.E01_SHELL, WORK.E01_TRACE,
+ *          WORK.E01_FT_IF, WORK.E01_FT_WHERE; log lines starting with ">>".
+ * Usage:   %let PROJECT_ROOT = ~/sas-modernization-lab;   (once per session)
+ *          %include "&PROJECT_ROOT./study/examples/e01_pdv_compile_vs_execute.sas";
+ *
+ * EXPECTED LOG: one "NOTE: Invalid data for hours" with a dump of the row
+ *          (member M0005, hours N/A). That NOTE is part of the lesson.
+ */
+
+%include "&PROJECT_ROOT./study/examples/_setup.sas";
+
+/* ==========================================================================
+   1. Make the input
+   Bad rows on purpose: missing member_id, missing hours, text in hours,
+   impossible hours (744 = every hour of a 31-day month), an exact duplicate,
+   and an unknown plan code.
+   ========================================================================== */
+data work.e01_elig_raw;
+  infile datalines dsd truncover;
+  input member_id :$8. elig_month :$7. plan_cd :$4. hours;
+  /* _ERROR_ is set to 1 on any loop where INPUT met bad data. It is never
+     written to the output, so copy it if you want to keep it. */
+  input_error = _error_;
+datalines;
+M0001,2025-01,PPO,160
+M0002,2025-01,HMO,92
+M0003,2025-01,PPO,130
+,2025-01,HMO,140
+M0004,2025-01,HDHP,
+M0005,2025-01,PPO,N/A
+M0006,2025-01,HMO,744
+M0002,2025-01,HMO,92
+M0007,2025-01,PPO,129.5
+M0008,2025-01,XXX,175
+;
+run;
+
+%EX_ASSERT_ROWS(ds=work.e01_elig_raw, min=10, max=10, label=e01 raw feed)
+
+/* ==========================================================================
+   2. The technique
+   2a. Compile time only: IF 0 THEN SET
+   ========================================================================== */
+data work.e01_shell;
+  /* IF 0 is never true, so SET never reads a row. The compiler still reads
+     the descriptor of E01_ELIG_RAW, so every column and attribute lands in
+     the PDV and in the new table. */
+  if 0 then set work.e01_elig_raw;
+  /* STOP ends the step on its first loop. Question 3 asks what happens
+     without it. */
+  stop;
+run;
+
+%EX_ASSERT_ROWS(ds=work.e01_shell, min=0, max=0, label=e01 shell has columns but no rows)
+
+proc contents data=work.e01_shell varnum short;
+run;
+
+/* ==========================================================================
+   2b. Execution: what is in the PDV at the top and bottom of each loop
+   ========================================================================== */
+data work.e01_trace;
+  /* Top of the loop. Columns read by SET still hold the PREVIOUS row,
+     because SAS does not reset them. ft_flag is made by an assignment, so
+     SAS has already reset it to missing. */
+  putlog '>> top    ' _n_= member_id= hours= ft_flag=;
+
+  set work.e01_elig_raw;
+
+  /* A comparison with missing hours is false (missing sorts below every
+     number), so ft_flag is 0 there, not missing. */
+  ft_flag = (hours >= 130);
+
+  /* PUT _ALL_ writes every PDV variable, including _N_ and _ERROR_. */
+  if _n_ <= 2 then put '>> all    ' _all_;
+
+  putlog '>> bottom ' _n_= member_id= hours= ft_flag= _error_=;
+run;
+
+/* Count the ">> top" lines in the log: there is one more than there are
+   rows. The last loop starts, SET finds no row left, and the step ends right
+   there, before the ">> bottom" line. */
+
+/* ==========================================================================
+   2c. _N_ counts loops, not output rows
+   ========================================================================== */
+data work.e01_ft_if;
+  set work.e01_elig_raw;
+  /* Subsetting IF: every row still enters the PDV and still bumps _N_.
+     Rows that fail the test are simply not written. */
+  if hours >= 130;
+  loop_n = _n_;
+run;
+
+data work.e01_ft_where;
+  set work.e01_elig_raw;
+  /* WHERE filters before rows reach the PDV, so dropped rows never start
+     a loop and _N_ runs 1, 2, 3 ... */
+  where hours >= 130;
+  loop_n = _n_;
+run;
+
+/* ==========================================================================
+   3. Show the result and check it
+   ========================================================================== */
+title 'e01: subsetting IF keeps the gaps in _N_';
+proc print data=work.e01_ft_if noobs;
+  var member_id hours loop_n;
+run;
+
+title 'e01: WHERE gives _N_ without gaps';
+proc print data=work.e01_ft_where noobs;
+  var member_id hours loop_n;
+run;
+title;
+
+/* Five rows have hours >= 130: 160, 130, 140 (no member_id), 744, 175. */
+%EX_ASSERT_ROWS(ds=work.e01_ft_if,    min=5, max=5, label=e01 subsetting IF rows)
+%EX_ASSERT_ROWS(ds=work.e01_ft_where, min=5, max=5, label=e01 WHERE rows)
+
+/* The two tables hold the same rows; only loop_n differs. Expect PROC
+   COMPARE to report unequal values for loop_n and nothing else, so it is
+   printed here without the pass/fail macro. */
+proc compare base=work.e01_ft_if compare=work.e01_ft_where brief;
+  var loop_n;
+run;
+
+proc sql;
+  create table work.e01_input_errors as
+  select member_id, hours, input_error
+  from work.e01_elig_raw
+  where input_error = 1;
+quit;
+
+%EX_ASSERT_ROWS(ds=work.e01_input_errors, min=1, max=1, label=e01 rows with INPUT errors)
+
+/* ==========================================================================
+   4. WHAT BREAKS IT
+   The first mention of a variable fixes its type and length at compile
+   time. Below, hours_band first appears with 'FT' (2 characters), so 'PART'
+   is stored as 'PA'.
+
+     data work.e01_broken;
+       set work.e01_elig_raw;
+       if hours >= 130 then hours_band = 'FT';
+       else hours_band = 'PART';
+     run;
+
+   Log: no ERROR, no WARNING, no NOTE. PROC FREQ on hours_band shows FT
+   and PA. That silence is the danger.
+   Fix: put  length hours_band $4;  before the IF.
+   ========================================================================== */
+
+/* ==========================================================================
+   5. INTERVIEW (answers in answers/e01.md)
+   Q1. In the trace, the ">> top" line for _N_=2 shows member_id=M0001 but
+       ft_flag=. (missing). Why do the two behave differently?
+   Q2. E01_FT_IF and E01_FT_WHERE keep the same rows, but loop_n differs.
+       Explain why, and say which one you would use and when.
+   Q3. What does IF 0 THEN SET do at compile time and at execution time?
+       What would the shell step do without STOP? Give one real use.
+   ========================================================================== */
+
+/* ==========================================================================
+   6. MY REAL-WORK LINK (fill in yourself, one line):
+   ________________________________________________________________________
+   ========================================================================== */
