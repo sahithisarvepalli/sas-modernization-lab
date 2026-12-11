@@ -6,6 +6,8 @@ import re
 import sys
 from pathlib import Path
 
+from sync_example_setup import drifted_files
+
 REQUIRED_HEADERS = ("Purpose:", "Inputs:", "Outputs:", "Usage:")
 ABSOLUTE_LIBNAME_PATTERN = re.compile(
     r"^\s*libname\s+\w+\s+['\"](/|[A-Za-z]:\\)", re.IGNORECASE | re.MULTILINE
@@ -18,10 +20,11 @@ RISKY_EXECUTION_PATTERNS = {
 
 
 def main() -> int:
-    # Only scan SAS library files (macros and modules) — these require
-    # structured documentation headers. Pipeline stage programs (00-04)
-    # use a different block-comment convention and are excluded here.
-    sas_dirs = [Path("sas_code/macros"), Path("sas_code/modules")]
+    # Scan SAS library files (macros and modules) and the study examples —
+    # these require structured documentation headers. Pipeline stage
+    # programs (00-04) use a different block-comment convention and are
+    # excluded here.
+    sas_dirs = [Path("sas_code/macros"), Path("sas_code/modules"), Path("study/examples")]
     sas_files = sorted(f for d in sas_dirs if d.exists() for f in d.rglob("*.sas"))
     violations: list[str] = []
 
@@ -37,6 +40,10 @@ def main() -> int:
         for label, pattern in RISKY_EXECUTION_PATTERNS.items():
             if pattern.search(text):
                 violations.append(f"{path}: risky shell execution pattern found ({label})")
+
+    # Each example carries its own copy of the shared SETUP block so it runs
+    # as a single file; fail if any copy has drifted from _setup.sas.
+    violations.extend(drifted_files())
 
     if violations:
         print("SAS static checks failed:", file=sys.stderr)

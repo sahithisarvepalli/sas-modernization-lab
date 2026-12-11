@@ -31,6 +31,7 @@ Working with SAS DI Studio teams? Add one day for the [DI Studio concept map](pr
 | Folder | What is in it |
 | --- | --- |
 | [`revision/`](revision/) | Ten topic pages: summary, must-know syntax, the classic trap, where it is in this repo, three interview questions |
+| [`examples/`](examples/) | Runnable worked examples on synthetic benefits data, with checks, a broken version, and interview questions; answers in `examples/answers/` |
 | [`debug_drills/`](debug_drills/) | Broken snippets with the log they produce; answers in a separate file |
 | [`exercises/`](exercises/) | Build 1 to 8 briefs: goal, hints, acceptance criteria, suggested commit message |
 | [`production_notes/`](production_notes/) | What the built code would need for production; hand-coded SAS vs. DI Studio concept map |

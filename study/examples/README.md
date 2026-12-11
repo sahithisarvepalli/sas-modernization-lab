@@ -1,0 +1,106 @@
+# Worked SAS Examples
+
+Runnable examples, one technique each, built on benefits and insurance practice scenarios.
+Every example makes its own synthetic data (10 to 60 rows, a few bad on purpose), runs the
+technique, checks the result, shows a commented-out broken version with its log message, and
+ends with three interview questions. Model answers are in [`answers/`](answers/).
+
+All scenarios are practice scenarios on synthetic data. None of this is employer or client
+code, layout or numbers.
+
+## How to Run
+
+Each example is a single file. Nothing else is needed: no repo checkout, no `%include`, no
+libname, no input files.
+
+1. In SAS OnDemand for Academics, open SAS Studio, then **New SAS Program**.
+2. Paste the contents of one `eNN_*.sas` file (or upload it to **Files (Home)** and open it).
+3. Submit the whole program (F3). Everything it makes goes to `WORK`.
+4. Read the log against the **EXPECTED LOG** line in the header. Check results appear as
+   `NOTE: [EX_ASSERT_ROWS] PASS ...` or `NOTE: [EX_COMPARE_OK] PASS ...`; a failed check is
+   an `ERROR:` line with `FAIL`.
+
+The SETUP block near the top of each file sets quiet options and defines two log-only
+checks:
+
+- `%EX_ASSERT_ROWS(ds=, min=, max=, label=)`: same parameters as `%ASSERT_ROWCOUNT` in stage
+  00, but it only writes to the log and never stops the session.
+- `%EX_COMPARE_OK(label=)`: call right after `PROC COMPARE`; it reads `SYSINFO`.
+
+The block is copied from [`_setup.sas`](_setup.sas). To change it, edit `_setup.sas` and run
+`python scripts/sync_example_setup.py`; the static checker fails if any copy drifts.
+
+Stage 00 is not used because it hard-codes the dev container path and `%AUDIT_LOG` writes a
+file under it. That fix is [Build 1](../exercises/build_1_project_root.md).
+
+These examples have not been run from this repo: CI has no SAS. The static checker
+(`python scripts/check_sas_static.py`) covers this folder for header tags, absolute
+libnames, shell-execution patterns and SETUP block drift only.
+
+## Exploring
+
+Once an example runs clean, change it and predict the log before you submit:
+
+- Edit the DATALINES or the planted bad values in step 1. The checks in step 3 should catch
+  it; if they do not, work out why.
+- Uncomment the WHAT BREAKS IT block and submit just that part (highlight it, then F3).
+  Compare the real log message with the one in the comment.
+- Turn on `options mprint mlogic symbolgen;` and rerun a check macro to see how it resolves.
+- Examples only write `WORK` tables named `eNN_...` (plus e09's formats in `WORK.FORMATS`), so you can run several in one session
+  without clashes. `e04` sets `missing W;`, which stays on for the rest of the session.
+
+## File Layout
+
+```text
+1. Make the input (DATA step, with bad rows)
+2. The technique, with short "why" comments
+3. Show the result (small PROC PRINT) and a check (%EX_ASSERT_ROWS or PROC COMPARE)
+4. WHAT BREAKS IT: a commented-out broken version and the log message it gives
+5. INTERVIEW: 3 questions (answers in answers/eNN.md)
+6. MY REAL-WORK LINK: one line for you to fill in
+```
+
+Points worth memorising for interviews are marked `REMEMBER:` in a comment next to the code
+they explain. To revise just those, search the folder:
+
+```sh
+grep -n "REMEMBER:" study/examples/*.sas
+```
+
+In SAS Studio, use **Edit > Find** on `REMEMBER:` inside an open example.
+
+## Index
+
+JD skills are from the Accenture Custom Software Engineer JD (SAS Base & Macros).
+
+### Group A: DATA Step Core
+
+| # | Title | Topic | Scenario | JD skill | Questions |
+| --- | --- | --- | --- | --- | --- |
+| e01 | [What the PDV holds at each step](e01_pdv_compile_vs_execute.sas) | Compile vs execute, `PUT _ALL_`, `_N_`, `_ERROR_`, `IF 0 THEN SET` | Monthly eligibility file | Data manipulation; debugging | [answers](answers/e01.md) |
+| e02 | [Running paid-to-date per claimant](e02_running_paid_to_date.sas) | `RETAIN`, sum statement, `FIRST.` reset | Claims payments with reversals | Data manipulation | [answers](answers/e02.md) |
+| e03 | [Latest coverage record per member](e03_latest_coverage_record.sas) | `LAST.` vs `NODUPKEY` + `DUPOUT=` vs `NODUPRECS`, tie-breaks | Coverage feed with resends | Data manipulation | [answers](answers/e03.md) |
+| e04 | [Premiums with missing months](e04_missing_values_premiums.sas) | Missing propagation, `SUM()` vs `+`, `COALESCE`/`COALESCEC`, `.W`, `CALL MISSING` | Quarterly premiums | Data manipulation | [answers](answers/e04.md) |
+| e05 | [Twelve monthly hours: impute and cap](e05_arrays_impute_and_cap.sas) | Arrays, `DIM()`, `_TEMPORARY_` | Payroll hours extract | Data manipulation | [answers](answers/e05.md) |
+| e06 | [Wide monthly hours to long and back](e06_transpose_wide_long.sas) | `PROC TRANSPOSE` both ways vs array + `OUTPUT` and `DO UNTIL(LAST.)` | Hours file for a client deliverable | Data manipulation | [answers](answers/e06.md) |
+| e07 | [Dates arriving as text](e07_text_dates_intck_intnx.sas) | `ANYDTDTE.`, `??`, `DATESTYLE=`, `INTCK` discrete vs `'C'`, `INTNX` `'b'`/`'e'`/`'s'` | Member DOB and hire dates | Data manipulation | [answers](answers/e07.md) |
+| e08 | [Character cleanup of names and IDs](e08_character_cleanup.sas) | `STRIP`, `COMPBL`, `COMPRESS` modifiers, `PRXMATCH`, `PROPCASE`, `CATX` | Member roster | Data manipulation | [answers](answers/e08.md) |
+| e09 | [Plan codes to descriptions and age bands](e09_formats_cntlin.sas) | `PROC FORMAT` `VALUE`/`INVALUE`, `CNTLIN=` with OTHER, `PUT` vs `INPUT` | Enrollment decode | Data manipulation; workflow automation | [answers](answers/e09.md) |
+| e10 | [Split one feed into valid and reject](e10_split_valid_reject.sas) | Multiple `OUTPUT`, `SELECT`/`WHEN`, reject reasons, `NOBS=` reconcile | Enrollment load | Data manipulation; workflow automation | [answers](answers/e10.md) |
+
+### Planned
+
+| Group | Examples | Topic |
+| --- | --- | --- |
+| B | e11 to e17 | Combining data: `MERGE`/`IN=`, many-to-many, hash, range joins, stacking |
+| C | e18 to e21 | PROC SQL and summaries |
+| D | e22 to e29 | Macros |
+| E | e30 to e36 | Performance and production |
+| F | e37 to e41 | Validation, reporting, and reviewing a junior's program |
+| G | Drills 8 to 13 | New debug drills in [`../debug_drills/`](../debug_drills/) |
+
+## Related
+
+- Topic notes: [`../revision/`](../revision/). Each example header links its revision page.
+- Build exercises: [`../exercises/`](../exercises/). Examples show a pattern in WORK; the
+  builds wire it into the pipeline and are yours to write.
