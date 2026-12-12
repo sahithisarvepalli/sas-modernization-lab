@@ -137,7 +137,13 @@ JD skills are from the Accenture Custom Software Engineer JD (SAS Base & Macros)
 
 ### Group F: Validation, Reporting and Review
 
-Planned: e37 to e41.
+| # | Title | Topic | Scenario | JD skill | Questions |
+| --- | --- | --- | --- | --- | --- |
+| e37 | [Prove the new program matches](e37_proc_compare_parity.sas) | `PROC COMPARE` `ID`, `CRITERION=`, `OUT=`, decoding `SYSINFO` | Legacy vs rewritten report | Validation | [answers](answers/e37.md) |
+| e38 | [Reconcile counts and totals](e38_reconcile_counts_totals.sas) | Header and trailer records, control totals, reconciliation table | Monthly claims file | Validation | [answers](answers/e38.md) |
+| e39 | [Formatted Excel report](e39_ods_excel_report.sas) | `ODS EXCEL`, `PROC REPORT` `COMPUTE`, `CALL DEFINE`, `OUT=` (writes to `ODA_HOME`) | Paid claims workbook | Reporting; documentation | [answers](answers/e39.md) |
+| e40 | [Read CSV and Excel files](e40_import_csv_xlsx.sas) | `PROC IMPORT` `GUESSINGROWS=`, DATA step `INFILE`, `DBMS=XLSX`, `LIBNAME XLSX` (writes to `ODA_HOME`) | Client member list | Integration | [answers](answers/e40.md) |
+| e41 | [Review a junior's program](e41_review_junior_program.sas) | Code review findings, rewrite with checks, [filled tech spec](e41_tech_spec.md) | Monthly paid by plan | SME and mentoring; documentation | [answers](answers/e41.md) |
 
 ### Group G: Debug Drills
 
