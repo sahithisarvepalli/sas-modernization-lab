@@ -88,16 +88,37 @@ JD skills are from the Accenture Custom Software Engineer JD (SAS Base & Macros)
 | e09 | [Plan codes to descriptions and age bands](e09_formats_cntlin.sas) | `PROC FORMAT` `VALUE`/`INVALUE`, `CNTLIN=` with OTHER, `PUT` vs `INPUT` | Enrollment decode | Data manipulation; workflow automation | [answers](answers/e09.md) |
 | e10 | [Split one feed into valid and reject](e10_split_valid_reject.sas) | Multiple `OUTPUT`, `SELECT`/`WHEN`, reject reasons, `NOBS=` reconcile | Enrollment load | Data manipulation; workflow automation | [answers](answers/e10.md) |
 
-### Planned
+### Group B: Combining Data
 
-| Group | Examples | Topic |
-| --- | --- | --- |
-| B | e11 to e17 | Combining data: `MERGE`/`IN=`, many-to-many, hash, range joins, stacking |
-| C | e18 to e21 | PROC SQL and summaries |
-| D | e22 to e29 | Macros |
-| E | e30 to e36 | Performance and production |
-| F | e37 to e41 | Validation, reporting, and reviewing a junior's program |
-| G | Drills 8 to 13 | New debug drills in [`../debug_drills/`](../debug_drills/) |
+| # | Title | Topic | Scenario | JD skill | Questions |
+| --- | --- | --- | --- | --- | --- |
+| e11 | [Members to enrollments](e11_merge_in_flags.sas) | `MERGE` with `IN=`: inner, left and anti joins in one pass | Member master and enrollment feed | Data manipulation | [answers](answers/e11.md) |
+| e12 | [Dependents to elections, both sides repeat](e12_many_to_many_merge.sas) | Many-to-many `MERGE` (the NOTE, wrong result) vs `PROC SQL` | Coverage roster | Data manipulation; debugging | [answers](answers/e12.md) |
+| e13 | [Same-named columns overwriting in a merge](e13_merge_overwrite_trap.sas) | Overwrite trap, `RENAME=`, BY-variable length WARNING | Benefits vs payroll status | Data manipulation; debugging | [answers](answers/e13.md) |
+| e14 | [Plan lookup on a large claims table](e14_hash_lookup.sas) | Hash `FIND`/`CHECK`/`REF`, `MULTIDATA`; hash vs format vs SQL | Claims enrichment | Data manipulation; optimize | [answers](answers/e14.md) |
+| e15 | [Dedup claims in one pass without sorting](e15_hash_dedup_hiter.sas) | Hash `ADD`/`REPLACE`/`OUTPUT`, `HITER` | Claims resends | Data manipulation; optimize | [answers](answers/e15.md) |
+| e16 | [Coverage on the date of service](e16_sql_range_join.sas) | `PROC SQL` range join, open-ended spans, match counts, overlaps | Claims to coverage spans | Data manipulation | [answers](answers/e16.md) |
+| e17 | [Stacking monthly files](e17_stack_monthly_files.sas) | `SET` data set lists, `INDSNAME=`, `PROC APPEND` and `FORCE` | Monthly premium extracts | Data manipulation; workflow automation | [answers](answers/e17.md) |
+
+### Group C: PROC SQL and Summaries
+
+Planned: e18 to e21.
+
+### Group D: Macros
+
+Planned: e22 to e29.
+
+### Group E: Performance and Production
+
+Planned: e30 to e36.
+
+### Group F: Validation, Reporting and Review
+
+Planned: e37 to e41.
+
+### Group G: Debug Drills
+
+Planned: drills 8 to 14 in [`../debug_drills/`](../debug_drills/).
 
 ## Related
 
