@@ -6,11 +6,13 @@
  * SOURCES  : SAS 9.4 Macro Language Reference (%SYSFUNC, OPEN, ATTRN) and
  *            Base SAS Procedures Guide, PROC COMPARE "Results: SYSINFO".
  *
- * Purpose: Quiet, predictable options for the examples, plus two log-only
- *          checks: %EX_ASSERT_ROWS (row count in range) and %EX_COMPARE_OK
- *          (reads SYSINFO after PROC COMPARE).
+ * Purpose: Quiet, predictable options for the examples, plus three log-only
+ *          checks: %EX_ASSERT_ROWS (row count in range), %EX_COMPARE_OK
+ *          (reads SYSINFO after PROC COMPARE) and %EX_ASSERT_EQ (two values
+ *          are equal).
  * Inputs:  None.
- * Outputs: Macros %EX_ASSERT_ROWS and %EX_COMPARE_OK; global options.
+ * Outputs: Macros %EX_ASSERT_ROWS, %EX_COMPARE_OK and %EX_ASSERT_EQ;
+ *          global options.
  * Usage:   This is the master copy. Every example carries the block between
  *          the SETUP BEGIN and SETUP END lines, so each file runs on its
  *          own. After editing the block here, run
@@ -104,6 +106,19 @@ footnote;
   %else
     %put NOTE: [EX_COMPARE_OK] PASS &label.: datasets match exactly.;
 %mend EX_COMPARE_OK;
+
+/* --------------------------------------------------------------------------
+   %EX_ASSERT_EQ
+   Compares two short values (counts, codes, macro results) as text, or as
+   integers when both are integers.
+   Usage: %EX_ASSERT_EQ(actual=&n_clients., expected=3, label=e22 clients)
+   -------------------------------------------------------------------------- */
+%macro EX_ASSERT_EQ(actual=, expected=, label=);
+  %if %superq(actual) = %superq(expected) %then
+    %put NOTE: [EX_ASSERT_EQ] PASS &label.: %superq(actual);
+  %else
+    %put %str(E)RROR: [EX_ASSERT_EQ] FAIL &label.: got [%superq(actual)], expected [%superq(expected)];
+%mend EX_ASSERT_EQ;
 
 %put NOTE: study/examples setup loaded.;
 /* ---- SETUP END ---- */

@@ -20,12 +20,13 @@ libname, no input files.
    `NOTE: [EX_ASSERT_ROWS] PASS ...` or `NOTE: [EX_COMPARE_OK] PASS ...`; a failed check is
    an `ERROR:` line with `FAIL`.
 
-The SETUP block near the top of each file sets quiet options and defines two log-only
+The SETUP block near the top of each file sets quiet options and defines three log-only
 checks:
 
 - `%EX_ASSERT_ROWS(ds=, min=, max=, label=)`: same parameters as `%ASSERT_ROWCOUNT` in stage
   00, but it only writes to the log and never stops the session.
 - `%EX_COMPARE_OK(label=)`: call right after `PROC COMPARE`; it reads `SYSINFO`.
+- `%EX_ASSERT_EQ(actual=, expected=, label=)`: two short values are equal.
 
 The block is copied from [`_setup.sas`](_setup.sas). To change it, edit `_setup.sas` and run
 `python scripts/sync_example_setup.py`; the static checker fails if any copy drifts.
@@ -111,7 +112,16 @@ JD skills are from the Accenture Custom Software Engineer JD (SAS Base & Macros)
 
 ### Group D: Macros
 
-Planned: e22 to e29.
+| # | Title | Topic | Scenario | JD skill | Questions |
+| --- | --- | --- | --- | --- | --- |
+| e22 | [Same report for each client](e22_macro_lists_loops.sas) | `%LET` vs `SYMPUTX` vs `INTO`; lists, `%DO`, `%SCAN`, `&&` | Report per client | Macro development; automation | [answers](answers/e22.md) |
+| e23 | [Unresolved or stale after SYMPUTX](e23_symputx_timing_call_execute.sas) | Compile vs run time; `SYMGET`; `CALL EXECUTE` with `%NRSTR` | Count then reuse | Macro development; debugging | [answers](answers/e23.md) |
+| e24 | [Scope bug in nested macros](e24_macro_scope.sas) | `%LOCAL`/`%GLOBAL`, `%SYMEXIST`, returning a value | Monthly driver loop | Macro development; debugging | [answers](answers/e24.md) |
+| e25 | [Names with &, %, commas, quotes](e25_macro_quoting.sas) | `%STR`, `%NRSTR`, `%BQUOTE`, `%SUPERQ`, `SYMGET` | Client names in titles | Macro development | [answers](answers/e25.md) |
+| e26 | [Debug a generated program](e26_debug_generated_code.sas) | `MPRINT`, `MLOGIC`, `SYMBOLGEN`, `MFILE` (writes to `ODA_HOME`) | Per-plan extracts | Debug and optimize | [answers](answers/e26.md) |
+| e27 | [Validation macro, WARN or ABORT](e27_validate_ds_mode.sas) | Parameter checks, views, `%SYSEVALF`, `%ABORT CANCEL` | Stage output checks | Macro development; validation | [answers](answers/e27.md) |
+| e28 | [Code from a rules table](e28_rules_driven_codegen.sas) | `CALL EXECUTE` vs `INTO` + `%DO`; `%SUPERQ`, `%UNQUOTE` | Data-quality rules | Workflow automation | [answers](answers/e28.md) |
+| e29 | [Fail early on bad parameters](e29_fail_early_params.sas) | Guard clauses, `EXIST`, `VARNUM`, `%RETURN`, status variable | Shared summary macro | Macro development | [answers](answers/e29.md) |
 
 ### Group E: Performance and Production
 
