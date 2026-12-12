@@ -125,7 +125,15 @@ JD skills are from the Accenture Custom Software Engineer JD (SAS Base & Macros)
 
 ### Group E: Performance and Production
 
-Planned: e30 to e36.
+| # | Title | Topic | Scenario | JD skill | Questions |
+| --- | --- | --- | --- | --- | --- |
+| e30 | [Read less](e30_where_if_keep_obs.sas) | `WHERE` vs `IF` (and in a `MERGE`), `KEEP=`, `OBS=`/`FIRSTOBS=`, `FULLSTIMER` | Nightly paid-claims extract | Debug and optimize | [answers](answers/e30.md) |
+| e31 | [Table size and sort settings](e31_compress_buffers_sort.sas) | `COMPRESS=`, `BUFSIZE=`, `BUFNO=`, `SORTSIZE=`, `TAGSORT` | Wide member table | Debug and optimize | [answers](answers/e31.md) |
+| e32 | [Indexes](e32_indexes_idxwhere.sas) | Simple and composite indexes, `IDXWHERE=`, `IDXNAME=`, lost on rebuild | Member lookups | Debug and optimize | [answers](answers/e32.md) |
+| e33 | [Pass-through to a database](e33_pass_through_pattern.sas) | Explicit and implicit pass-through, `SASTRACE` (pattern only; needs a database) | Monthly database summary | Integration | [answers](answers/e33.md) |
+| e34 | [A load you can run twice](e34_rerun_safe_control_table.sas) | Delete-then-insert, control table, skip and force | Daily claims load | Workflow automation | [answers](answers/e34.md) |
+| e35 | [Restatement with audit trail](e35_restatement_audit.sas) | Versions and current flag, `FULL JOIN` diff, audit rows | Restating January totals | Data manipulation; documentation | [answers](answers/e35.md) |
+| e36 | [Call a REST API safely](e36_proc_http_json.sas) | JSON libname; `PROC HTTP` `TIMEOUT=`, status check (live call needs internet; writes to `ODA_HOME`) | Claims feed from a service | Integration | [answers](answers/e36.md) |
 
 ### Group F: Validation, Reporting and Review
 
