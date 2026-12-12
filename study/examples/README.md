@@ -147,7 +147,24 @@ JD skills are from the Accenture Custom Software Engineer JD (SAS Base & Macros)
 
 ### Group G: Debug Drills
 
-Planned: drills 8 to 14 in [`../debug_drills/`](../debug_drills/).
+Short broken snippets in [`../debug_drills/drills.md`](../debug_drills/drills.md), with answers in
+[`../debug_drills/answers.md`](../debug_drills/answers.md). Predict the log first, then run.
+
+| Drill | Bug | Log clue | Related example |
+| --- | --- | --- | --- |
+| 1 | Accumulator without `RETAIN` | Missing values generated | [e02](e02_running_paid_to_date.sas) |
+| 2 | Many-to-many `MERGE` | Repeats of BY values | [e12](e12_many_to_many_merge.sas) |
+| 3 | `WHERE` on a new variable | Variable is not on file | [e30](e30_where_if_keep_obs.sas) |
+| 8 | `BY` without a sort | BY variables are not properly sorted | [e32](e32_indexes_idxwhere.sas) |
+| 9 | Numeric to character | Numeric values have been converted | [e08](e08_character_cleanup.sas) |
+| 10 | Length from the first `SET` | Multiple lengths were specified | [e17](e17_stack_monthly_files.sas) |
+| 11 | `%EVAL` with decimals | A character operand was found | [e27](e27_validate_ds_mode.sas) |
+| 12 | Unresolved macro reference | Apparent symbolic reference | [e22](e22_macro_lists_loops.sas) |
+| 13 | Unbalanced quote in a macro call | None: the session stops answering | [e25](e25_macro_quoting.sas) |
+| 14 | Hash data variable not in the PDV | Undeclared data symbol | [e14](e14_hash_lookup.sas) |
+
+Drills 4 to 6 (macro scope, quoting, timing) go with e24, e25 and e23; drill 7 is a finding in
+this repo's stage 01 code.
 
 ## Related
 
