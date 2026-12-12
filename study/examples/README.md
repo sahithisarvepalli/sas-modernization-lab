@@ -102,7 +102,12 @@ JD skills are from the Accenture Custom Software Engineer JD (SAS Base & Macros)
 
 ### Group C: PROC SQL and Summaries
 
-Planned: e18 to e21.
+| # | Title | Topic | Scenario | JD skill | Questions |
+| --- | --- | --- | --- | --- | --- |
+| e18 | [Claims by plan and month](e18_means_summary_sql.sas) | `PROC MEANS`/`SUMMARY` vs SQL `GROUP BY`; `CLASS` vs `BY`; `NWAY`, `_TYPE_`, `MISSING` | Claims by plan and month | Data manipulation (summaries) | [answers](answers/e18.md) |
+| e19 | [Enrollment counts with missing tiers](e19_freq_missing_levels.sas) | `PROC FREQ` `MISSING` vs `MISSPRINT`, `OUT=`, `SPARSE`, `NLEVELS` | Enrollment counts | Data manipulation; validation | [answers](answers/e19.md) |
+| e20 | [Employer FTE report](e20_sql_fte_report.sas) | SQL `CASE`, `CALCULATED`, `HAVING`, subqueries, `COALESCE` | Employer FTE count | Data manipulation (SQL) | [answers](answers/e20.md) |
+| e21 | [Why is this join slow?](e21_sql_method_indexes.sas) | `_METHOD`, `MSGLEVEL=I`, indexes, Cartesian NOTE | Nightly join tuning | Debug and optimize | [answers](answers/e21.md) |
 
 ### Group D: Macros
 
