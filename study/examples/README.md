@@ -100,15 +100,25 @@ JD skills are from the Accenture Custom Software Engineer JD (SAS Base & Macros)
 | e16 | [Coverage on the date of service](e16_sql_range_join.sas) | `PROC SQL` range join, open-ended spans, match counts, overlaps | Claims to coverage spans | Data manipulation | [answers](answers/e16.md) |
 | e17 | [Stacking monthly files](e17_stack_monthly_files.sas) | `SET` data set lists, `INDSNAME=`, `PROC APPEND` and `FORCE` | Monthly premium extracts | Data manipulation; workflow automation | [answers](answers/e17.md) |
 
-### Planned
+### Group C: PROC SQL and Summaries
 
-| Group | Examples | Topic |
-| --- | --- | --- |
-| C | e18 to e21 | PROC SQL and summaries |
-| D | e22 to e29 | Macros |
-| E | e30 to e36 | Performance and production |
-| F | e37 to e41 | Validation, reporting, and reviewing a junior's program |
-| G | Drills 8 to 14 | New debug drills in [`../debug_drills/`](../debug_drills/) |
+Planned: e18 to e21.
+
+### Group D: Macros
+
+Planned: e22 to e29.
+
+### Group E: Performance and Production
+
+Planned: e30 to e36.
+
+### Group F: Validation, Reporting and Review
+
+Planned: e37 to e41.
+
+### Group G: Debug Drills
+
+Planned: drills 8 to 14 in [`../debug_drills/`](../debug_drills/).
 
 ## Related
 
