@@ -106,6 +106,19 @@ footnote;
     %put NOTE: [EX_COMPARE_OK] PASS &label.: datasets match exactly.;
 %mend EX_COMPARE_OK;
 
+/* --------------------------------------------------------------------------
+   %EX_ASSERT_EQ
+   Compares two short values (counts, codes, macro results) as text, or as
+   integers when both are integers.
+   Usage: %EX_ASSERT_EQ(actual=&n_clients., expected=3, label=e22 clients)
+   -------------------------------------------------------------------------- */
+%macro EX_ASSERT_EQ(actual=, expected=, label=);
+  %if %superq(actual) = %superq(expected) %then
+    %put NOTE: [EX_ASSERT_EQ] PASS &label.: %superq(actual);
+  %else
+    %put %str(E)RROR: [EX_ASSERT_EQ] FAIL &label.: got [%superq(actual)], expected [%superq(expected)];
+%mend EX_ASSERT_EQ;
+
 %put NOTE: study/examples setup loaded.;
 /* ---- SETUP END ---- */
 
