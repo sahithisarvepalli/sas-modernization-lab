@@ -6,10 +6,15 @@ Inputs:  sas_code/macros/validation.sas, found through the PROJECT_ROOT
 Outputs: One "NOTE: [test_validate_ds] PASS ..." line per case, or an ERROR
          line with FAIL. Three WARNING lines are expected (cases 4, 5 and 6,
          all mode=WARN). Case 8 is last on purpose: it stops the program.
-Usage:   In SAS Studio, upload the repo, then submit:
-           options set=PROJECT_ROOT="/home/<your-id>/sas-modernization-lab";
-           %include "%sysget(PROJECT_ROOT)/tests/sas/test_validate_ds.sas";
-         Not run in CI: CI has no SAS.
+Usage:   Upload the repo to SAS OnDemand, open study/examples/_save_logs.sas,
+         replace its last line with
+           %save_log(tests/sas/test_validate_ds)
+         and submit. The log is saved next to this file as
+         test_validate_ds.log; commit it as proof. Case 8 cancels the rest of
+         the submission, so submit "proc printto; run;" afterwards to get the
+         log back in SAS Studio. Not run in CI: CI has no SAS.
+EXPECT-LOG: 3 WARNING [validate_ds]
+EXPECT-LOG: 1 ERROR [validate_ds] mode= must be ABORT or WARN
 */
 %include "%sysget(PROJECT_ROOT)/sas_code/macros/validation.sas";
 
