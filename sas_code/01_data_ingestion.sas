@@ -15,7 +15,8 @@
  * DEPENDS : 00_config_and_macros.sas
  ******************************************************************************/
 
-%include "/workspaces/sas-modernization-lab/sas_code/00_config_and_macros.sas";
+/* PROJECT_ROOT is set by the launcher; stage 00 stops with an ERROR if it is not. */
+%include "%sysget(PROJECT_ROOT)/sas_code/00_config_and_macros.sas";
 
 %AUDIT_LOG(step=01_STAGE_START, status=START,
            msg=%str(Bronze ingestion pipeline started for run &G_PIPELINE_RUN_ID.));

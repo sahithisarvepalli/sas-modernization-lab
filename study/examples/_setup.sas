@@ -20,9 +20,10 @@
  *          to copy it into the examples. The static checker fails if a copy
  *          drifts.
  *
- * Why not stage 00? sas_code/00_config_and_macros.sas hard-codes a dev
- * container path and %AUDIT_LOG writes a file under it, so it errors in SAS
- * OnDemand. %EX_ASSERT_ROWS keeps the same ds=/min=/max=/label= parameters as
+ * Why not stage 00? sas_code/00_config_and_macros.sas needs the repo uploaded
+ * and the PROJECT_ROOT environment variable set, and %AUDIT_LOG writes a file
+ * under it. The examples stay single files that run in SAS OnDemand as they
+ * are. %EX_ASSERT_ROWS keeps the same ds=/min=/max=/label= parameters as
  * %ASSERT_ROWCOUNT but only writes to the log and never stops the session.
  */
 

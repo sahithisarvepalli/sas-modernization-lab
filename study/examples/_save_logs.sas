@@ -15,6 +15,8 @@ Usage:   Open this file in SAS Studio and submit it. As written it runs every
          your home path in the logs with ~.
 */
 %let LAB_DIR = %sysget(HOME)/sas-modernization-lab;
+/* Stage 00 and tests/sas find the repo through PROJECT_ROOT. */
+options set=PROJECT_ROOT="&LAB_DIR.";
 
 /* Run one program, path relative to the repo and without .sas. */
 %macro save_log(program);

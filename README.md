@@ -128,9 +128,14 @@ sas.endsas()
 Run the stages in order from a SAS session (SAS Studio, SAS 9.4, or Viya), or submit them
 through `saspy`:
 
+Every stage finds the repo through the `PROJECT_ROOT` environment variable. Set it before the
+session starts; the dev container sets it for you.
+
 ```python
+import os
 import saspy
 
+os.environ["PROJECT_ROOT"] = os.getcwd()  # the repo folder; SAS inherits it
 sas = saspy.SASsession(cfgfile='saspy_config.py', cfgname='stdio_local')
 for stage in ['01_data_ingestion', '02_data_cleaning',
               '03_aca_business_logic', '04_ods_reporting']:
@@ -139,10 +144,13 @@ for stage in ['01_data_ingestion', '02_data_cleaning',
 sas.endsas()
 ```
 
-Each stage `%include`s stage 00 itself. Both stage 00 and those `%include` lines assume the repo
-sits at `/workspaces/sas-modernization-lab` (the dev container path); making that configurable is
-[Build 1](study/exercises/build_1_project_root.md). This snippet has not been run against a live SAS
-session from this repo. ODS outputs land in `data/processed/reports/`. A notebook version is planned but not in the repo yet.
+In SAS Studio, upload the repo folder and run
+`options set=PROJECT_ROOT="/home/<your-id>/sas-modernization-lab";` before the first stage.
+
+Each stage `%include`s `%sysget(PROJECT_ROOT)/sas_code/00_config_and_macros.sas`. Stage 00 stops
+with `ERROR: [00_CONFIG] Environment variable PROJECT_ROOT is not set or is empty.` when it is
+missing. The static checker fails on a hardcoded root in any `.sas` file. This snippet has not been
+run against a live SAS session from this repo. ODS outputs land in `data/processed/reports/`. A notebook version is planned but not in the repo yet.
 
 Useful commands:
 

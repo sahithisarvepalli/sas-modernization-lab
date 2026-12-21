@@ -21,7 +21,8 @@
  * DEPENDS : 01_data_ingestion.sas must have run first.
  ******************************************************************************/
 
-%include "/workspaces/sas-modernization-lab/sas_code/00_config_and_macros.sas";
+/* PROJECT_ROOT is set by the launcher; stage 00 stops with an ERROR if it is not. */
+%include "%sysget(PROJECT_ROOT)/sas_code/00_config_and_macros.sas";
 
 %AUDIT_LOG(step=02_STAGE_START, status=START,
            msg=%str(Silver cleaning pipeline started));
