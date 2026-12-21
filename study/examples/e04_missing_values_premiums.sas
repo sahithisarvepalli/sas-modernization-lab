@@ -23,8 +23,8 @@
  *          q_total_plus line. That NOTE is the lesson. Nothing else.
  */
 
-/* ---- SETUP BEGIN: copied from study/examples/_setup.sas; edit there, then run scripts/sync_example_setup.py ---- */
-/* Stage 00 turns on MPRINT, MLOGIC and SYMBOLGEN. Here they are off so each
+/* ---- SETUP BEGIN: copied from study/examples/_setup.sas; edit there, then run ci/sync_example_setup.py ---- */
+/* pipeline_config.sas turns on MPRINT, MLOGIC and SYMBOLGEN. Here they are off so each
    example's log shows only what that example is about. Examples that teach
    macro debugging turn them on locally. COMPRESS=NO because compressing
    tiny tables only adds "increased size" NOTEs. */
@@ -36,7 +36,7 @@ footnote;
 
 /* %str(E)RROR resolves to ERROR when the macro runs, but the source line
    echoed in the log does not contain the word, so only real failures match
-   a log search for "ERROR:". Stage 00 does the same with %str(W)ARN. */
+   a log search for "ERROR:". pipeline_config.sas does the same with %str(W)ARN. */
 
 /* --------------------------------------------------------------------------
    %EX_ASSERT_ROWS

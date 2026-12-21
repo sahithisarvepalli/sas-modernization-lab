@@ -1,41 +1,5 @@
-[build-system]
-requires = ["setuptools>=61.0", "wheel"]
-build-backend = "setuptools.build_meta"
-
-[project]
-name = "sas-modernization-lab"
-version = "0.1.0"
-description = "SAS modernization lab — SASPy, SAS Viya, and open-source SAS workflow patterns"
-readme = "README.md"
-requires-python = ">=3.11"
-dependencies = [
-    "pytest>=8.0.0,<9.0.0",
-    "pytest-cov>=4.1.0,<5.0.0",
-    "pyyaml>=6.0.0,<7.0.0",
-    # SASPy: SAS/Python bridge (IOM, HTTP, and COM access modes)
-    "saspy>=5.0.0",
-    # python-swat: SAS Viya CAS (Cloud Analytic Services) client
-    "swat>=1.14.0",
-    # Data science stack required for SASPy DataFrame interchange
-    "pandas>=2.0.0",
-    "numpy>=1.26.0",
-    # HTTP client for SAS Viya REST API workflows
-    "requests>=2.31.0",
-]
-
-[project.optional-dependencies]
-dev = [
-    "ruff>=0.5.0,<1.0.0",
-    "pre-commit>=3.7.0,<4.0.0",
-]
-notebook = [
-    "jupyter>=1.0.0",
-    "ipykernel>=6.0.0",
-]
-
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["src*"]
+# Tool settings for the Python CI checks in ci/. The repo is SAS-first and ships no
+# Python package; install what CI needs with: pip install -r ci/requirements.txt
 
 [tool.ruff]
 line-length = 100
@@ -53,7 +17,7 @@ exclude = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S101"]
+"ci/tests/*" = ["S101"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -62,6 +26,6 @@ line-ending = "auto"
 
 [tool.pytest.ini_options]
 minversion = "6.0"
-addopts = "-ra -q --strict-markers --strict-config --cov=src --cov-report=term-missing"
-testpaths = ["tests"]
+addopts = "-ra -q --strict-markers --strict-config --cov=ci --cov-report=term-missing"
+testpaths = ["ci/tests"]
 python_files = "test_*.py"

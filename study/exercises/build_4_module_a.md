@@ -10,7 +10,7 @@ leans on most. Revision topics: [05](../revision/05_macro_design_and_scope.md),
 
 ## Where
 
-- [`sas_code/modules/module_a_advanced_core/main.sas`](../../sas_code/modules/module_a_advanced_core/main.sas)
+- [`src/modules/module_a_advanced_core/main.sas`](../../src/modules/module_a_advanced_core/main.sas)
 
 ## Part 1: Parameterized Macro
 

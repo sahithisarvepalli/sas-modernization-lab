@@ -1,16 +1,16 @@
 # Build 2: A Python Smoke Test That Can Fail
 
-**Goal:** `tests/test_python_entry.py` fails when a SAS module folder is missing or renamed.
+**Goal:** `ci/tests/test_check_sas_modules.py` (was `tests/test_python_entry.py`) fails when a SAS module folder is missing or renamed.
 
 **Why it matters:** a test that cannot fail proves nothing. Interviewers who look at CI notice.
 Revision topic: [09 Validation](../revision/09_validation.md).
 
 ## Where
 
-- [`src/python/interop_entry.py`](../../src/python/interop_entry.py): `MODULE_ROOTS` lists
-  `src/sas/module_*`, but the modules live in `sas_code/modules/`. The payload returns names only,
+- [`ci/check_sas_modules.py`](../../ci/check_sas_modules.py): `MODULE_ROOTS` lists
+  `src/sas/module_*`, but the modules live in `src/modules/`. The payload returns names only,
   so the test passes anyway.
-- [`tests/test_python_entry.py`](../../tests/test_python_entry.py)
+- [`ci/tests/test_check_sas_modules.py`](../../ci/tests/test_check_sas_modules.py)
 
 ## Hints
 
@@ -21,7 +21,7 @@ Revision topic: [09 Validation](../revision/09_validation.md).
 
 ## Acceptance Criteria
 
-- [ ] `MODULE_ROOTS` (or its replacement) points at `sas_code/modules/`.
+- [ ] `MODULE_ROOTS` (or its replacement) points at `src/modules/`.
 - [ ] A test using `tmp_path` proves a missing module is reported.
 - [ ] The existing smoke test still passes on the real repo.
 - [ ] `ruff check` passes.

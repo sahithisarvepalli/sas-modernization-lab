@@ -20,7 +20,7 @@ jobs:
           python-version: '3.11'
 
       - name: Verify required structure and docs
-        run: python scripts/check_repo_guardrails.py
+        run: python ci/check_repo_guardrails.py
 
       - name: Secret pattern grep
         run: |

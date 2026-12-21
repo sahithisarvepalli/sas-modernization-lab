@@ -27,8 +27,8 @@ proxy. Check the status code, then the content.
 
 ## In This Repo
 
-- Built: [`src/python/saspy_session.py`](../../src/python/saspy_session.py) and
-  [`viya_client.py`](../../src/python/viya_client.py) (not tested against a live server).
+- Built: [`integrations/python/saspy_session.py`](../../integrations/python/saspy_session.py) and
+  [`viya_client.py`](../../integrations/python/viya_client.py) (not tested against a live server).
 - Stubs: Module B (control table, [Build 5](../exercises/build_5_module_b_control_table.md)) and
   Module C (`PROC HTTP`, [Build 6](../exercises/build_6_module_c_proc_http.md)).
 - Not built: a SAS vs. Python parity check ([Build 8](../exercises/build_8_migration_parity.md)).

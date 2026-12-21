@@ -24,44 +24,48 @@ libname, no input files.
 The SETUP block near the top of each file sets quiet options and defines three log-only
 checks:
 
-- `%EX_ASSERT_ROWS(ds=, min=, max=, label=)`: same parameters as `%ASSERT_ROWCOUNT` in stage
-  00, but it only writes to the log and never stops the session.
+- `%EX_ASSERT_ROWS(ds=, min=, max=, label=)`: same parameters as `%ASSERT_ROWCOUNT` in
+  `pipeline_config.sas`, but it only writes to the log and never stops the session.
 - `%EX_COMPARE_OK(label=)`: call right after `PROC COMPARE`; it reads `SYSINFO`.
 - `%EX_ASSERT_EQ(actual=, expected=, label=)`: two short values are equal.
 
 The block is copied from [`_setup.sas`](_setup.sas). To change it, edit `_setup.sas` and run
-`python scripts/sync_example_setup.py`; the static checker fails if any copy drifts.
+`python ci/sync_example_setup.py`; the static checker fails if any copy drifts.
 
-Stage 00 is not used: it needs the repo uploaded and `PROJECT_ROOT` set, and `%AUDIT_LOG`
+`pipeline_config.sas` is not used: it needs the repo uploaded and `PROJECT_ROOT` set, and `%AUDIT_LOG`
 writes a file under it. The examples stay single files that run with nothing else.
 
-CI has no SAS. The static checker (`python scripts/check_sas_static.py`) covers this
+CI has no SAS. The static checker (`python ci/check_sas_static.py`) covers this
 folder for header tags, absolute libnames, shell-execution patterns and SETUP block drift
 only. Proof that an example runs is its saved log; see [Saved logs](#saved-logs).
 
 ## Saved Logs
 
-A program's log is saved next to it with the same name: `e17_stack_monthly_files.sas` and
-`e17_stack_monthly_files.log`. Commit them together. This works for any `.sas` file in the
-repo, not only the examples. CI (`python scripts/check_sas_logs.py`) fails when a saved log:
+A program's log is saved under `results/logs/` at the same path as the program:
+`study/examples/e17_stack_monthly_files.sas` has its log at
+`results/logs/study/examples/e17_stack_monthly_files.log`. Commit the log with the program it
+belongs to. This works for any `.sas` file in the repo, not only the examples. CI
+(`python ci/check_sas_logs.py`) fails when a saved log:
 
 - has an `ERROR:` or `WARNING:` line that the program does not declare;
 - is older than its program (the `.sas` changed in a later commit, or has uncommitted
   changes, and the `.log` did not);
 - still has your SAS OnDemand home path in it;
-- has no `.sas` file of the same name beside it.
+- has no program at the matching path;
+- sits beside its program instead of under `results/logs/`.
 
 An example with no log yet is only listed. Echoed source lines start with a line number, so
 `%put %str(E)RROR: ...;` in the code never counts; only real output does.
 
-**Saving logs.** Put the repo in your SAS OnDemand home with [`_get_repo.sas`](_get_repo.sas)
-([steps](../../docs/SAS_ONDEMAND.md)), open [`_save_logs.sas`](_save_logs.sas) in SAS Studio and
-submit it. It runs every example and writes each log beside its program. To run one program,
-change its last line to, for example, `%save_log(study/examples/e17_stack_monthly_files)`.
-Then submit [`_zip_logs.sas`](_zip_logs.sas), download `sas-lab-logs.zip` from your home folder
-and run `unzip -o sas-lab-logs.zip` at the top of your clone; every log lands beside its
-program. Commit them. The pre-commit hook replaces your home path with `~`; without the hook,
-run `python scripts/check_sas_logs.py --fix`.
+**Saving logs.** Put the repo in your SAS OnDemand home with
+[`get_repo.sas`](../../ondemand/get_repo.sas) ([steps](../../docs/SAS_ONDEMAND.md)), open
+[`save_logs.sas`](../../ondemand/save_logs.sas) in SAS Studio and submit it. It runs every
+example and writes each log under `results/logs/`. To run one program, change its last line
+to, for example, `%save_log(study/examples/e17_stack_monthly_files)`. Then submit
+[`zip_results.sas`](../../ondemand/zip_results.sas), download `sas-lab-results.zip` from your
+home folder and run `unzip -o sas-lab-results.zip` at the top of your clone; every log lands
+under `results/logs/`. Commit them. The pre-commit hook replaces your home path with `~`;
+without the hook, run `python ci/check_sas_logs.py --fix`.
 
 **Declaring a lesson's warning.** When an example teaches a warning or error on purpose, add a
 line to its header with how many times it appears and text from the message's first line:
@@ -200,7 +204,7 @@ Short broken snippets in [`../debug_drills/drills.md`](../debug_drills/drills.md
 | 14 | Hash data variable not in the PDV | Undeclared data symbol | [e14](e14_hash_lookup.sas) |
 
 Drills 4 to 6 (macro scope, quoting, timing) go with e24, e25 and e23; drill 7 is a finding in
-this repo's stage 01 code.
+this repo's `ingest_raw_to_bronze.sas`.
 
 ## Related
 

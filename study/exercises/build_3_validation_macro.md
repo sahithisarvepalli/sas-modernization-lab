@@ -1,7 +1,7 @@
 # Build 3: One Validation Macro With mode=ABORT|WARN
 
-**Goal:** replace `%ASSERT_ROWCOUNT` (stage 00) and `%validate_dataset`
-(`sas_code/macros/validation.sas`) with one macro that checks existence and row count and either
+**Goal:** replace `%ASSERT_ROWCOUNT` (`pipeline_config.sas`) and `%validate_dataset`
+(`src/macros/validation.sas`) with one macro that checks existence and row count and either
 stops or warns.
 
 **Why it matters:** two macros that do almost the same thing drift apart and confuse callers.
@@ -16,7 +16,7 @@ One well-parameterized macro is the core skill of a shared macro library. Revisi
 2. Use `NLOBS`. Handle `-1` (views) with a fallback count.
 3. Close what you open on every path.
 4. Keep `%AUDIT_LOG` as the single place that writes results.
-5. Keep a thin `%ASSERT_ROWCOUNT` wrapper that calls the new macro, so stages 01 to 03 do not
+5. Keep a thin `%ASSERT_ROWCOUNT` wrapper that calls the new macro, so the ingest, clean and ACA-rules programs do not
    change in the same commit. Or change the callers in a separate commit.
 
 ## Acceptance Criteria
@@ -26,6 +26,6 @@ One well-parameterized macro is the core skill of a shared macro library. Revisi
 - [ ] `mode=WARN` logs and continues; `mode=ABORT` logs and stops; any other value is an error.
 - [ ] Works on a dataset, a view, and a missing dataset (write down what each should do).
 - [ ] No duplicate validation macro left.
-- [ ] `python scripts/check_sas_static.py` passes.
+- [ ] `python ci/check_sas_static.py` passes.
 
 **Suggested commit message:** `macros: merge row-count validators into %validate_ds with mode=ABORT|WARN`

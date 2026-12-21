@@ -39,7 +39,7 @@ makes everything look different.
 
 ## In This Repo
 
-- Built: `%ASSERT_ROWCOUNT`, `%CHECK_NULLS`, and the reference checks in stage 02.
+- Built: `%ASSERT_ROWCOUNT`, `%CHECK_NULLS`, and the reference checks in `clean_bronze_to_silver.sas`.
 - Not built: any `PROC COMPARE` or double-programming check. The restatement path in
   [Build 7](../exercises/build_7_restatement.md) is the place to add one.
 

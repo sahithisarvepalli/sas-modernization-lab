@@ -7,7 +7,7 @@ __pycache__/
 .venv/
 
 # SASPy personal config — contains credentials, never commit
-config/sascfg_personal.py
+integrations/python/sascfg_personal.py
 config/.authinfo
 
 # SAS data and output artifacts
@@ -20,3 +20,8 @@ config/.authinfo
 # Jupyter checkpoints
 .ipynb_checkpoints/
 *.ipynb
+
+# Output from SAS OnDemand runs: commit results/logs/, not these
+results/reports/*
+!results/reports/.gitkeep
+sas-lab-results.zip

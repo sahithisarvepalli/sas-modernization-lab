@@ -2,15 +2,14 @@
 
 help:
 	@echo "SAS Modernization Lab"
-	@echo "  make install   - Install project and dev dependencies"
+	@echo "  make install   - Install the CI tooling (ci/requirements.txt)"
 	@echo "  make lint      - Run Python and markdown lint checks"
-	@echo "  make test      - Run bootstrap smoke tests"
-	@echo "  make validate  - Run repo guardrails, SAS checks, and pre-commit"
+	@echo "  make test      - Run the tests of the CI checks (ci/tests)"
+	@echo "  make validate  - Run SAS static, saved-log, module and repo checks, and pre-commit"
 
 install:
 	python -m pip install --upgrade pip setuptools wheel
-	python -m pip install -r requirements.txt
-	python -m pip install -e .[dev]
+	python -m pip install -r ci/requirements.txt
 
 clean:
 	find . -type d -name '__pycache__' -prune -exec rm -rf {} +
@@ -19,19 +18,20 @@ clean:
 	find . -type f -name '.coverage' -delete
 
 lint:
-	ruff check src tests scripts
+	ruff check ci integrations
 	@if command -v markdownlint >/dev/null 2>&1; then \
-		markdownlint README.md CONTRIBUTING.md $$(find docs -name '*.md' -print) .github/pull_request_template.md pipelines/README.md; \
+		markdownlint README.md CONTRIBUTING.md CLAUDE.md $$(find docs .claude -name '*.md' -print) .github/pull_request_template.md src/README.md tests/README.md results/README.md ondemand/README.md ci/README.md integrations/python/README.md; \
 	else \
 		echo "markdownlint not found; install via devcontainer or npm"; \
 		exit 1; \
 	fi
 
 test:
-	pytest tests -v
+	pytest ci/tests -v
 
 validate:
-	python scripts/check_sas_static.py
-	python scripts/check_sas_logs.py
-	python scripts/check_repo_guardrails.py
+	python ci/check_sas_static.py
+	python ci/check_sas_logs.py
+	python ci/check_sas_modules.py
+	python ci/check_repo_guardrails.py
 	pre-commit run --all-files

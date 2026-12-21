@@ -38,9 +38,9 @@ outer loop runs the wrong number of times (or forever) with no error.
 
 ## In This Repo
 
-- [`macros/validation.sas`](../../sas_code/macros/validation.sas): `%validate_ds` declares every
+- [`macros/validation.sas`](../../src/macros/validation.sas): `%validate_ds` declares every
   internal variable `%local` and only its two results `%global`. Check every macro in
-  [`00_config_and_macros.sas`](../../sas_code/00_config_and_macros.sas) for the same discipline.
+  [`pipeline_config.sas`](../../src/pipeline/pipeline_config.sas) for the same discipline.
 - `%ASSERT_ROWCOUNT` and `%validate_dataset` used to do almost the same thing. [Build 3](../exercises/build_3_validation_macro.md)
   merged them into `%validate_ds`, with `%ASSERT_ROWCOUNT` kept as a one-line wrapper so the stages
   did not change.

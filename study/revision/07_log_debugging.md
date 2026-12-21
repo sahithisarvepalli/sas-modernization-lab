@@ -27,10 +27,10 @@ can still produce wrong numbers.
 
 ## In This Repo
 
-- [`00_config_and_macros.sas`](../../sas_code/00_config_and_macros.sas) turns on `MPRINT`,
+- [`pipeline_config.sas`](../../src/pipeline/pipeline_config.sas) turns on `MPRINT`,
   `MLOGIC`, `SYMBOLGEN`, `FULLSTIMER` for every run. Fine for learning; in production you would
   switch them on per job or per macro. How would you make that a parameter?
-- [Debug drills](../debug_drills/drills.md), including drill 7 from this repo's own stage 01.
+- [Debug drills](../debug_drills/drills.md), including drill 7 from this repo's own `ingest_raw_to_bronze.sas`.
 
 ## Interview Questions
 
