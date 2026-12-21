@@ -111,31 +111,14 @@ options nodlcreatedir;
 
 /* ==========================================================================
    SECTION 5: Row-Count Assertion Macro — %ASSERT_ROWCOUNT
-   Aborts the pipeline if a dataset has fewer rows than expected.
+   Kept as a thin wrapper so stages 01 to 03 do not change. The check itself
+   is %validate_ds in sas_code/macros/validation.sas (one macro for the repo).
    Usage: %ASSERT_ROWCOUNT(ds=SILVER.hr_payroll_clean, min=1, label=Payroll)
    ========================================================================== */
-%macro ASSERT_ROWCOUNT(ds=, min=0, max=99999999, label=);
-  %local _dsid _nobs _rc;
-  %let _dsid = %sysfunc(open(&ds.));
+%include "&PROJECT_ROOT./sas_code/macros/validation.sas";
 
-  %if &_dsid. = 0 %then %do;
-    %AUDIT_LOG(step=%str(ASSERT: &label.), status=ERROR,
-               msg=%str(Dataset &ds. does not exist or cannot be opened));
-    %abort cancel;
-  %end;
-
-  %let _nobs = %sysfunc(attrn(&_dsid., nobs));
-  %let _rc   = %sysfunc(close(&_dsid.));
-
-  %if %eval(&_nobs. < &min.) or %eval(&_nobs. > &max.) %then %do;
-    %AUDIT_LOG(step=%str(ASSERT: &label.), status=ERROR, records=&_nobs.,
-               msg=%str(Row count &_nobs. outside bounds [&min., &max.] for &ds.));
-    %abort cancel;
-  %end;
-  %else %do;
-    %AUDIT_LOG(step=%str(ASSERT: &label.), status=SUCCESS, records=&_nobs.,
-               msg=%str(Row count &_nobs. is within expected bounds));
-  %end;
+%macro ASSERT_ROWCOUNT(ds=, min=0, max=, label=);
+  %validate_ds(ds=&ds., min=&min., max=&max., mode=ABORT, label=&label.)
 %mend ASSERT_ROWCOUNT;
 
 /* ==========================================================================

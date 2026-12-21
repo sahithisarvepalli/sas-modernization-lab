@@ -4,19 +4,19 @@ This is a practice pipeline on simulated data. This page lists, honestly, what t
 and stages would need before they could run in production. It answers the common review
 question: "How is this different from a production macro library?"
 
-## `%ASSERT_ROWCOUNT` (stage 00)
+## `%validate_ds` and `%ASSERT_ROWCOUNT`
 
-What it does: opens a dataset with `%SYSFUNC(OPEN)`, reads the row count with `ATTRN`, writes
-SUCCESS or ERROR to `%AUDIT_LOG`, and stops with `%ABORT CANCEL` when the count is outside
-`min`/`max`.
+What it does: `%validate_ds` in [`macros/validation.sas`](../../sas_code/macros/validation.sas)
+checks that a dataset or view exists and that its row count is inside `min`/`max`. It counts with
+`ATTRN(NLOBS)`, or `PROC SQL count(*)` for a view, writes to `%AUDIT_LOG` when stage 00 is loaded,
+and either warns (`mode=WARN`) or stops with `%ABORT CANCEL` (`mode=ABORT`). `%ASSERT_ROWCOUNT` in
+stage 00 is now a thin wrapper that calls it with `mode=ABORT` ([Build 3](../exercises/build_3_validation_macro.md)).
 
 | Gap | Why it matters | Production version |
 | --- | --- | --- |
-| Uses `ATTRN(..., NOBS)` | Counts rows marked deleted; returns -1 for views and some engines | `NLOBS` (as `validation.sas` does), with a fallback `PROC SQL count(*)` when it is -1 |
-| `max=99999999` default | A magic number | Leave `max` empty and skip the upper check when blank |
-| Always aborts | Some checks should warn, not stop | `mode=ABORT\|WARN` ([Build 3](../exercises/build_3_validation_macro.md)) |
-| Overlaps `%validate_dataset` | Two macros, two behaviours for one job | One macro ([Build 3](../exercises/build_3_validation_macro.md)) |
-| Not tested | No SAS runtime in CI | A small test harness run on a SAS server, or a saspy test outside CI |
+| Not run in CI | No SAS runtime in CI | [`tests/sas/test_validate_ds.sas`](../../tests/sas/test_validate_ds.sas) is run by hand in SAS OnDemand; a saved log would make it reviewable |
+| Counts only | Row counts miss bad keys and nulls | Add `key=` and a null limit, as example [e27](../examples/e27_validate_ds_mode.sas) does |
+| `%AUDIT_LOG` prints `WARN:` for errors and warnings | Log scanners only see `ERROR:` and `WARNING:` | `%validate_ds` also writes its own `ERROR:` or `WARNING:` line; fixing `%AUDIT_LOG` is below |
 
 ## `%AUDIT_LOG` (stage 00)
 
