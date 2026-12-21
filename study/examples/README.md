@@ -24,8 +24,8 @@ libname, no input files.
 The SETUP block near the top of each file sets quiet options and defines three log-only
 checks:
 
-- `%EX_ASSERT_ROWS(ds=, min=, max=, label=)`: same parameters as `%ASSERT_ROWCOUNT` in stage
-  00, but it only writes to the log and never stops the session.
+- `%EX_ASSERT_ROWS(ds=, min=, max=, label=)`: same parameters as `%ASSERT_ROWCOUNT` in
+  `pipeline_config.sas`, but it only writes to the log and never stops the session.
 - `%EX_COMPARE_OK(label=)`: call right after `PROC COMPARE`; it reads `SYSINFO`.
 - `%EX_ASSERT_EQ(actual=, expected=, label=)`: two short values are equal.
 

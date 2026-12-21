@@ -7,87 +7,48 @@ and the logs from running them in SAS OnDemand for Academics as proof that they 
 [![SAS OnDemand](https://img.shields.io/badge/runs%20in-SAS%20OnDemand%20for%20Academics-0275d8)](docs/SAS_ONDEMAND.md)
 [![Dev Containers](https://img.shields.io/badge/Dev%20Container-ready-007ACC?logo=visualstudiocode)](https://containers.dev)
 
+> **Running code in SAS OnDemand?** Start with the
+> [SAS OnDemand workflow guide](docs/SAS_ONDEMAND.md): setup after a clone, running a
+> program, what counts as verified, and which logs to commit.
+
 ## Repository Map
 
 ```text
 sas-modernization-lab/
-├── src/                 SAS source
-│   ├── pipeline/        ACA pipeline; run_pipeline.sas runs it in order
-│   ├── macros/          Reusable macros (logging, %validate_ds)
-│   └── modules/         Modules A, B and C
+├── src/                 SAS source: pipeline/, macros/, modules/
 ├── tests/               SAS test programs
-├── results/             What SAS OnDemand produced, committed as proof
-│   ├── logs/            One .log per program, at the program's path
-│   └── reports/         ODS Excel and PDF reports
+├── results/             logs/ from SAS OnDemand runs (committed); reports/ (ignored)
 ├── data/                raw/ CSV inputs; processed/ Bronze, Silver, Gold datasets
-├── ondemand/            Submit these in SAS Studio: get_repo, save_logs, zip_results
-├── study/               SAS field guide: topics, worked examples e01 to e41, drills, builds
-├── docs/                Architecture, SAS OnDemand guide, ACA rules, roadmap, templates
+├── ondemand/            Submit in SAS Studio: get_repo, check_setup, save_logs, zip_results
+├── study/               SAS field guide: topics, examples e01 to e41, drills, builds
+├── docs/                Guides and reference
 ├── ci/                  Python checks that CI runs, and their tests
 ├── integrations/python/ Optional SASPy and SAS Viya helpers (not used by CI)
 ├── config/              .env.example (PROJECT_ROOT)
-└── CLAUDE.md            Rules for Claude and other agents working in this repo
+└── CLAUDE.md            Rules for Claude and other agents
 ```
 
-Each main folder has a short README: [`src/`](src/README.md), [`tests/`](tests/README.md),
-[`results/`](results/README.md), [`ondemand/`](ondemand/README.md), [`ci/`](ci/README.md).
+Folder READMEs: [`src/`](src/README.md), [`tests/`](tests/README.md),
+[`results/`](results/README.md), [`ondemand/`](ondemand/README.md), [`ci/`](ci/README.md),
+[`integrations/python/`](integrations/python/README.md).
 
-## SAS OnDemand Workflow
+## Workflow in Brief
 
-You edit and push in VS Code, run in SAS OnDemand, and bring the logs back to GitHub. Nothing
-is pushed from SAS OnDemand.
+1. Edit in VS Code and push a branch.
+2. In SAS Studio, submit `get_repo.sas` to pull it, then `check_setup.sas`.
+3. Run programs through `save_logs.sas`; check them against
+   [When Is It Verified?](docs/SAS_ONDEMAND.md#when-is-it-verified).
+4. Submit `zip_results.sas`, unzip the download into your clone, commit `results/logs/`, push.
+5. CI checks every saved log against its program.
 
-| Where | What happens there |
-| --- | --- |
-| VS Code (your clone) | Edit code, commit, push. The only place you push from. |
-| GitHub | Holds the code; CI checks every push. |
-| SAS OnDemand | Runs the code. `get_repo.sas` pulls from GitHub. |
-
-1. **Push.** Commit your change in VS Code and push the branch.
-2. **Pull into SAS OnDemand.** In SAS Studio, submit your saved copy of
-   [`ondemand/get_repo.sas`](ondemand/get_repo.sas). It clones the repo into
-   `~/sas-modernization-lab` the first time and pulls after that. To test a pull request,
-   set `BRANCH` in it ([steps](docs/SAS_ONDEMAND.md#test-an-open-pull-request)).
-3. **Run and save logs.** Open [`ondemand/save_logs.sas`](ondemand/save_logs.sas) and submit
-   it. By default it runs every study example; change its last line to run something else:
-
-   ```sas
-   %save_log(src/pipeline/run_pipeline)
-   %save_log(tests/test_validate_ds)
-   ```
-
-   Each log is written under `results/logs/` at the program's path.
-4. **Zip the results.** Submit [`ondemand/zip_results.sas`](ondemand/zip_results.sas) and
-   download `sas-lab-results.zip` from your home folder (right click, **Download**).
-5. **Commit the results.** At the top of your clone:
-
-   ```bash
-   unzip -o ~/Downloads/sas-lab-results.zip
-   git add results/logs
-   git commit -m "test: save SAS OnDemand logs"
-   git push
-   ```
-
-   The pre-commit hook replaces your SAS OnDemand home path in the logs with `~`.
-6. **CI verifies.** `ci/check_sas_logs.py` fails when a log has an `ERROR:` or `WARNING:` its
-   program does not declare with `EXPECT-LOG:`, is older than its program, or has no program at
-   the matching path ([details](results/README.md)).
-
-First-time setup and what to do when a clone or pull fails: [`docs/SAS_ONDEMAND.md`](docs/SAS_ONDEMAND.md).
+Every step in detail: [`docs/SAS_ONDEMAND.md`](docs/SAS_ONDEMAND.md).
 
 ## The ACA Pipeline
 
-Raw CSV files go to Bronze, Silver and Gold datasets and then to Excel and PDF reports.
+Raw CSVs become Bronze, Silver and Gold datasets and then Excel and PDF reports.
 [`src/pipeline/run_pipeline.sas`](src/pipeline/run_pipeline.sas) runs the programs in order;
-[`src/README.md`](src/README.md) says what each one does. Every program finds the repo through
-the `PROJECT_ROOT` environment variable, and
-[`pipeline_config.sas`](src/pipeline/pipeline_config.sas) stops with
-`ERROR: [PIPELINE_CONFIG] Environment variable PROJECT_ROOT is not set or is empty.` when it is
-missing. `save_logs.sas` sets it for you in SAS OnDemand; elsewhere see
-[`config/.env.example`](config/.env.example).
-
-The ACA rules the pipeline models (IRC §4980H thresholds, 1095-C offer codes) and the SAS
-techniques it uses are in [`docs/ACA_RULES.md`](docs/ACA_RULES.md).
+[`src/README.md`](src/README.md) says what each one does, and
+[`docs/ACA_RULES.md`](docs/ACA_RULES.md) has the ACA rules and SAS techniques behind them.
 
 ## What Is Built
 
@@ -99,43 +60,35 @@ techniques it uses are in [`docs/ACA_RULES.md`](docs/ACA_RULES.md).
 | Modules A, B, C | Stubs ([Build 4 to 6](docs/ROADMAP.md)) |
 | SAS tests | [`tests/test_validate_ds.sas`](tests/test_validate_ds.sas) |
 | Saved SAS OnDemand logs | Checked in CI; none saved yet |
-| SASPy and Viya REST helpers in `integrations/python/` | Built, not tested against a live SAS server |
+| SASPy and Viya REST helpers | Built, not tested against a live SAS server |
 | Execution notebook | Planned, not in the repo yet |
 
 ## Study Guide
 
 [`study/`](study/README.md) is a SAS field guide built on this repo: ten topic pages, 41 worked
-examples, debug drills, eight build exercises, and production readiness notes. Each topic page
-points at the pipeline code where the technique is used. Useful for revising SAS Base and
-Macros or preparing for SAS programming interviews. What changed and when is in
-[`docs/PROGRESS_LOG.md`](docs/PROGRESS_LOG.md).
+examples, debug drills, eight build exercises, and production readiness notes. Useful for
+revising SAS Base and Macros or preparing for SAS programming interviews.
 
-## Local Development and Checks
-
-Open the repo in VS Code and choose **Reopen in Container** (Docker Desktop and the Dev
-Containers extension), or use a virtual environment:
+## Local Checks
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
 make install    # CI tooling only: pip install -r ci/requirements.txt
-make lint       # ruff on ci/ and integrations/, markdownlint
-make test       # pytest ci/tests
-make validate   # SAS static checks, saved-log check, module check, guardrails, pre-commit
+make lint
+make test
+make validate
 ```
 
-CI runs the same checks on every push and pull request
-([`.github/workflows/`](.github/workflows/)). CI has no SAS: proof that SAS code runs is its
-saved log in `results/logs/`.
+CI runs the same checks on every push. What each check does: [`ci/README.md`](ci/README.md).
+The dev container sets everything up: open the repo in VS Code and choose **Reopen in Container**.
 
-## More Docs
+## Docs
 
-- [`docs/SAS_ONDEMAND.md`](docs/SAS_ONDEMAND.md): SAS OnDemand setup, pulling, testing a branch
+- [`docs/SAS_ONDEMAND.md`](docs/SAS_ONDEMAND.md): the SAS OnDemand workflow, end to end
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): how the pieces connect
 - [`docs/ACA_RULES.md`](docs/ACA_RULES.md): ACA rules, 1095-C codes, SAS techniques
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): the eight build exercises
-- [`docs/OPERATIONS_RUNBOOK.md`](docs/OPERATIONS_RUNBOOK.md), [`docs/MIGRATION_GUIDE.md`](docs/MIGRATION_GUIDE.md)
-- [`docs/templates/`](docs/templates/): technical spec and test plan templates
+- [`docs/PROGRESS_LOG.md`](docs/PROGRESS_LOG.md): what changed and when
+- [`docs/OPERATIONS_RUNBOOK.md`](docs/OPERATIONS_RUNBOOK.md), [`docs/MIGRATION_GUIDE.md`](docs/MIGRATION_GUIDE.md), [`docs/templates/`](docs/templates/)
 
 ## Contributing
 

@@ -11,13 +11,16 @@ run. CI has no SAS. Python exists only to check the SAS.
 | `src/macros/`, `src/modules/` | Reusable macros; modules with `main.sas` | Macros grouped by purpose (`logging.sas`, `validation.sas`) |
 | `tests/` | SAS tests `test_<what>.sas` | PASS NOTE / FAIL ERROR line per case |
 | `results/logs/` | Saved SAS OnDemand logs | Same path as the program: `results/logs/<program path>.log` |
-| `results/reports/` | ODS output | Written by the pipeline |
-| `ondemand/` | Programs submitted in SAS Studio | `get_repo`, `save_logs`, `zip_results` |
+| `results/reports/` | ODS output | Written by the pipeline; git-ignored, never committed |
+| `ondemand/` | Programs submitted in SAS Studio | `get_repo`, `check_setup`, `save_logs`, `zip_results` |
 | `study/` | Field guide and examples e01 to e41 | Each example runs as one file |
 | `ci/` | Python CI checks and their pytest tests | Standard library only |
 | `integrations/python/` | Optional SASPy and Viya helpers | Not used by CI; add nothing here unasked |
 
 No new top-level folders, and no Python outside `ci/` and `integrations/python/`.
+
+`docs/SAS_ONDEMAND.md` is the source of truth for the SAS OnDemand workflow and for what
+counts as verified. The README only links to it; keep detail out of the README.
 
 ## SAS Rules
 

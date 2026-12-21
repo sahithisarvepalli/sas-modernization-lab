@@ -7,7 +7,7 @@
 3. Update docs when behavior or operating steps change.
 4. Keep SAS examples free of secrets and absolute local paths.
 5. Run changed SAS programs in SAS OnDemand and commit their logs under `results/logs/`
-   ([workflow](README.md#sas-ondemand-workflow)).
+   ([workflow](docs/SAS_ONDEMAND.md)).
 6. Add a row to [`docs/PROGRESS_LOG.md`](docs/PROGRESS_LOG.md) when a change adds or fixes
    something real.
 

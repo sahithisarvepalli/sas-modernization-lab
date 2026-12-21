@@ -20,3 +20,8 @@ config/.authinfo
 # Jupyter checkpoints
 .ipynb_checkpoints/
 *.ipynb
+
+# Output from SAS OnDemand runs: commit results/logs/, not these
+results/reports/*
+!results/reports/.gitkeep
+sas-lab-results.zip

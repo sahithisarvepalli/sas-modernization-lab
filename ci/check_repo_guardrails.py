@@ -28,6 +28,8 @@ REQUIRED_PATHS = [
     Path("results/logs"),
     Path("results/reports"),
     Path("ondemand/get_repo.sas"),
+    Path("ondemand/check_setup.sas"),
+    Path("docs/SAS_ONDEMAND.md"),
     Path("ondemand/save_logs.sas"),
     Path("ondemand/zip_results.sas"),
     # Supporting structure

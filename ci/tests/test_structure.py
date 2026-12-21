@@ -28,6 +28,8 @@ REQUIRED_PATHS = [
     # SAS tests, SAS OnDemand runners, saved results
     "tests/test_validate_ds.sas",
     "ondemand/get_repo.sas",
+    "ondemand/check_setup.sas",
+    "docs/SAS_ONDEMAND.md",
     "ondemand/save_logs.sas",
     "ondemand/zip_results.sas",
     "results/logs",

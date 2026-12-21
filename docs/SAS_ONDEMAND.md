@@ -1,36 +1,42 @@
-# Using This Repo in SAS OnDemand
+# SAS OnDemand Workflow
 
-SAS can clone a Git repository itself. One small program,
-[`ondemand/get_repo.sas`](../ondemand/get_repo.sas), puts the whole repo in your
-SAS OnDemand home folder and brings it up to date later. You paste it once; after that there is
-nothing to copy by hand.
+How code in this repo gets from VS Code to SAS OnDemand for Academics and back, and what
+proves that it ran. This page is the source of truth for that workflow; the
+[root README](../README.md) only summarizes it.
 
-The whole repo matters for more than the examples: `pipeline_config.sas`, `tests/` and
-[`save_logs.sas`](../ondemand/save_logs.sas) `%include` other files by their place in
-the repo, so a few pasted files are not enough to run them.
+1. [How the Pieces Fit](#how-the-pieces-fit)
+2. [One-Time Setup](#one-time-setup)
+3. [After Every Clone or Pull](#after-every-clone-or-pull)
+4. [Running a SAS Program](#running-a-sas-program)
+5. [When Is It Verified?](#when-is-it-verified)
+6. [Saving Logs and Outputs](#saving-logs-and-outputs)
+7. [Testing an Open Pull Request](#testing-an-open-pull-request)
+8. [Troubleshooting](#troubleshooting)
+
+These programs have not been run in SAS OnDemand from this repo yet. The first run confirms
+them; if a step fails, the `ERROR:` line says what to do, and the upload steps under
+[If the Clone Fails](#if-the-clone-fails) still work.
 
 ## How the Pieces Fit
 
 | Where | What you do there |
 | --- | --- |
 | VS Code (your clone) | Edit code, commit, push to GitHub. The only place you push from. |
-| GitHub | Holds the code. SAS OnDemand reads it from here. |
+| GitHub | Holds the code; CI checks every push, including the saved logs. |
 | SAS OnDemand | Run code. `get_repo.sas` pulls the latest code from GitHub; nothing is pushed from here. |
 
 The loop is always the same:
 
 1. Change code in VS Code and push.
-2. In SAS OnDemand, submit `get_repo.sas` to pull it, then run the programs.
-3. To keep logs, zip them in SAS OnDemand, download the zip, unzip it into your clone in
-   VS Code, commit and push.
+2. In SAS OnDemand, submit `get_repo.sas` to pull it, then `check_setup.sas`.
+3. Run the programs and check them against [When Is It Verified?](#when-is-it-verified).
+4. Save the logs, zip them, download the zip, unzip it into your clone, commit and push.
 
-If you change a file in SAS Studio to try something, copy the change into the same file in
-VS Code (or download the file and replace it), commit and push from there. Then delete the
-SAS OnDemand folder and submit `get_repo.sas` again so both copies match.
-
-These programs have not been run in SAS OnDemand from this repo yet. The first run confirms
-them; if a step fails, the `ERROR:` line says what to do, and the upload steps at the end still
-work.
+SAS can clone a Git repository itself, so you paste one program,
+[`ondemand/get_repo.sas`](../ondemand/get_repo.sas), once; after that there is nothing to copy
+by hand. The whole repo matters: `pipeline_config.sas`, the tests and
+[`save_logs.sas`](../ondemand/save_logs.sas) `%include` other files by their place in the repo,
+so a few pasted files are not enough to run them.
 
 ## One-Time Setup
 
@@ -48,53 +54,253 @@ program's first line of output shows it (for example `9.04.01M7...`), or submit
 `%put &sysvlong;`. Older releases name the Git functions `GITFN_*` and newer ones `GIT_*`; the
 program picks the right names itself.
 
-## Get the Latest main
+## After Every Clone or Pull
+
+### Get the Latest Code
 
 Open `get_repo.sas` and submit it. A folder that is already there is pulled, not cloned again.
+If it stops with `ERROR: [get_repo] Pull failed`, see [Troubleshooting](#troubleshooting).
 
-If it stops with `ERROR: [get_repo] Pull failed`, saved logs or your own edits changed files
-that the pull also changes. Delete the `sas-modernization-lab` folder (right click, **Delete**)
-and submit again for a clean copy.
+### Folder Layout in SAS OnDemand
 
-## Test an Open Pull Request
+The repo lands in your home folder with the same layout as on GitHub:
 
-1. Copy the branch name from the pull request page, for example `feat/project-root-from-env`.
-2. Delete the `sas-modernization-lab` folder. A branch is always a fresh clone.
-3. In `get_repo.sas`, set `%let BRANCH = feat/project-root-from-env;` and submit.
-4. Run what the pull request's **How to Test** section asks for.
-5. Afterwards, delete the folder, set `BRANCH` back to `main`, and submit.
+```text
+/home/<your-id>/sas-modernization-lab/   PROJECT_ROOT points here
+├── src/pipeline/      pipeline programs; run_pipeline.sas runs them in order
+├── src/macros/        macros the pipeline and tests %include
+├── tests/             SAS tests
+├── data/raw/          input CSVs the pipeline reads
+├── data/processed/    bronze/, silver/, gold/ datasets the pipeline writes
+├── results/logs/      logs written by save_logs.sas
+├── results/reports/   Excel, PDF and pipeline_audit.log written by the pipeline
+└── ondemand/          get_repo.sas, check_setup.sas, save_logs.sas, zip_results.sas
+```
 
-Checking out a branch needs SAS 9.4M7 or later (`M7` or higher in that first line). On an
-older release, test the pull request in VS Code instead and run only main in SAS OnDemand.
+Keep the folder name `sas-modernization-lab` in your home folder. Every program in `ondemand/`
+starts with `%let LAB_DIR = %sysget(HOME)/sas-modernization-lab;`; if you put the repo
+elsewhere, change that line in each one.
 
-## Save Logs and Results for CI
+### Libraries and Data Paths
 
-1. Open `sas-modernization-lab/ondemand/save_logs.sas` from **Files (Home)** and submit
-   it. Each program's log is written under `results/logs/` at the same path as the program,
-   for example `results/logs/study/examples/e17_stack_monthly_files.log`.
-2. Open `zip_results.sas` in the same folder and submit it. It packs everything under
-   `results/` (logs and any ODS reports) into `sas-lab-results.zip` in your home folder.
+You edit no paths. Every program finds the repo through the `PROJECT_ROOT` environment
+variable, and [`pipeline_config.sas`](../src/pipeline/pipeline_config.sas) builds every library
+from it:
+
+| Libref | Folder | Holds |
+| --- | --- | --- |
+| `BRONZE` | `data/processed/bronze/` | Raw CSVs landed as SAS datasets |
+| `SILVER` | `data/processed/silver/` | Cleaned, standardized datasets |
+| `GOLD` | `data/processed/gold/` | ACA results, ready for reports |
+| `REPORTS` | `results/reports/` | ODS output |
+
+Inputs are read from `&PROJECT_ROOT./data/raw/`. `save_logs.sas` and `check_setup.sas` set
+`PROJECT_ROOT` for you. To run a pipeline program or a test by hand, submit this first in the
+same session:
+
+```sas
+options set=PROJECT_ROOT="/home/<your-id>/sas-modernization-lab";
+```
+
+Never type `/home/<your-id>` into a program: `ci/check_sas_static.py` fails on hardcoded roots.
+Paths in SAS OnDemand are case sensitive, so `Data/raw` is not `data/raw`.
+
+The study examples need none of this: each one makes its own data in `WORK`.
+
+### Check the Paths
+
+Open [`ondemand/check_setup.sas`](../ondemand/check_setup.sas) and submit it. It looks for the
+pipeline, macros, tests, input CSVs and output folders and writes one line per path:
+
+```text
+NOTE: [check_setup] OK src/pipeline/pipeline_config.sas
+...
+NOTE: [check_setup] DONE. PROJECT_ROOT=/home/<your-id>/sas-modernization-lab. Ready to run.
+```
+
+An `ERROR: [check_setup] Missing ...` line names the path; submit `get_repo.sas` again, or fix
+`LAB_DIR` if you moved the repo.
+
+## Running a SAS Program
+
+There are three ways, depending on what you run and whether you want to keep the log.
+
+### A Study Example
+
+1. In **Server Files and Folders**, open
+   `sas-modernization-lab/study/examples/eNN_<topic>.sas`, or paste it from GitHub into a
+   **New SAS Program**.
+2. Submit the whole program (F3).
+3. Read the **LOG** tab first, then **RESULTS** and **OUTPUT DATA**. Everything it makes is in
+   `WORK`.
+
+### A Pipeline Program or a Test
+
+1. Submit the `options set=PROJECT_ROOT=...;` line above.
+2. Open `src/pipeline/run_pipeline.sas` to run the whole pipeline, one program in
+   `src/pipeline/` to run one step (the steps before it must have run), or a test in `tests/`.
+3. Submit it (F3), then read the **LOG** tab.
+4. Look at the datasets in the **Libraries** panel (`BRONZE`, `SILVER`, `GOLD`) and the reports
+   under `results/reports/` in **Server Files and Folders**.
+
+`pipeline_config.sas` stops the run with
+`ERROR: [PIPELINE_CONFIG] Environment variable PROJECT_ROOT is not set or is empty.` when step 1
+was skipped.
+
+### Any Program, Keeping Its Log
+
+This is the run that counts as proof, because the log is saved for CI.
+
+1. Open [`ondemand/save_logs.sas`](../ondemand/save_logs.sas).
+2. As written it runs every study example. To run something else, replace its last line with
+   one `%save_log` line per program, path from the repo root and without `.sas`:
+
+   ```sas
+   %save_log(src/pipeline/run_pipeline)
+   %save_log(tests/test_validate_ds)
+   ```
+
+3. Submit it. Each log is written to `results/logs/<program path>.log`, and nothing shows in the
+   **LOG** tab while a program runs. Open the saved `.log` files under `results/logs/` to read
+   them.
+
+`tests/test_validate_ds.sas` ends with a case that stops the submission on purpose, so put it on
+the last `%save_log` line, and afterwards submit `proc printto; run;` to get the **LOG** tab
+back.
+
+## When Is It Verified?
+
+A program counts as verified when every row below holds for its latest run. CI checks the first
+two rows on every push; the others are yours to check before you commit the log.
+
+| Check | Verified when | Checked by |
+| --- | --- | --- |
+| Errors and warnings | No `ERROR:` and no `WARNING:` line, except those the program declares with `EXPECT-LOG:` in its header | CI (`ci/check_sas_logs.py`) |
+| Freshness | The saved log is newer than the last change to its program, and has no `/home/u...` path | CI |
+| Problem notes | None of the notes below, unless the program's header lists it as the lesson (`EXPECTED LOG:`) | You |
+| Built-in checks | Every check prints `PASS`; no `FAIL` line | You (a `FAIL` is also an `ERROR:`, so CI catches it) |
+| Outputs | The expected datasets exist with sensible row counts, and the reports open | You |
+
+Notes that mean the code did something you did not intend:
+
+- `NOTE: Variable <x> is uninitialized.`
+- `NOTE: Character values have been converted to numeric values` (or numeric to character)
+- `NOTE: Missing values were generated as a result of performing an operation on missing values.`
+- `NOTE: Invalid data for <x>` and `NOTE: Invalid argument to function`
+- `NOTE: MERGE statement has more than one data set with repeats of BY values.`
+- `NOTE: Division by zero detected`
+- `NOTE: At least one W.D format was too small for the number to be printed.`
+- `NOTE: The SAS System stopped processing this step because of errors.`
+
+What "expected outputs" means for each kind of program:
+
+| Program | Expected outputs |
+| --- | --- |
+| Study example | `NOTE: [EX_ASSERT_ROWS] PASS ...`, `[EX_COMPARE_OK] PASS` and `[EX_ASSERT_EQ] PASS` lines; the log matches the header's `EXPECTED LOG:` line |
+| `tests/test_*.sas` | One `NOTE: [test_<name>] PASS <case>` line per case; no `FAIL` |
+| `ingest_raw_to_bronze.sas` | `BRONZE.hr_payroll_raw` (20 rows in the CSV), `BRONZE.plan_enrollments_raw` (20), `BRONZE.wellness_activity_raw` (104), `BRONZE.ingestion_summary` |
+| `clean_bronze_to_silver.sas` | `SILVER.hr_payroll_clean`, `SILVER.plan_enrollments_clean`, `SILVER.wellness_activity_clean` |
+| `apply_aca_rules_to_gold.sas` | `GOLD.org_monthly_fte`, `GOLD.emp_aca_status`, `GOLD.aca_1095c_determination`, `GOLD.wellness_incentive_summary` |
+| `publish_ods_reports.sas` | `results/reports/ACA_Compliance_Report_<YEAR>.xlsx` and `ACA_Regulatory_Report_<YEAR>.pdf` open and show data; the log ends with `NOTE: *** PIPELINE COMPLETE ...` |
+
+The pipeline's own checks write `NOTE: [PIPELINE][<status>]` lines through `%AUDIT_LOG`; a
+`WARN` or `ERROR` status there needs a look even when SAS itself wrote no `WARNING:`. Cleaning
+can drop rows on purpose (invalid IDs, duplicates), so Silver and Gold counts can be lower than
+the CSVs; compare them with `BRONZE.ingestion_summary` and the audit lines rather than expecting
+the raw counts.
+
+A program is **verified** when all five rows hold and its saved log is committed with CI green.
+
+## Saving Logs and Outputs
+
+### When
+
+- After any change to a `.sas` file, before its pull request is merged.
+- When CI reports a saved log as stale (its program changed after the run).
+- Before a release or a demo, for the pipeline and all tests.
+
+### How
+
+1. Run the programs through `save_logs.sas`, as in
+   [Any Program, Keeping Its Log](#any-program-keeping-its-log).
+2. Open [`ondemand/zip_results.sas`](../ondemand/zip_results.sas) and submit it. It packs
+   everything under `results/` (logs and reports) into `sas-lab-results.zip` in your home
+   folder.
 3. Download `sas-lab-results.zip` (right click, **Download**).
-4. In your clone, on the same branch, unzip it at the top of the repo and commit:
+4. In your clone, on the same branch as the code change, unzip it at the top of the repo and
+   commit the logs:
 
    ```bash
    unzip -o ~/Downloads/sas-lab-results.zip
+   python ci/check_sas_logs.py --fix
    git add results/logs
-   git commit -m "test: save SAS OnDemand logs"
+   git commit -m "test: save SAS OnDemand logs for <what you ran>"
+   git push
    ```
 
-   The pre-commit hook replaces your home path in the logs with `~`. Without the hook, run
-   `python ci/check_sas_logs.py --fix` first. CI then checks each log against its program;
-   see [Saved logs](../study/examples/README.md#saved-logs).
+   The pre-commit hook does the `--fix` step for you (it replaces your SAS OnDemand home path
+   with `~`). `check_sas_logs.py` prints any problem CI would find.
+
+### Naming
+
+A log has the same path as its program under `results/logs/`, with `.log` in place of `.sas`:
+
+| Program | Saved log |
+| --- | --- |
+| `src/pipeline/run_pipeline.sas` | `results/logs/src/pipeline/run_pipeline.log` |
+| `tests/test_validate_ds.sas` | `results/logs/tests/test_validate_ds.log` |
+| `study/examples/e17_stack_monthly_files.sas` | `results/logs/study/examples/e17_stack_monthly_files.log` |
+
+Keep one log per program, from its latest run: a new run overwrites it. Never rename, trim or
+edit a log by hand; rerun the program instead. A log saved beside its program, or with no
+program at the matching path, fails CI.
+
+### Commit or Exclude
+
+| What | Commit? | Why |
+| --- | --- | --- |
+| `results/logs/**/*.log` | Yes | The proof that the program ran; CI checks it |
+| `results/reports/` (`.xlsx`, `.pdf`, `pipeline_audit.log`) | No, git-ignored | Rebuilt on every run, binary, and the audit log only grows |
+| `data/processed/**` datasets (`.sas7bdat`, `.sas7bndx`, `.sas7bcat`) | No, git-ignored | Rebuilt from `data/raw/` by the pipeline |
+| `.lst` listing files | No, git-ignored | Output also in the reports |
+| `sas-lab-results.zip` | No, git-ignored | Unzip it; the files inside are what count |
+| `WORK` datasets | Never on disk in the repo | Gone when the session ends |
+
+To keep a report as evidence, attach the file to the pull request or a GitHub release instead of
+committing it.
+
+## Testing an Open Pull Request
+
+1. Copy the branch name from the pull request page, for example `refactor/sas-first-layout`.
+2. Delete the `sas-modernization-lab` folder. A branch is always a fresh clone.
+3. In `get_repo.sas`, set `%let BRANCH = refactor/sas-first-layout;` and submit.
+4. Submit `check_setup.sas`, then run what the pull request asks for.
+5. Afterwards, delete the folder, set `BRANCH` back to `main`, and submit.
+
+Checking out a branch needs SAS 9.4M7 or later (`M7` or higher in that first line). On an older
+release, test the pull request in VS Code instead and run only main in SAS OnDemand.
 
 ## Where to Edit Code
 
 Edit in your clone and push to GitHub, then pull in SAS OnDemand. The SAS OnDemand copy is for
 running: pushing from it would need a GitHub token saved in a SAS program, and edits made there
-make the next pull fail. If you try something in SAS Studio, copy the change to your clone
-before you delete the folder.
+make the next pull fail. If you change a file in SAS Studio to try something, copy the change
+into the same file in VS Code (or download the file and replace it), commit and push from there.
+Then delete the SAS OnDemand folder and submit `get_repo.sas` again so both copies match.
 
-## If the Clone Fails
+## Troubleshooting
+
+| You see | Do this |
+| --- | --- |
+| `ERROR: [get_repo] Pull failed` | Saved logs or your own edits changed files that the pull also changes. Delete the `sas-modernization-lab` folder (right click, **Delete**) and submit `get_repo.sas` again for a clean copy. |
+| `ERROR: [get_repo] Clone failed` | See [If the Clone Fails](#if-the-clone-fails). |
+| `ERROR: [check_setup] Missing ...` | Pull again; if the repo is not in `~/sas-modernization-lab`, fix `LAB_DIR` in the `ondemand/` programs. |
+| `ERROR: [PIPELINE_CONFIG] Environment variable PROJECT_ROOT is not set or is empty.` | Submit the `options set=PROJECT_ROOT=...;` line in the same session, or run through `save_logs.sas`. |
+| The **LOG** tab stays empty after `save_logs.sas` | The log went to `results/logs/`. If a program stopped the submission, submit `proc printto; run;`. |
+| CI: `not declared with EXPECT-LOG` | Fix the program, or add `EXPECT-LOG:` if the message is the lesson; rerun and save the log again. |
+| CI: `stale` | The program changed after the run; rerun it and save the log again. |
+
+### If the Clone Fails
 
 `ERROR: [get_repo] Clone failed` means SAS could not reach GitHub or Git is turned off for your
 account. Then:
