@@ -25,8 +25,8 @@ This repo is public and generic, written so any SAS developer can learn from it.
 ## Development environment
 
 - Preferred setup: open the repository in the included dev container.
-- Install hooks with `pre-commit install --install-hooks` if you are not using
-  the dev container.
+- Windows and WSL, and setup without the container:
+  [`docs/DEV_ENVIRONMENT.md`](docs/DEV_ENVIRONMENT.md).
 
 ## Pull requests
 

@@ -1,14 +1,15 @@
 {
   "name": "SAS Modernization Lab",
   "build": {
-    "dockerfile": "Dockerfile"
+    "dockerfile": "Dockerfile",
+    "context": ".."
   },
   "workspaceFolder": "/workspaces/sas-modernization-lab",
-  "initializeCommand": ["bash", ".devcontainer/pre-init.sh"],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/sas-modernization-lab,type=bind",
   "remoteEnv": {
     "PROJECT_ROOT": "${containerWorkspaceFolder}",
-    "PYTHONPATH": "/workspaces/sas-modernization-lab",
-    "SASPY_CFG": "/workspaces/sas-modernization-lab/integrations/python/sascfg_personal.py"
+    "PYTHONPATH": "${containerWorkspaceFolder}",
+    "SASPY_CFG": "${containerWorkspaceFolder}/integrations/python/sascfg_personal.py"
   },
   "postCreateCommand": "bash .devcontainer/setup.sh",
   "customizations": {
@@ -69,9 +70,6 @@
         "files.insertFinalNewline": true
       }
     }
-  },
-  "features": {
-    "ghcr.io/devcontainers/features/git:1": {}
   },
   "forwardPorts": [8888],
   "portsAttributes": {

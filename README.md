@@ -80,10 +80,13 @@ make validate
 
 CI runs the same checks on every push. What each check does: [`ci/README.md`](ci/README.md).
 The dev container sets everything up: open the repo in VS Code and choose **Reopen in Container**.
+On Windows, or to set up without the container, see
+[`docs/DEV_ENVIRONMENT.md`](docs/DEV_ENVIRONMENT.md).
 
 ## Docs
 
 - [`docs/SAS_ONDEMAND.md`](docs/SAS_ONDEMAND.md): the SAS OnDemand workflow, end to end
+- [`docs/DEV_ENVIRONMENT.md`](docs/DEV_ENVIRONMENT.md): dev container, Windows and WSL, local setup
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): how the pieces connect
 - [`docs/ACA_RULES.md`](docs/ACA_RULES.md): ACA rules, 1095-C codes, SAS techniques
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): the eight build exercises

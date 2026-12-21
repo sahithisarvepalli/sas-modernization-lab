@@ -1,0 +1,14 @@
+# Check out text files with LF on every OS. The dev container and the CI scripts run under
+# bash on Linux, and a Windows clone with core.autocrlf=true would otherwise get CRLF.
+* text=auto eol=lf
+
+# Saved SAS OnDemand logs stay byte for byte as SAS wrote them.
+*.log -text
+
+# Binary inputs and outputs.
+*.sas7bdat binary
+*.xlsx binary
+*.xls binary
+*.pdf binary
+*.png binary
+*.zip binary
