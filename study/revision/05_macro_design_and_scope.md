@@ -38,11 +38,12 @@ outer loop runs the wrong number of times (or forever) with no error.
 
 ## In This Repo
 
-- [`00_config_and_macros.sas`](../../sas_code/00_config_and_macros.sas): `%ASSERT_ROWCOUNT`
-  declares `%local _dsid _nobs _rc;`. Check every other macro there for the same discipline.
-- Two macros do almost the same thing (`%ASSERT_ROWCOUNT` and
-  [`macros/validation.sas`](../../sas_code/macros/validation.sas) `%validate_dataset`). Merging them
-  is [Build 3](../exercises/build_3_validation_macro.md).
+- [`macros/validation.sas`](../../sas_code/macros/validation.sas): `%validate_ds` declares every
+  internal variable `%local` and only its two results `%global`. Check every macro in
+  [`00_config_and_macros.sas`](../../sas_code/00_config_and_macros.sas) for the same discipline.
+- `%ASSERT_ROWCOUNT` and `%validate_dataset` used to do almost the same thing. [Build 3](../exercises/build_3_validation_macro.md)
+  merged them into `%validate_ds`, with `%ASSERT_ROWCOUNT` kept as a one-line wrapper so the stages
+  did not change.
 - Before and after story: [SAS-Tutorials, Turning a program into a macro](https://github.com/sahithisarvepalli/SAS-Tutorials/blob/HEAD/Turning%20a%20program%20into%20a%20macro.md).
   Practise telling a before-and-after story of your own: repeated logic turned into one macro.
 
