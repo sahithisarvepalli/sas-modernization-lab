@@ -103,6 +103,12 @@ make test
 make validate
 ```
 
+### SAS OnDemand
+
+Paste [`_get_repo.sas`](study/examples/_get_repo.sas) into SAS Studio once; it clones this
+repo into your home folder and pulls it later. Steps, testing a pull request branch and saving
+logs for CI: [`docs/SAS_ONDEMAND.md`](docs/SAS_ONDEMAND.md).
+
 ## SASPy Profiles
 
 `/workspaces/sas-modernization-lab/saspy_config.py` provides these connection profiles:
