@@ -8,7 +8,7 @@ Where to edit the repo and run its checks. SAS itself runs in SAS OnDemand
 | Python 3.11 with `ci/requirements.txt` | `make lint`, `make test`, `make validate` | By default |
 | Node.js for markdownlint, shellcheck | `make lint`, pre-commit | By pre-commit, on first use |
 | `integrations/python/requirements.txt` (SASPy, swat, pandas, Jupyter) | SAS-to-Python migration experiments | `make setup-migration` |
-| Java (JDK) | SASPy's IOM connection to SAS OnDemand or a SAS 9.4 Workspace Server | `sudo apt-get install -y default-jdk-headless` |
+| Java runtime (`default-jre-headless`) | SASPy's IOM connection to SAS OnDemand or a SAS 9.4 Workspace Server | `make setup-migration`, with apt when sudo needs no password |
 
 ## Dev Container (Recommended)
 
@@ -20,8 +20,9 @@ there.
 
 The first `make lint` or commit takes about a minute longer while pre-commit sets up its
 markdownlint and shellcheck environments. For migration experiments, run
-`make setup-migration` once; it adds about 650 MB. `make test-sas` then checks that SASPy reaches SAS
-OnDemand; setup is in [`integrations/python/README.md`](../integrations/python/README.md).
+`make setup-migration` once; it adds about 650 MB of Python packages plus a headless Java
+runtime. `make test-sas` then checks that SASPy reaches SAS OnDemand; setup is in
+[`integrations/python/README.md`](../integrations/python/README.md).
 
 The container installs only the SAS, Python, Pylance and Ruff extensions. Add others, such as
 Jupyter or GitLens, from the Extensions view; VS Code remembers them for this container.
@@ -63,5 +64,6 @@ export PROJECT_ROOT="$PWD"
 make lint && make test && make validate
 ```
 
-pre-commit fetches markdownlint and shellcheck itself. A JDK is needed only for SASPy's IOM
-mode, for example `sudo apt install default-jdk-headless` on Ubuntu.
+pre-commit fetches markdownlint and shellcheck itself. Java is needed only for SASPy's IOM
+mode; `make setup-migration` installs `default-jre-headless` with apt when sudo needs no
+password, and otherwise prints the command.
