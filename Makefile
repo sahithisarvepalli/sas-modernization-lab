@@ -32,5 +32,6 @@ test:
 
 validate:
 	python scripts/check_sas_static.py
+	python scripts/check_sas_logs.py
 	python scripts/check_repo_guardrails.py
 	pre-commit run --all-files

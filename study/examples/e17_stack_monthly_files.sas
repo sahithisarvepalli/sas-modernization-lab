@@ -22,6 +22,7 @@
  * EXPECTED LOG: one WARNING from the PROC APPEND ... FORCE step, saying
  *          variable adj_reason was not found on the BASE file and will not
  *          be added. That WARNING is part of the lesson. Nothing else.
+ * EXPECT-LOG: 1 WARNING adj_reason
  */
 
 /* ---- SETUP BEGIN: copied from study/examples/_setup.sas; edit there, then run scripts/sync_example_setup.py ---- */

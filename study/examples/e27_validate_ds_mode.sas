@@ -23,6 +23,7 @@
  *
  * EXPECTED LOG: two expected WARNING lines from the WARN-mode calls in step
  *          2c (marked ">> e27 expected"), PASS lines. No ERROR.
+ * EXPECT-LOG: 2 WARNING [e27_validate_ds]
  */
 
 /* ---- SETUP BEGIN: copied from study/examples/_setup.sas; edit there, then run scripts/sync_example_setup.py ---- */
