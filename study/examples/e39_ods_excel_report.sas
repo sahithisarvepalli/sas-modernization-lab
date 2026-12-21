@@ -21,7 +21,7 @@
  * Usage:   Paste or upload this file into SAS Studio (SAS OnDemand for
  *          Academics or any SAS 9.4M3 or later) and submit it. It needs no
  *          other file: the SETUP block below holds the options and check
- *          macros. Set ODA_HOME below to your own SAS OnDemand home folder,
+ *          macros. ODA_HOME is read from HOME (your SAS OnDemand home folder);
  *          then download the .xlsx from the Server Files panel.
  *
  * EXPECTED LOG: "NOTE: Writing EXCEL file: ..." and PASS lines. No ERROR,
@@ -125,7 +125,7 @@ footnote;
 %put NOTE: study/examples setup loaded.;
 /* ---- SETUP END ---- */
 
-%let ODA_HOME = /home/u44951851;   /* your SAS OnDemand home folder */
+%let ODA_HOME = %sysget(HOME);   /* your SAS OnDemand home folder (/home/u...), read from the session */
 
 %let E39_HIGHLIGHT = 4000;   /* highlight a plan-month above this total */
 

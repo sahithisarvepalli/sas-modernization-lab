@@ -12,11 +12,41 @@ REQUIRED_HEADERS = ("Purpose:", "Inputs:", "Outputs:", "Usage:")
 ABSOLUTE_LIBNAME_PATTERN = re.compile(
     r"^\s*libname\s+\w+\s+['\"](/|[A-Za-z]:\\)", re.IGNORECASE | re.MULTILINE
 )
+# Hardcoded roots: an absolute path in a %LET value or a quoted %INCLUDE path,
+# plus the dev container path anywhere. These run on every .sas file.
+HARDCODED_PATH_PATTERNS = {
+    "absolute path in %let": re.compile(
+        r"^\s*%let\s+\w+\s*=\s*(/|[A-Za-z]:\\)", re.IGNORECASE | re.MULTILINE
+    ),
+    "absolute path in %include": re.compile(r"%include\s+['\"](/|[A-Za-z]:\\)", re.IGNORECASE),
+    "dev container path": re.compile(r"/workspaces/"),
+}
 RISKY_EXECUTION_PATTERNS = {
     "x command": re.compile(r"^\s*x\s+['\"]", re.IGNORECASE | re.MULTILINE),
     "systask": re.compile(r"\bsystask\b", re.IGNORECASE),
     "filename pipe": re.compile(r"^\s*filename\s+\w+\s+pipe\b", re.IGNORECASE | re.MULTILINE),
 }
+
+
+def hardcoded_path_violations(paths: list[Path]) -> list[str]:
+    """Return one message per line with a hardcoded root in *paths* (any .sas file)."""
+    violations = []
+    for path in paths:
+        text = path.read_text(encoding="utf-8")
+        hits: dict[int, list[str]] = {}
+        for label, pattern in HARDCODED_PATH_PATTERNS.items():
+            for match in pattern.finditer(text):
+                hits.setdefault(text.count("\n", 0, match.start()) + 1, []).append(label)
+        for line, labels in sorted(hits.items()):
+            violations.append(
+                f"{path}:{line}: hardcoded path ({', '.join(labels)}); use %sysget(PROJECT_ROOT)"
+            )
+    return violations
+
+
+def all_sas_files(root: Path = Path(".")) -> list[Path]:
+    """Every .sas file in the repo, outside .git."""
+    return sorted(p for p in root.rglob("*.sas") if ".git" not in p.parts)
 
 
 def main() -> int:
@@ -40,6 +70,9 @@ def main() -> int:
         for label, pattern in RISKY_EXECUTION_PATTERNS.items():
             if pattern.search(text):
                 violations.append(f"{path}: risky shell execution pattern found ({label})")
+
+    # Paths: every .sas file, including pipeline stages 00 to 04 (Build 1).
+    violations.extend(hardcoded_path_violations(all_sas_files()))
 
     # Each example carries its own copy of the shared SETUP block so it runs
     # as a single file; fail if any copy has drifted from _setup.sas.

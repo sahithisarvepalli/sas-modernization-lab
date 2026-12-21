@@ -21,7 +21,8 @@
  * DEPENDS : 03_aca_business_logic.sas must have run first.
  ******************************************************************************/
 
-%include "/workspaces/sas-modernization-lab/sas_code/00_config_and_macros.sas";
+/* PROJECT_ROOT is set by the launcher; stage 00 stops with an ERROR if it is not. */
+%include "%sysget(PROJECT_ROOT)/sas_code/00_config_and_macros.sas";
 
 %let REPORT_DATE_LABEL = %sysfunc(today(), worddate.);
 %let EXCEL_FILE = &DATA_ROOT./processed/reports/ACA_Compliance_Report_&G_ACA_REPORTING_YR..xlsx;

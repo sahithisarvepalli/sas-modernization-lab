@@ -31,8 +31,9 @@ SUCCESS or ERROR to `%AUDIT_LOG`, and stops with `%ABORT CANCEL` when the count 
 
 - Open-code `%IF ... %THEN` without `%DO`/`%END` in stage 01 (several places) and stage 02
   (`%else`). See [drill 7](../debug_drills/answers.md#7-open-code-if-without-do).
-- `PROJECT_ROOT` and the `%include` paths in stages 01 to 04 are hardcoded to
-  `/workspaces/sas-modernization-lab` ([Build 1](../exercises/build_1_project_root.md)).
+- `PROJECT_ROOT` and the `%include` paths in stages 01 to 04 come from the `PROJECT_ROOT`
+  environment variable, and the static checker fails on a hardcoded root
+  ([Build 1](../exercises/build_1_project_root.md)).
 - `proc sort ... noduprecs` on enrollments removes only adjacent exact duplicates. Decide whether
   that is the intent ([topic 02](../revision/02_by_group_processing.md)).
 - No test runs SAS code.

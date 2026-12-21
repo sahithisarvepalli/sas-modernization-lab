@@ -19,7 +19,7 @@
  * Usage:   Paste or upload this file into SAS Studio (SAS OnDemand for
  *          Academics or any SAS 9.4) and submit it. It needs no other file:
  *          the SETUP block below holds the options and check macros.
- *          Set ODA_HOME below to your own SAS OnDemand home folder.
+ *          ODA_HOME is read from HOME (your SAS OnDemand home folder).
  *
  * EXPECTED LOG: MLOGIC(...), SYMBOLGEN: and MPRINT(...) lines from the
  *          first call; MPRINT lines from the second; the %INCLUDE'd code
@@ -123,7 +123,7 @@ footnote;
 %put NOTE: study/examples setup loaded.;
 /* ---- SETUP END ---- */
 
-%let ODA_HOME = /home/u44951851;   /* your SAS OnDemand home folder */
+%let ODA_HOME = %sysget(HOME);   /* your SAS OnDemand home folder (/home/u...), read from the session */
 
 /* Use ODA_HOME when it exists; otherwise the WORK folder, so the example
    still runs on another SAS install. */

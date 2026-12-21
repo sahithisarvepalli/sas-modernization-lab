@@ -27,7 +27,7 @@
  * Usage:   Paste or upload this file into SAS Studio (SAS OnDemand for
  *          Academics or any SAS 9.4) and submit it. It needs no other file:
  *          the SETUP block below holds the options and check macros.
- *          Set ODA_HOME below to your own SAS OnDemand home folder.
+ *          ODA_HOME is read from HOME (your SAS OnDemand home folder).
  *
  * EXPECTED LOG: the PROC HTTP NOTE with status 200, ">> e36" NOTE lines,
  *          PASS lines. No ERROR, no WARNING. With E36_CALL_API=0: a NOTE
@@ -131,7 +131,7 @@ footnote;
 %put NOTE: study/examples setup loaded.;
 /* ---- SETUP END ---- */
 
-%let ODA_HOME = /home/u44951851;   /* your SAS OnDemand home folder */
+%let ODA_HOME = %sysget(HOME);   /* your SAS OnDemand home folder (/home/u...), read from the session */
 
 %let E36_CALL_API = 1;
 %let E36_API_URL  = https://postman-echo.com/get?plan=PPO;

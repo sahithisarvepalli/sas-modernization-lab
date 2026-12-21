@@ -31,8 +31,27 @@ options
 
 /* ==========================================================================
    SECTION 2: Project Root & Library Assignments
+   PROJECT_ROOT comes from the environment variable of the same name, set by
+   whoever launches the stage (see README "Running The Pipeline"):
+     batch / saspy : export PROJECT_ROOT=/path/to/sas-modernization-lab
+     SAS Studio    : options set=PROJECT_ROOT="/path/to/sas-modernization-lab";
+   No default on purpose: a wrong default writes BRONZE/SILVER/GOLD into
+   another folder without a word. Missing or empty stops the run here.
    ========================================================================== */
-%let PROJECT_ROOT = /workspaces/sas-modernization-lab;
+%macro _set_project_root;
+  %global PROJECT_ROOT;
+  %let PROJECT_ROOT =;
+  /* SYSEXIST first: %SYSGET on an unset variable writes a WARNING. */
+  %if %sysfunc(sysexist(PROJECT_ROOT)) %then %let PROJECT_ROOT = %sysget(PROJECT_ROOT);
+  %if %length(&PROJECT_ROOT.) = 0 %then %do;
+    %put %str(E)RROR: [00_CONFIG] Environment variable PROJECT_ROOT is not set or is empty.;
+    %put %str(E)RROR: [00_CONFIG] Set it to the repo folder before running (see config/.env.example).;
+    %abort cancel;
+  %end;
+  %put NOTE: [00_CONFIG] PROJECT_ROOT=&PROJECT_ROOT.;
+%mend _set_project_root;
+%_set_project_root
+
 %let DATA_ROOT    = &PROJECT_ROOT./data;
 
 /* Create the processed sub-directories if they don't yet exist */

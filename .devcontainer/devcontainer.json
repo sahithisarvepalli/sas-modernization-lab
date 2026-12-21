@@ -6,6 +6,7 @@
   "workspaceFolder": "/workspaces/sas-modernization-lab",
   "initializeCommand": ["bash", ".devcontainer/pre-init.sh"],
   "remoteEnv": {
+    "PROJECT_ROOT": "${containerWorkspaceFolder}",
     "PYTHONPATH": "/workspaces/sas-modernization-lab",
     "SASPY_CFG": "/workspaces/sas-modernization-lab/config/sascfg_personal.py"
   },

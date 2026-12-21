@@ -31,8 +31,8 @@ checks:
 The block is copied from [`_setup.sas`](_setup.sas). To change it, edit `_setup.sas` and run
 `python scripts/sync_example_setup.py`; the static checker fails if any copy drifts.
 
-Stage 00 is not used because it hard-codes the dev container path and `%AUDIT_LOG` writes a
-file under it. That fix is [Build 1](../exercises/build_1_project_root.md).
+Stage 00 is not used: it needs the repo uploaded and `PROJECT_ROOT` set, and `%AUDIT_LOG`
+writes a file under it. The examples stay single files that run with nothing else.
 
 CI has no SAS. The static checker (`python scripts/check_sas_static.py`) covers this
 folder for header tags, absolute libnames, shell-execution patterns and SETUP block drift
