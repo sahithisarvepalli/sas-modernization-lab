@@ -3,21 +3,27 @@
 Where to edit the repo and run its checks. SAS itself runs in SAS OnDemand
 ([`SAS_ONDEMAND.md`](SAS_ONDEMAND.md)); nothing here runs SAS.
 
-Two ways to set up, both giving the same tools:
-
-| Tool | Used for |
-| --- | --- |
-| Python 3.11 with `ci/requirements.txt` | `make test`, `make validate`, pre-commit |
-| `integrations/python/requirements.txt` (SASPy, swat, pandas, Jupyter) | SAS-to-Python migration experiments |
-| Java (JDK) | SASPy's IOM connection to a SAS 9.4 Workspace Server |
-| markdownlint, shellcheck | `make lint` and pre-commit |
+| Tool | Used for | Installed |
+| --- | --- | --- |
+| Python 3.11 with `ci/requirements.txt` | `make lint`, `make test`, `make validate` | By default |
+| Node.js for markdownlint, shellcheck | `make lint`, pre-commit | By pre-commit, on first use |
+| `integrations/python/requirements.txt` (SASPy, swat, pandas, Jupyter) | SAS-to-Python migration experiments | `make setup-migration` |
+| Java (JDK) | SASPy's IOM connection to a SAS 9.4 Workspace Server | `sudo apt-get install -y default-jdk-headless` |
 
 ## Dev Container (Recommended)
 
-The image in [`.devcontainer/`](../.devcontainer/) installs everything in the table above.
-Open the repo in VS Code and choose **Reopen in Container**. The repo is mounted at
+[`.devcontainer/`](../.devcontainer/) uses the prebuilt `devcontainers/python:3.11` image with
+no build step, then installs `ci/requirements.txt`, which takes seconds. Open the repo in VS
+Code and choose **Reopen in Container**. The repo is mounted at
 `/workspaces/sas-modernization-lab`, and `PROJECT_ROOT`, `PYTHONPATH` and `SASPY_CFG` point
-there. JupyterLab is forwarded on port 8888.
+there.
+
+The first `make lint` or commit takes about a minute longer while pre-commit sets up its
+markdownlint and shellcheck environments. For migration experiments, run
+`make setup-migration` once; it adds about 650 MB.
+
+The container installs only the SAS, Python, Pylance and Ruff extensions. Add others, such as
+Jupyter or GitLens, from the Extensions view; VS Code remembers them for this container.
 
 ### On Windows
 
@@ -49,13 +55,12 @@ On Linux, macOS or WSL:
 
 ```bash
 python3.11 -m venv .venv && source .venv/bin/activate
-make install                                           # ci/requirements.txt
-pip install -r integrations/python/requirements.txt   # only for migration experiments
-npm install -g markdownlint-cli                        # needs Node.js
-pre-commit install --install-hooks
+make install              # ci/requirements.txt
+make setup-migration       # only for migration experiments
+pre-commit install
 export PROJECT_ROOT="$PWD"
 make lint && make test && make validate
 ```
 
-Install `shellcheck` and a JDK with the system package manager, for example
-`sudo apt install shellcheck default-jdk-headless` on Ubuntu.
+pre-commit fetches markdownlint and shellcheck itself. A JDK is needed only for SASPy's IOM
+mode, for example `sudo apt install default-jdk-headless` on Ubuntu.
