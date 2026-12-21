@@ -14,7 +14,8 @@ Each example is a single file. Nothing else is needed: no repo checkout, no `%in
 libname, no input files.
 
 1. In SAS OnDemand for Academics, open SAS Studio, then **New SAS Program**.
-2. Paste the contents of one `eNN_*.sas` file (or upload it to **Files (Home)** and open it).
+2. Paste the contents of one `eNN_*.sas` file, or open it from your copy of the repo (see
+   [Using this repo in SAS OnDemand](../../docs/SAS_ONDEMAND.md)).
 3. Submit the whole program (F3). Everything it makes goes to `WORK`.
 4. Read the log against the **EXPECTED LOG** line in the header. Check results appear as
    `NOTE: [EX_ASSERT_ROWS] PASS ...` or `NOTE: [EX_COMPARE_OK] PASS ...`; a failed check is
@@ -53,12 +54,14 @@ repo, not only the examples. CI (`python scripts/check_sas_logs.py`) fails when 
 An example with no log yet is only listed. Echoed source lines start with a line number, so
 `%put %str(E)RROR: ...;` in the code never counts; only real output does.
 
-**Saving logs.** Upload the repo to your SAS OnDemand home as `sas-modernization-lab`, open
-[`_save_logs.sas`](_save_logs.sas) in SAS Studio and submit it. It runs every example and
-writes each log beside its program. To run one program, change its last line to, for
-example, `%save_log(study/examples/e17_stack_monthly_files)`. Download the new `.log` files
-into the same folders in your clone and commit them. The pre-commit hook replaces your home
-path with `~`; without the hook, run `python scripts/check_sas_logs.py --fix`.
+**Saving logs.** Put the repo in your SAS OnDemand home with [`_get_repo.sas`](_get_repo.sas)
+([steps](../../docs/SAS_ONDEMAND.md)), open [`_save_logs.sas`](_save_logs.sas) in SAS Studio and
+submit it. It runs every example and writes each log beside its program. To run one program,
+change its last line to, for example, `%save_log(study/examples/e17_stack_monthly_files)`.
+Then submit [`_zip_logs.sas`](_zip_logs.sas), download `sas-lab-logs.zip` from your home folder
+and run `unzip -o sas-lab-logs.zip` at the top of your clone; every log lands beside its
+program. Commit them. The pre-commit hook replaces your home path with `~`; without the hook,
+run `python scripts/check_sas_logs.py --fix`.
 
 **Declaring a lesson's warning.** When an example teaches a warning or error on purpose, add a
 line to its header with how many times it appears and text from the message's first line:
