@@ -2,8 +2,9 @@
 Purpose: Run SAS programs from this repo in SAS OnDemand and save each log
          next to its program, with the same name and a .log extension, for
          the CI log check (scripts/check_sas_logs.py).
-Inputs:  The repo uploaded to your SAS OnDemand home folder as
-         sas-modernization-lab. Change LAB_DIR below if it is elsewhere.
+Inputs:  The repo in your SAS OnDemand home folder as
+         sas-modernization-lab (put there by _get_repo.sas). Change LAB_DIR
+         below if it is elsewhere.
 Outputs: <program>.log beside each <program>.sas that was run.
 Usage:   Open this file in SAS Studio and submit it. As written it runs every
          study example (study/examples/eNN_*.sas). To run fewer, replace the
