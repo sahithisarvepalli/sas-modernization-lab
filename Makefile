@@ -1,4 +1,4 @@
-.PHONY: help install setup-migration clean lint test validate
+.PHONY: help install setup-migration clean lint test test-sas validate
 
 help:
 	@echo "SAS Modernization Lab"
@@ -6,6 +6,7 @@ help:
 	@echo "  make setup-migration - Add SASPy, swat, pandas and Jupyter (integrations/python)"
 	@echo "  make lint      - Run Python and markdown lint checks"
 	@echo "  make test      - Run the tests of the CI checks (ci/tests)"
+	@echo "  make test-sas  - Opt-in SASPy smoke test against SAS OnDemand (skips without setup)"
 	@echo "  make validate  - Run SAS static, saved-log, module and repo checks, and pre-commit"
 
 install:
@@ -34,6 +35,9 @@ lint:
 
 test:
 	pytest ci/tests -v
+
+test-sas:
+	pytest integrations/python/tests -m sas --no-cov -v
 
 validate:
 	python ci/check_sas_static.py

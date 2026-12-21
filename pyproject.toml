@@ -29,3 +29,6 @@ minversion = "6.0"
 addopts = "-ra -q --strict-markers --strict-config --cov=ci --cov-report=term-missing"
 testpaths = ["ci/tests"]
 python_files = "test_*.py"
+markers = [
+    "sas: needs a live SAS session; run with make test-sas",
+]
