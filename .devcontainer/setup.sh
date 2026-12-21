@@ -19,8 +19,8 @@ git config --global --add safe.directory /workspaces/sas-modernization-lab || tr
 
 echo "📦 Installing Python dependencies..."
 python -m pip install --upgrade pip setuptools wheel >/dev/null
-python -m pip install -r requirements.txt
-python -m pip install -e .[dev]
+python -m pip install -r ci/requirements.txt
+python -m pip install -r integrations/python/requirements.txt
 
 echo "🔗 Installing pre-commit hooks..."
 pre-commit install --install-hooks || echo "⚠️  Pre-commit hook installation skipped"

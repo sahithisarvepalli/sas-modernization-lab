@@ -10,7 +10,7 @@ environments while keeping the open-source toolchain self-contained.
 │                  VS Code Dev Container                   │
 │  ┌─────────────┐  ┌───────────────┐  ┌───────────────┐  │
 │  │  SAS files  │  │ SASPy (IOM /  │  │  SAS Viya     │  │
-│  │  sas_code/  │  │ HTTP bridge)  │  │  python-swat  │  │
+│  │  src/       │  │ HTTP bridge)  │  │  python-swat  │  │
 │  │             │  │               │  │  REST client  │  │
 │  └─────────────┘  └───────┬───────┘  └───────┬───────┘  │
 └──────────────────────────┬┴──────────────────┴──────────┘
@@ -30,23 +30,28 @@ environments while keeping the open-source toolchain self-contained.
 | CAS | `python-swat` | SAS Viya in-memory analytics (Cloud Analytic Services) |
 | REST | `requests` | SAS Viya micro-services (Folders, Jobs, Reports) |
 
-Connection profiles are declared in `config/sascfg_personal.py` (gitignored).
-See `config/sascfg_personal.py.example` for the full template.
+Connection profiles are declared in `integrations/python/sascfg_personal.py` (gitignored).
+See `integrations/python/sascfg_personal.py.example` for the full template.
 
 ## Source layout
 
-- `sas_code/00_*.sas` to `sas_code/04_*.sas` — the ACA pipeline stages
-  (BRONZE → SILVER → GOLD → REPORTS)
-- `sas_code/modules/` — SAS module programs; one subdirectory per module, each
+- `src/pipeline/` — the ACA pipeline (BRONZE → SILVER → GOLD → REPORTS);
+  `run_pipeline.sas` runs `ingest_raw_to_bronze.sas`, `clean_bronze_to_silver.sas`,
+  `apply_aca_rules_to_gold.sas` and `publish_ods_reports.sas` in order, and each
+  `%include`s `pipeline_config.sas`
+- `src/modules/` — SAS module programs; one subdirectory per module, each
   with a `main.sas` and a required header block
-- `sas_code/macros/` — shared SAS macros (logging, dataset validation); included
+- `src/macros/` — shared SAS macros (logging, dataset validation); included
   by modules via `%include`
-- `src/python/` — Python interop layer:
+- `tests/` — SAS test programs, run in SAS OnDemand
+- `results/logs/` — saved SAS OnDemand logs, checked in CI; `results/reports/` — ODS output
+- `ondemand/` — programs submitted in SAS Studio to pull the repo, save logs and zip results
+- `ci/` — the Python CI checks and their tests; `check_sas_modules.py` checks
+  that every module has its `main.sas`
+- `integrations/python/` — optional Python interop layer, not used by CI:
   - `saspy_session.py` — context manager for SASPy sessions
   - `viya_client.py` — SAS Viya REST API client scaffold
-  - `interop_entry.py` — status payload entrypoint used by CI smoke tests
-- `pipelines/` — orchestration entrypoints (batch submission, Airflow DAGs)
-- `config/` — connection config templates; never commit `sascfg_personal.py`
+- `config/` — `.env.example` with `PROJECT_ROOT`; never commit real credentials
 
 ## Quality gates
 
@@ -55,5 +60,5 @@ GitHub Actions enforce three independent workflows on every push and PR:
 | Workflow | What it checks |
 | -------- | -------------- |
 | `ci.yml` | Python lint (Ruff), tests (pytest), pre-commit hooks |
-| `sas-static-checks.yml` | SAS header completeness, absolute `libname` paths, risky shell patterns |
+| `sas-static-checks.yml` | SAS header completeness, hardcoded paths, risky shell patterns, saved logs in `results/logs/` |
 | `repo-guardrails.yml` | Required folder/file structure, secret-pattern scan |

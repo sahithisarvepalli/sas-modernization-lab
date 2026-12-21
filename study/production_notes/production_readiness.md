@@ -6,19 +6,19 @@ question: "How is this different from a production macro library?"
 
 ## `%validate_ds` and `%ASSERT_ROWCOUNT`
 
-What it does: `%validate_ds` in [`macros/validation.sas`](../../sas_code/macros/validation.sas)
+What it does: `%validate_ds` in [`macros/validation.sas`](../../src/macros/validation.sas)
 checks that a dataset or view exists and that its row count is inside `min`/`max`. It counts with
-`ATTRN(NLOBS)`, or `PROC SQL count(*)` for a view, writes to `%AUDIT_LOG` when stage 00 is loaded,
+`ATTRN(NLOBS)`, or `PROC SQL count(*)` for a view, writes to `%AUDIT_LOG` when `pipeline_config.sas` is loaded,
 and either warns (`mode=WARN`) or stops with `%ABORT CANCEL` (`mode=ABORT`). `%ASSERT_ROWCOUNT` in
-stage 00 is now a thin wrapper that calls it with `mode=ABORT` ([Build 3](../exercises/build_3_validation_macro.md)).
+`pipeline_config.sas` is now a thin wrapper that calls it with `mode=ABORT` ([Build 3](../exercises/build_3_validation_macro.md)).
 
 | Gap | Why it matters | Production version |
 | --- | --- | --- |
-| Not run in CI | No SAS runtime in CI | [`tests/sas/test_validate_ds.sas`](../../tests/sas/test_validate_ds.sas) is run by hand in SAS OnDemand; a saved log would make it reviewable |
+| Not run in CI | No SAS runtime in CI | [`tests/test_validate_ds.sas`](../../tests/test_validate_ds.sas) is run by hand in SAS OnDemand; a saved log would make it reviewable |
 | Counts only | Row counts miss bad keys and nulls | Add `key=` and a null limit, as example [e27](../examples/e27_validate_ds_mode.sas) does |
 | `%AUDIT_LOG` prints `WARN:` for errors and warnings | Log scanners only see `ERROR:` and `WARNING:` | `%validate_ds` also writes its own `ERROR:` or `WARNING:` line; fixing `%AUDIT_LOG` is below |
 
-## `%AUDIT_LOG` (stage 00)
+## `%AUDIT_LOG` (`pipeline_config.sas`)
 
 | Gap | Production version |
 | --- | --- |
@@ -29,9 +29,9 @@ stage 00 is now a thin wrapper that calls it with `mode=ABORT` ([Build 3](../exe
 
 ## Pipeline-Level Findings
 
-- Open-code `%IF ... %THEN` without `%DO`/`%END` in stage 01 (several places) and stage 02
+- Open-code `%IF ... %THEN` without `%DO`/`%END` in `ingest_raw_to_bronze.sas` (several places) and `clean_bronze_to_silver.sas`
   (`%else`). See [drill 7](../debug_drills/answers.md#7-open-code-if-without-do).
-- `PROJECT_ROOT` and the `%include` paths in stages 01 to 04 come from the `PROJECT_ROOT`
+- `PROJECT_ROOT` and the `%include` paths in the pipeline programs come from the `PROJECT_ROOT`
   environment variable, and the static checker fails on a hardcoded root
   ([Build 1](../exercises/build_1_project_root.md)).
 - `proc sort ... noduprecs` on enrollments removes only adjacent exact duplicates. Decide whether

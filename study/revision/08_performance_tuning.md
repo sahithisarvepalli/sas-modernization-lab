@@ -41,9 +41,9 @@ returns most rows, SAS will (correctly) ignore it.
 
 ## In This Repo
 
-- [`00_config_and_macros.sas`](../../sas_code/00_config_and_macros.sas) sets `fullstimer` and
+- [`pipeline_config.sas`](../../src/pipeline/pipeline_config.sas) sets `fullstimer` and
   `compress=binary` globally. Is binary compression right for every dataset here?
-- [`02_data_cleaning.sas`](../../sas_code/02_data_cleaning.sas): hash lookup instead of sort-merge.
+- [`clean_bronze_to_silver.sas`](../../src/pipeline/clean_bronze_to_silver.sas): hash lookup instead of sort-merge.
 - The indexed vs. unindexed `_METHOD` comparison is part of
   [Build 4](../exercises/build_4_module_a.md).
 

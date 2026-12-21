@@ -94,21 +94,21 @@ run;
 
 Log (fresh session): `WARNING: Apparent symbolic reference N_ROWS not resolved.`
 
-## Drill 7: From This Repo (Stage 01)
+## Drill 7: From This Repo (Ingest Program)
 
-[`sas_code/01_data_ingestion.sas`](../../sas_code/01_data_ingestion.sas), around line 62:
+[`src/pipeline/ingest_raw_to_bronze.sas`](../../src/pipeline/ingest_raw_to_bronze.sas), around line 62:
 
 ```sas
 %if %eval(&_bad_ids. > 0) %then
-  %AUDIT_LOG(step=01_VALIDATE_EMP_ID, status=WARN, records=&_bad_ids.,
+  %AUDIT_LOG(step=BRONZE_VALIDATE_EMP_ID, status=WARN, records=&_bad_ids.,
              msg=%str(&_bad_ids. EMPLOYEE_IDs fail format check /^[A-Z]{2}[0-9]{7}$/));
 %else
-  %AUDIT_LOG(step=01_VALIDATE_EMP_ID, status=SUCCESS,
+  %AUDIT_LOG(step=BRONZE_VALIDATE_EMP_ID, status=SUCCESS,
              msg=All EMPLOYEE_IDs match the required format);
 ```
 
 This is open code, not inside a `%macro`. What does SAS require for `%IF` in open code, and how
-many other places in stages 01 and 02 have the same pattern? (No log given: this has not been
+many other places in the ingest and clean programs have the same pattern? (No log given: this has not been
 run from the repo. Work it out from the rules.)
 
 ## Drill 8: BY Without a Sort

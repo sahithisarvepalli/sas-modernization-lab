@@ -6,8 +6,12 @@
 2. Run `make lint`, `make test`, and `make validate` before opening a PR.
 3. Update docs when behavior or operating steps change.
 4. Keep SAS examples free of secrets and absolute local paths.
-5. Add a row to [`docs/PROGRESS_LOG.md`](docs/PROGRESS_LOG.md) when a change adds or fixes
+5. Run changed SAS programs in SAS OnDemand and commit their logs under `results/logs/`
+   ([workflow](README.md#sas-ondemand-workflow)).
+6. Add a row to [`docs/PROGRESS_LOG.md`](docs/PROGRESS_LOG.md) when a change adds or fixes
    something real.
+
+Claude and other agents also follow [`CLAUDE.md`](CLAUDE.md).
 
 ## What Belongs in This Public Repo
 

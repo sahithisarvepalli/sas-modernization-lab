@@ -37,7 +37,7 @@ only for adjacent rows).
 
 ## In This Repo
 
-- [`02_data_cleaning.sas`](../../sas_code/02_data_cleaning.sas): `if last.HIRE_DATE;` keeps the
+- [`clean_bronze_to_silver.sas`](../../src/pipeline/clean_bronze_to_silver.sas): `if last.HIRE_DATE;` keeps the
   last record per employee and hire date.
 - Same file: `proc sort data=SILVER.plan_enrollments_clean noduprecs;`. Question for you: is
   that meant to remove exact duplicates, or one row per key? Would `DUPOUT=` help the audit?

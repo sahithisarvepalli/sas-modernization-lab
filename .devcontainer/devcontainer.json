@@ -8,7 +8,7 @@
   "remoteEnv": {
     "PROJECT_ROOT": "${containerWorkspaceFolder}",
     "PYTHONPATH": "/workspaces/sas-modernization-lab",
-    "SASPY_CFG": "/workspaces/sas-modernization-lab/config/sascfg_personal.py"
+    "SASPY_CFG": "/workspaces/sas-modernization-lab/integrations/python/sascfg_personal.py"
   },
   "postCreateCommand": "bash .devcontainer/setup.sh",
   "customizations": {

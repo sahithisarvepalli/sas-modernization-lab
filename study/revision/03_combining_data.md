@@ -28,7 +28,7 @@ silently. Rename or drop them.
 
 ## In This Repo
 
-- [`02_data_cleaning.sas`](../../sas_code/02_data_cleaning.sas): `h_dept` hash enriches payroll
+- [`clean_bronze_to_silver.sas`](../../src/pipeline/clean_bronze_to_silver.sas): `h_dept` hash enriches payroll
   with department data without sorting payroll by `DEPT_CODE`. Rewrite it as a `MERGE` on paper
   and list what extra sorts you would need.
 - Same file, reference check: `not in (select ...)` subqueries find orphan employees. An

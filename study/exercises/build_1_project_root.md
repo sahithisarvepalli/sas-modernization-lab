@@ -1,6 +1,6 @@
 # Build 1: Read PROJECT_ROOT From the Environment
 
-**Goal:** the pipeline runs from any folder. Stage 00 reads the project root from an environment
+**Goal:** the pipeline runs from any folder. `pipeline_config.sas` reads the project root from an environment
 variable, and the static checker fails if someone hardcodes it again.
 
 **Why it matters:** config hygiene is the first thing a reviewer spots. It also gives you a
@@ -9,9 +9,9 @@ short, concrete "I found and fixed this" story. Revision topic:
 
 ## Where
 
-- [`sas_code/00_config_and_macros.sas`](../../sas_code/00_config_and_macros.sas): `%let PROJECT_ROOT = /workspaces/sas-modernization-lab;`
-- Stages 01 to 04: `%include "/workspaces/sas-modernization-lab/sas_code/00_config_and_macros.sas";`
-- [`scripts/check_sas_static.py`](../../scripts/check_sas_static.py): skips stages 00 to 04 today.
+- [`src/pipeline/pipeline_config.sas`](../../src/pipeline/pipeline_config.sas): `%let PROJECT_ROOT = /workspaces/sas-modernization-lab;`
+- The ingest, clean, ACA-rules and report programs: `%include "/workspaces/sas-modernization-lab/src/pipeline/pipeline_config.sas";`
+- [`ci/check_sas_static.py`](../../ci/check_sas_static.py): skips the pipeline programs today.
 - [`config/.env.example`](../../config/.env.example)
 
 ## Hints
@@ -20,8 +20,8 @@ short, concrete "I found and fixed this" story. Revision topic:
    Look at `%SYSFUNC(SYSEXIST(NAME))`.
 2. Decide a fallback: stop with a clear message, or default to the dev container path. Write
    down why.
-3. The `%include` lines run before stage 00 is loaded, so they cannot use a macro variable that
-   stage 00 defines. How else could a stage find stage 00? (Think: who launches the stage.)
+3. The `%include` lines run before `pipeline_config.sas` is loaded, so they cannot use a macro variable that
+   `pipeline_config.sas` defines. How else could a stage find `pipeline_config.sas`? (Think: who launches the stage.)
 4. In the checker, a second pattern for `%let ... = /` or a quoted absolute path in `%include`.
    Keep the header check limited to `macros/` and `modules/`, but run the path check on all
    `.sas` files.
@@ -29,10 +29,10 @@ short, concrete "I found and fixed this" story. Revision topic:
 ## Acceptance Criteria
 
 - [ ] No absolute `/workspaces/...` path left in any `.sas` file.
-- [ ] Stage 00 reads the root from an environment variable and writes a clear `ERROR:` (or a
+- [ ] `pipeline_config.sas` reads the root from an environment variable and writes a clear `ERROR:` (or a
       documented default) when it is missing.
 - [ ] `config/.env.example` documents the variable.
-- [ ] `python scripts/check_sas_static.py` fails on a test file with a hardcoded root, and
+- [ ] `python ci/check_sas_static.py` fails on a test file with a hardcoded root, and
       passes on the repo.
 - [ ] README "Running The Pipeline" updated.
 

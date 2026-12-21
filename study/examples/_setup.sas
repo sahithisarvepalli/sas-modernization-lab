@@ -16,19 +16,19 @@
  * Usage:   This is the master copy. Every example carries the block between
  *          the SETUP BEGIN and SETUP END lines, so each file runs on its
  *          own. After editing the block here, run
- *            python scripts/sync_example_setup.py
+ *            python ci/sync_example_setup.py
  *          to copy it into the examples. The static checker fails if a copy
  *          drifts.
  *
- * Why not stage 00? sas_code/00_config_and_macros.sas needs the repo uploaded
+ * Why not pipeline_config.sas? src/pipeline/pipeline_config.sas needs the repo uploaded
  * and the PROJECT_ROOT environment variable set, and %AUDIT_LOG writes a file
  * under it. The examples stay single files that run in SAS OnDemand as they
  * are. %EX_ASSERT_ROWS keeps the same ds=/min=/max=/label= parameters as
  * %ASSERT_ROWCOUNT but only writes to the log and never stops the session.
  */
 
-/* ---- SETUP BEGIN: copied from study/examples/_setup.sas; edit there, then run scripts/sync_example_setup.py ---- */
-/* Stage 00 turns on MPRINT, MLOGIC and SYMBOLGEN. Here they are off so each
+/* ---- SETUP BEGIN: copied from study/examples/_setup.sas; edit there, then run ci/sync_example_setup.py ---- */
+/* pipeline_config.sas turns on MPRINT, MLOGIC and SYMBOLGEN. Here they are off so each
    example's log shows only what that example is about. Examples that teach
    macro debugging turn them on locally. COMPRESS=NO because compressing
    tiny tables only adds "increased size" NOTEs. */
@@ -40,7 +40,7 @@ footnote;
 
 /* %str(E)RROR resolves to ERROR when the macro runs, but the source line
    echoed in the log does not contain the word, so only real failures match
-   a log search for "ERROR:". Stage 00 does the same with %str(W)ARN. */
+   a log search for "ERROR:". pipeline_config.sas does the same with %str(W)ARN. */
 
 /* --------------------------------------------------------------------------
    %EX_ASSERT_ROWS

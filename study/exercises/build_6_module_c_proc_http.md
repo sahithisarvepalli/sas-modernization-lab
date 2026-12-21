@@ -7,7 +7,7 @@ JSON libname engine, and write any failure to `%AUDIT_LOG`.
 
 ## Where
 
-- [`sas_code/modules/module_c_api_reporting/main.sas`](../../sas_code/modules/module_c_api_reporting/main.sas)
+- [`src/modules/module_c_api_reporting/main.sas`](../../src/modules/module_c_api_reporting/main.sas)
   (already calls an echo service without checks)
 
 ## Hints

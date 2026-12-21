@@ -33,7 +33,7 @@ A comma inside a value passed as a parameter splits it into two parameters
 
 ## In This Repo
 
-- [`00_config_and_macros.sas`](../../sas_code/00_config_and_macros.sas): `%AUDIT_LOG` calls pass
+- [`pipeline_config.sas`](../../src/pipeline/pipeline_config.sas): `%AUDIT_LOG` calls pass
   `msg=%str(...)`. Try to predict what breaks if a message contains a comma without `%str`.
 - The quoting test in [Build 4](../exercises/build_4_module_a.md) is where you prove this.
 

@@ -33,9 +33,9 @@ already compiled. Use it in the next step, or use `SYMGET('x')` at execution tim
 
 ## In This Repo
 
-- [`00_config_and_macros.sas`](../../sas_code/00_config_and_macros.sas): `%GLOBAL G_...` and
+- [`pipeline_config.sas`](../../src/pipeline/pipeline_config.sas): `%GLOBAL G_...` and
   `G_PIPELINE_RUN_ID` built with nested `%SYSFUNC` calls.
-- [`01_data_ingestion.sas`](../../sas_code/01_data_ingestion.sas): `select count(*) into :_bad_ids trimmed`.
+- [`ingest_raw_to_bronze.sas`](../../src/pipeline/ingest_raw_to_bronze.sas): `select count(*) into :_bad_ids trimmed`.
   What is `&_bad_ids` if the table does not exist?
 
 ## Interview Questions

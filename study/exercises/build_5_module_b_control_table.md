@@ -9,7 +9,7 @@ safe to rerun. Revision topic: [10](../revision/10_modernization_integration.md)
 
 ## Where
 
-- [`sas_code/modules/module_b_modernization_simulation/main.sas`](../../sas_code/modules/module_b_modernization_simulation/main.sas)
+- [`src/modules/module_b_modernization_simulation/main.sas`](../../src/modules/module_b_modernization_simulation/main.sas)
 
 ## Hints
 

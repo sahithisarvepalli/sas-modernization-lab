@@ -1,12 +1,12 @@
 # Using This Repo in SAS OnDemand
 
 SAS can clone a Git repository itself. One small program,
-[`study/examples/_get_repo.sas`](../study/examples/_get_repo.sas), puts the whole repo in your
+[`ondemand/get_repo.sas`](../ondemand/get_repo.sas), puts the whole repo in your
 SAS OnDemand home folder and brings it up to date later. You paste it once; after that there is
 nothing to copy by hand.
 
-The whole repo matters for more than the examples: stage 00, `tests/sas` and
-[`_save_logs.sas`](../study/examples/_save_logs.sas) `%include` other files by their place in
+The whole repo matters for more than the examples: `pipeline_config.sas`, `tests/` and
+[`save_logs.sas`](../ondemand/save_logs.sas) `%include` other files by their place in
 the repo, so a few pasted files are not enough to run them.
 
 ## How the Pieces Fit
@@ -35,7 +35,7 @@ work.
 ## One-Time Setup
 
 1. Sign in to SAS OnDemand for Academics and open SAS Studio.
-2. On GitHub, open `study/examples/_get_repo.sas`, choose **Raw**, and copy all of it.
+2. On GitHub, open `ondemand/get_repo.sas`, choose **Raw**, and copy all of it.
 3. In SAS Studio, choose **New SAS Program**, paste, and save it in **Files (Home)** as
    `get_repo.sas`.
 4. Submit it (F3). The log ends with
@@ -67,24 +67,24 @@ and submit again for a clean copy.
 Checking out a branch needs SAS 9.4M7 or later (`M7` or higher in that first line). On an
 older release, test the pull request in VS Code instead and run only main in SAS OnDemand.
 
-## Save Logs for CI
+## Save Logs and Results for CI
 
-1. Open `sas-modernization-lab/study/examples/_save_logs.sas` from **Files (Home)** and submit
-   it. Each program's log is written beside it.
-2. Open `_zip_logs.sas` in the same folder and submit it. It packs the logs from
-   `study/examples` and `tests/sas` into `sas-lab-logs.zip` in your home folder, each in its
-   repo folder.
-3. Download `sas-lab-logs.zip` (right click, **Download**).
+1. Open `sas-modernization-lab/ondemand/save_logs.sas` from **Files (Home)** and submit
+   it. Each program's log is written under `results/logs/` at the same path as the program,
+   for example `results/logs/study/examples/e17_stack_monthly_files.log`.
+2. Open `zip_results.sas` in the same folder and submit it. It packs everything under
+   `results/` (logs and any ODS reports) into `sas-lab-results.zip` in your home folder.
+3. Download `sas-lab-results.zip` (right click, **Download**).
 4. In your clone, on the same branch, unzip it at the top of the repo and commit:
 
    ```bash
-   unzip -o ~/Downloads/sas-lab-logs.zip
-   git add study/examples/*.log tests/sas/*.log
-   git commit -m "docs: save SAS logs from SAS OnDemand"
+   unzip -o ~/Downloads/sas-lab-results.zip
+   git add results/logs
+   git commit -m "test: save SAS OnDemand logs"
    ```
 
    The pre-commit hook replaces your home path in the logs with `~`. Without the hook, run
-   `python scripts/check_sas_logs.py --fix` first. CI then checks each log against its program;
+   `python ci/check_sas_logs.py --fix` first. CI then checks each log against its program;
    see [Saved logs](../study/examples/README.md#saved-logs).
 
 ## Where to Edit Code
