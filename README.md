@@ -33,7 +33,7 @@ Reusable SAS examples live under `sas_code/macros/` and `sas_code/modules/`.
 | Modules A, B, C | Stubs ([Build 4 to 6](docs/ROADMAP.md)) |
 | saspy and Viya REST helpers in `src/python/` | Built, not tested against a live SAS server |
 | Execution notebook | Planned, not in the repo yet |
-| Tests | Structure and Python smoke tests only; no test runs SAS code yet |
+| Tests | Structure and Python smoke tests; no test runs SAS code. A SAS log saved next to its program (`e17_x.sas` → `e17_x.log`) is checked in CI ([how](study/examples/README.md#saved-logs)); none saved yet |
 
 ## Study Guide
 
@@ -152,6 +152,7 @@ make test
 make validate
 python scripts/check_repo_guardrails.py
 python scripts/check_sas_static.py
+python scripts/check_sas_logs.py
 ```
 
 ## SAS Techniques Summary
@@ -187,6 +188,7 @@ This pipeline models the IRC §4980H Employer Shared Responsibility rules.
 ## Quality Gates
 
 - `python scripts/check_sas_static.py`
+- `python scripts/check_sas_logs.py` (saved SAS logs: no `ERROR:`, no unexplained `WARNING:`, none stale)
 - `python scripts/check_repo_guardrails.py`
 - `pytest tests/test_structure.py -v`
 - Ruff, markdownlint, ShellCheck, and YAML checks via pre-commit and CI

@@ -34,9 +34,42 @@ The block is copied from [`_setup.sas`](_setup.sas). To change it, edit `_setup.
 Stage 00 is not used because it hard-codes the dev container path and `%AUDIT_LOG` writes a
 file under it. That fix is [Build 1](../exercises/build_1_project_root.md).
 
-These examples have not been run from this repo: CI has no SAS. The static checker
-(`python scripts/check_sas_static.py`) covers this folder for header tags, absolute
-libnames, shell-execution patterns and SETUP block drift only.
+CI has no SAS. The static checker (`python scripts/check_sas_static.py`) covers this
+folder for header tags, absolute libnames, shell-execution patterns and SETUP block drift
+only. Proof that an example runs is its saved log; see [Saved logs](#saved-logs).
+
+## Saved Logs
+
+A program's log is saved next to it with the same name: `e17_stack_monthly_files.sas` and
+`e17_stack_monthly_files.log`. Commit them together. This works for any `.sas` file in the
+repo, not only the examples. CI (`python scripts/check_sas_logs.py`) fails when a saved log:
+
+- has an `ERROR:` or `WARNING:` line that the program does not declare;
+- is older than its program (the `.sas` changed in a later commit, or has uncommitted
+  changes, and the `.log` did not);
+- still has your SAS OnDemand home path in it;
+- has no `.sas` file of the same name beside it.
+
+An example with no log yet is only listed. Echoed source lines start with a line number, so
+`%put %str(E)RROR: ...;` in the code never counts; only real output does.
+
+**Saving logs.** Upload the repo to your SAS OnDemand home as `sas-modernization-lab`, open
+[`_save_logs.sas`](_save_logs.sas) in SAS Studio and submit it. It runs every example and
+writes each log beside its program. To run one program, change its last line to, for
+example, `%save_log(study/examples/e17_stack_monthly_files)`. Download the new `.log` files
+into the same folders in your clone and commit them. The pre-commit hook replaces your home
+path with `~`; without the hook, run `python scripts/check_sas_logs.py --fix`.
+
+**Declaring a lesson's warning.** When an example teaches a warning or error on purpose, add a
+line to its header with how many times it appears and text from the message's first line:
+
+```text
+ * EXPECT-LOG: 1 WARNING adj_reason
+ * EXPECT-LOG: 2 WARNING [e27_validate_ds]
+```
+
+e17 and e27 declare theirs from their `EXPECTED LOG` notes; check the text against their first
+real logs.
 
 ## Exploring
 

@@ -13,6 +13,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the log check compares commit history of each .sas and its .log
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -21,3 +23,8 @@ jobs:
 
       - name: Run SAS static checks
         run: python scripts/check_sas_static.py
+
+      # SAS logs saved next to their programs: fails on an ERROR: or WARNING:
+      # the program does not declare, a stale log or a home path.
+      - name: Check saved SAS logs
+        run: python scripts/check_sas_logs.py
