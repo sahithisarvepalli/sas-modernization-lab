@@ -9,6 +9,25 @@ The whole repo matters for more than the examples: stage 00, `tests/sas` and
 [`_save_logs.sas`](../study/examples/_save_logs.sas) `%include` other files by their place in
 the repo, so a few pasted files are not enough to run them.
 
+## How the Pieces Fit
+
+| Where | What you do there |
+| --- | --- |
+| VS Code (your clone) | Edit code, commit, push to GitHub. The only place you push from. |
+| GitHub | Holds the code. SAS OnDemand reads it from here. |
+| SAS OnDemand | Run code. `get_repo.sas` pulls the latest code from GitHub; nothing is pushed from here. |
+
+The loop is always the same:
+
+1. Change code in VS Code and push.
+2. In SAS OnDemand, submit `get_repo.sas` to pull it, then run the programs.
+3. To keep logs, zip them in SAS OnDemand, download the zip, unzip it into your clone in
+   VS Code, commit and push.
+
+If you change a file in SAS Studio to try something, copy the change into the same file in
+VS Code (or download the file and replace it), commit and push from there. Then delete the
+SAS OnDemand folder and submit `get_repo.sas` again so both copies match.
+
 These programs have not been run in SAS OnDemand from this repo yet. The first run confirms
 them; if a step fails, the `ERROR:` line says what to do, and the upload steps at the end still
 work.
@@ -24,8 +43,10 @@ work.
 5. Refresh **Server Files and Folders**. The `sas-modernization-lab` folder is under
    **Files (Home)**.
 
-The program picks the Git function names for your SAS release (`GITFN_*` in SAS 9.4M6,
-`GIT_*` from 9.4M7) and prints which it used on the first line of its output.
+You install nothing. SAS OnDemand runs whatever SAS release SAS has put on its servers; the
+program's first line of output shows it (for example `9.04.01M7...`), or submit
+`%put &sysvlong;`. Older releases name the Git functions `GITFN_*` and newer ones `GIT_*`; the
+program picks the right names itself.
 
 ## Get the Latest main
 
@@ -43,7 +64,8 @@ and submit again for a clean copy.
 4. Run what the pull request's **How to Test** section asks for.
 5. Afterwards, delete the folder, set `BRANCH` back to `main`, and submit.
 
-Checking out a branch needs SAS 9.4M7 or later.
+Checking out a branch needs SAS 9.4M7 or later (`M7` or higher in that first line). On an
+older release, test the pull request in VS Code instead and run only main in SAS OnDemand.
 
 ## Save Logs for CI
 
