@@ -21,9 +21,34 @@ Usage:   Paste this file once into a new SAS Studio program, save it in your
 %let LAB_DIR = %sysget(HOME)/sas-modernization-lab;
 %let REPO_URL = https://github.com/sahithisarvepalli/sas-modernization-lab.git;
 
-%macro get_repo(url=&REPO_URL., branch=&BRANCH., dir=&LAB_DIR.);
+/* True when PATH is a regular file. FILEEXIST is also true for a folder, and
+   INFILE on a folder fails with "Invalid file". */
+%macro _is_file(path);
+  %local fref did ok;
+  %let ok = 0;
+  %if %sysfunc(fileexist(&path.)) %then %do;
+    %let fref = _gr;
+    %if %sysfunc(filename(fref, &path.)) = 0 %then %do;
+      %let did = %sysfunc(dopen(&fref.));
+      %if &did. > 0 %then %let did = %sysfunc(dclose(&did.));
+      %else %let ok = 1;
+      %let did = %sysfunc(filename(fref));
+    %end;
+  %end;
+  &ok.
+%mend _is_file;
+
+/* REMEMBER: A keyword default such as ref=&BRANCH. is stored as the text
+   &BRANCH., not its value. %superq(ref) returns that text unresolved, so
+   resolve it with &ref. first. It resolves in the local scope, so a local
+   named BRANCH (a parameter or %local) would hide the global BRANCH. */
+%macro get_repo(url=&REPO_URL., ref=&BRANCH., dir=&LAB_DIR.);
   %local release pfx rc sha;
-  %let branch = %superq(branch);
+  /* Resolve &BRANCH. before the local BRANCH exists, or it finds the local. */
+  %let ref = &ref.;
+  %local branch;
+  %let branch = %superq(ref);
+  %if %length(%superq(branch)) = 0 %then %let branch = main;
 
   /* The Git functions are GITFN_* in SAS 9.4M6 and GIT_* from 9.4M7 and in
      Viya. Calling a name this release lacks fails at compile time, so pick
@@ -75,7 +100,7 @@ Usage:   Paste this file once into a new SAS Studio program, save it in your
        origin/<branch> points to, then check it out. The ref is a loose file
        or a line in packed-refs. */
     %let sha =;
-    %if %sysfunc(fileexist(&dir./.git/refs/remotes/origin/&branch.)) %then %do;
+    %if %_is_file(&dir./.git/refs/remotes/origin/&branch.) %then %do;
       data _null_;
         length line $ 400;
         infile "&dir./.git/refs/remotes/origin/&branch." truncover;
