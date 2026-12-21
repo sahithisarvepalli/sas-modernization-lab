@@ -1,14 +1,13 @@
 {
   "name": "SAS Modernization Lab",
-  "build": {
-    "dockerfile": "Dockerfile"
-  },
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
   "workspaceFolder": "/workspaces/sas-modernization-lab",
-  "initializeCommand": ["bash", ".devcontainer/pre-init.sh"],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/sas-modernization-lab,type=bind",
   "remoteEnv": {
+    "PATH": "/home/vscode/.local/bin:${containerEnv:PATH}",
     "PROJECT_ROOT": "${containerWorkspaceFolder}",
-    "PYTHONPATH": "/workspaces/sas-modernization-lab",
-    "SASPY_CFG": "/workspaces/sas-modernization-lab/integrations/python/sascfg_personal.py"
+    "PYTHONPATH": "${containerWorkspaceFolder}",
+    "SASPY_CFG": "${containerWorkspaceFolder}/integrations/python/sascfg_personal.py"
   },
   "postCreateCommand": "bash .devcontainer/setup.sh",
   "customizations": {
@@ -17,15 +16,7 @@
         "SAS.sas-lsp",
         "ms-python.python",
         "ms-python.vscode-pylance",
-        "ms-python.debugpy",
-        "charliermarsh.ruff",
-        "ms-toolsai.jupyter",
-        "GitHub.copilot",
-        "eamodio.gitlens",
-        "ms-vscode.vscode-markdownlint",
-        "redhat.vscode-yaml",
-        "timonwong.shellcheck",
-        "streetsidesoftware.code-spell-checker"
+        "charliermarsh.ruff"
       ],
       "settings": {
         "python.defaultInterpreterPath": "/usr/local/bin/python",
@@ -47,13 +38,7 @@
             "source.organizeImports.ruff": "explicit"
           }
         },
-        "[yaml]": {
-          "editor.defaultFormatter": "redhat.vscode-yaml",
-          "editor.formatOnSave": true
-        },
         "[markdown]": {
-          "editor.defaultFormatter": "ms-vscode.vscode-markdownlint",
-          "editor.formatOnSave": true,
           "editor.wordWrap": "on"
         },
         "files.associations": {
@@ -68,16 +53,6 @@
         "files.trimTrailingWhitespace": true,
         "files.insertFinalNewline": true
       }
-    }
-  },
-  "features": {
-    "ghcr.io/devcontainers/features/git:1": {}
-  },
-  "forwardPorts": [8888],
-  "portsAttributes": {
-    "8888": {
-      "label": "JupyterLab",
-      "onAutoForward": "notify"
     }
   }
 }

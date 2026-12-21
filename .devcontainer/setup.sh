@@ -1,28 +1,22 @@
 #!/bin/bash
+# Runs once inside the container after it is created (postCreateCommand). Installs only what
+# make lint, make test and make validate need; `make setup-migration` adds the SASPy stack.
 set -euo pipefail
 
-export PYTHONPATH="${PYTHONPATH:-/workspaces/sas-modernization-lab}"
+# The workspace is a bind mount owned by the host user; trust it without touching the
+# git identity VS Code copies in from the host.
+git config --global --add safe.directory "$PWD"
 
-echo "=================================================="
-echo "🚀 SAS Modernization Lab - Dev Container Setup"
-echo "=================================================="
+# A Windows checkout mounted from /mnt/c reports every file as mode-changed.
+git config core.fileMode false
 
-echo "🔧 Cleaning up git configuration..."
-for _gcfg in "${HOME:-/root}/.gitconfig" /home/vscode/.gitconfig; do
-    if [ -f "$_gcfg" ]; then
-        rm -rf "$_gcfg"
-        touch "$_gcfg"
-    fi
-done
-unset _gcfg
-git config --global --add safe.directory /workspaces/sas-modernization-lab || true
+# pip installs into ~/.local as the vscode user; devcontainer.json puts its bin on PATH.
+export PATH="$HOME/.local/bin:$PATH"
+# Wheels only: no package setup scripts run at install time.
+python -m pip install --no-cache-dir --disable-pip-version-check --only-binary :all: \
+    -r ci/requirements.txt
 
-echo "📦 Installing Python dependencies..."
-python -m pip install --upgrade pip setuptools wheel >/dev/null
-python -m pip install -r ci/requirements.txt
-python -m pip install -r integrations/python/requirements.txt
+# Register the git hook only; pre-commit builds each hook's environment on first use.
+pre-commit install
 
-echo "🔗 Installing pre-commit hooks..."
-pre-commit install --install-hooks || echo "⚠️  Pre-commit hook installation skipped"
-
-echo "✅ Dev container setup complete"
+echo "Dev container ready: run make lint, make test and make validate."

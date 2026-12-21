@@ -1,15 +1,21 @@
-.PHONY: help install clean lint test validate
+.PHONY: help install setup-migration clean lint test validate
 
 help:
 	@echo "SAS Modernization Lab"
 	@echo "  make install   - Install the CI tooling (ci/requirements.txt)"
+	@echo "  make setup-migration - Add SASPy, swat, pandas and Jupyter (integrations/python)"
 	@echo "  make lint      - Run Python and markdown lint checks"
 	@echo "  make test      - Run the tests of the CI checks (ci/tests)"
 	@echo "  make validate  - Run SAS static, saved-log, module and repo checks, and pre-commit"
 
 install:
-	python -m pip install --upgrade pip setuptools wheel
-	python -m pip install -r ci/requirements.txt
+	python -m pip install --only-binary :all: --upgrade pip setuptools wheel
+	python -m pip install --only-binary :all: -r ci/requirements.txt
+
+setup-migration:
+	python -m pip install --only-binary :all: -r integrations/python/requirements.txt
+	@command -v java >/dev/null 2>&1 || \
+		echo "No Java found; SASPy's IOM mode needs it: sudo apt-get install -y default-jdk-headless"
 
 clean:
 	find . -type d -name '__pycache__' -prune -exec rm -rf {} +
@@ -22,8 +28,8 @@ lint:
 	@if command -v markdownlint >/dev/null 2>&1; then \
 		markdownlint README.md CONTRIBUTING.md CLAUDE.md $$(find docs .claude -name '*.md' -print) .github/pull_request_template.md src/README.md tests/README.md results/README.md ondemand/README.md ci/README.md integrations/python/README.md; \
 	else \
-		echo "markdownlint not found; install via devcontainer or npm"; \
-		exit 1; \
+		echo "markdownlint not on PATH; running it through pre-commit"; \
+		pre-commit run markdownlint --all-files; \
 	fi
 
 test:
