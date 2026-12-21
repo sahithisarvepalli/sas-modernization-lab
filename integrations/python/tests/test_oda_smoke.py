@@ -47,7 +47,7 @@ def _missing_prerequisite() -> str | None:
     if not cfg.is_file():
         return f"no SASPy config at {cfg}: copy sascfg_personal.py.example there"
     if not (os.environ.get("JAVA") or shutil.which("java")):
-        return "no Java on PATH: SASPy's IOM mode needs it (default-jdk-headless)"
+        return "no Java on PATH: SASPy's IOM mode needs it (make setup-migration installs it)"
     if not (
         (os.environ.get("ODA_USER") and os.environ.get("ODA_PASSWORD"))
         or _has_authinfo_entry("oda")
