@@ -21,9 +21,31 @@ Usage:   Paste this file once into a new SAS Studio program, save it in your
 %let LAB_DIR = %sysget(HOME)/sas-modernization-lab;
 %let REPO_URL = https://github.com/sahithisarvepalli/sas-modernization-lab.git;
 
-%macro get_repo(url=&REPO_URL., branch=&BRANCH., dir=&LAB_DIR.);
-  %local release pfx rc sha;
-  %let branch = %superq(branch);
+/* True when PATH is a regular file. FILEEXIST is also true for a folder, and
+   INFILE on a folder fails with "Invalid file". */
+%macro _is_file(path);
+  %local fref did ok;
+  %let ok = 0;
+  %if %sysfunc(fileexist(&path.)) %then %do;
+    %let fref = _gr;
+    %if %sysfunc(filename(fref, &path.)) = 0 %then %do;
+      %let did = %sysfunc(dopen(&fref.));
+      %if &did. > 0 %then %let did = %sysfunc(dclose(&did.));
+      %else %let ok = 1;
+      %let did = %sysfunc(filename(fref));
+    %end;
+  %end;
+  &ok.
+%mend _is_file;
+
+/* REMEMBER: A keyword parameter's default is resolved after the macro's local
+   symbol table exists. With branch=&BRANCH., &BRANCH. finds the new, still
+   empty local BRANCH, not the global one, so the default is always blank.
+   Never give a parameter the same name as the global it defaults to. */
+%macro get_repo(url=&REPO_URL., ref=&BRANCH., dir=&LAB_DIR.);
+  %local branch release pfx rc sha;
+  %let branch = %superq(ref);
+  %if %length(%superq(branch)) = 0 %then %let branch = main;
 
   /* The Git functions are GITFN_* in SAS 9.4M6 and GIT_* from 9.4M7 and in
      Viya. Calling a name this release lacks fails at compile time, so pick
@@ -75,7 +97,7 @@ Usage:   Paste this file once into a new SAS Studio program, save it in your
        origin/<branch> points to, then check it out. The ref is a loose file
        or a line in packed-refs. */
     %let sha =;
-    %if %sysfunc(fileexist(&dir./.git/refs/remotes/origin/&branch.)) %then %do;
+    %if %_is_file(&dir./.git/refs/remotes/origin/&branch.) %then %do;
       data _null_;
         length line $ 400;
         infile "&dir./.git/refs/remotes/origin/&branch." truncover;
