@@ -26,22 +26,28 @@ Install from the repo root: `pip install -r integrations/python/requirements.txt
 `make test-sas` opens a SASPy session to SAS OnDemand for Academics, runs a `DATA _NULL_` step
 that counts `sashelp.class` (19 rows), and pulls the table into pandas with `sd2df`. It is not
 part of `make test` or CI, and each test skips with the reason when something below is missing.
-SASPy reaches OnDemand over IOM on port 8591, not SSH, so it needs Java.
+SASPy reaches OnDemand over IOM on port 8591, not SSH, so it needs Java. The IOM client jars
+ship inside the saspy wheel.
 
-1. `make setup-migration` installs SASPy and pandas.
-2. Java 8u162 or later on `PATH`: `sudo apt-get install -y default-jdk-headless`.
-3. `cp integrations/python/sascfg_personal.py.example integrations/python/sascfg_personal.py`.
-   The copy is git-ignored, and the dev container points `SASPY_CFG` at it.
-4. Credentials, never in the config: a `~/.authinfo` line (`chmod 600 ~/.authinfo`)
+It works in the dev container, which starts without Java; `make setup-migration` adds it.
+
+1. `make setup-migration` (about 30 s, plus Java):
+   - installs `requirements.txt`: SASPy, pandas, swat, Jupyter;
+   - installs `default-jre-headless` with apt when `java` is missing and sudo needs no
+     password, as in the dev container (OpenJDK 21 on its Debian image); elsewhere it prints
+     the command. Any Java 8u162 or later works;
+   - copies `sascfg_personal.py.example` to `sascfg_personal.py` if that file is missing. The
+     copy is git-ignored, and the dev container points `SASPY_CFG` at it.
+2. Credentials, never in the config: a `~/.authinfo` line (`chmod 600 ~/.authinfo`)
 
    ```text
    oda user YOUR_ODA_USER_ID_OR_EMAIL password YOUR_ODA_PASSWORD
    ```
 
    or `export ODA_USER=... ODA_PASSWORD=...`.
-5. `export ODA_REGION=...` if your home region is not US Home Region 1 (`usw2`). The others are
+3. `export ODA_REGION=...` if your home region is not US Home Region 1 (`usw2`). The others are
    `usw2-2`, `euw1`, `apse1` and `apse1-2`.
-6. `make test-sas`.
+4. `make test-sas`.
 
 | Variable | Default | Used for |
 | --- | --- | --- |

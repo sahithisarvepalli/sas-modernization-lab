@@ -3,7 +3,7 @@
 help:
 	@echo "SAS Modernization Lab"
 	@echo "  make install   - Install the CI tooling (ci/requirements.txt)"
-	@echo "  make setup-migration - Add SASPy, swat, pandas and Jupyter (integrations/python)"
+	@echo "  make setup-migration - Add SASPy, swat, pandas, Jupyter and Java (integrations/python)"
 	@echo "  make lint      - Run Python and markdown lint checks"
 	@echo "  make test      - Run the tests of the CI checks (ci/tests)"
 	@echo "  make test-sas  - Opt-in SASPy smoke test against SAS OnDemand (skips without setup)"
@@ -13,10 +13,22 @@ install:
 	python -m pip install --only-binary :all: --upgrade pip setuptools wheel
 	python -m pip install --only-binary :all: -r ci/requirements.txt
 
+# SASPy's IOM mode (SAS OnDemand, SAS 9.4) needs a Java runtime; the IOM client jars ship
+# inside the saspy wheel. Java is installed with apt when it is missing and sudo needs no
+# password, as in the dev container.
 setup-migration:
 	python -m pip install --only-binary :all: -r integrations/python/requirements.txt
-	@command -v java >/dev/null 2>&1 || \
-		echo "No Java found; SASPy's IOM mode needs it: sudo apt-get install -y default-jdk-headless"
+	@if command -v java >/dev/null 2>&1; then \
+		echo "Java found: $$(java -version 2>&1 | head -n 1)"; \
+	elif command -v apt-get >/dev/null 2>&1 && sudo -n true 2>/dev/null; then \
+		sudo apt-get update -qq && \
+		sudo apt-get install -y -qq --no-install-recommends default-jre-headless; \
+	else \
+		echo "No Java found; SASPy's IOM mode needs it, e.g. sudo apt-get install -y default-jre-headless"; \
+	fi
+	@test -f integrations/python/sascfg_personal.py || { \
+		cp integrations/python/sascfg_personal.py.example integrations/python/sascfg_personal.py; \
+		echo "Created integrations/python/sascfg_personal.py (git-ignored) from the template"; }
 
 clean:
 	find . -type d -name '__pycache__' -prune -exec rm -rf {} +
