@@ -38,12 +38,15 @@ Usage:   Paste this file once into a new SAS Studio program, save it in your
   &ok.
 %mend _is_file;
 
-/* REMEMBER: A keyword parameter's default is resolved after the macro's local
-   symbol table exists. With branch=&BRANCH., &BRANCH. finds the new, still
-   empty local BRANCH, not the global one, so the default is always blank.
-   Never give a parameter the same name as the global it defaults to. */
+/* REMEMBER: A keyword default such as ref=&BRANCH. is stored as the text
+   &BRANCH., not its value. %superq(ref) returns that text unresolved, so
+   resolve it with &ref. first. It resolves in the local scope, so a local
+   named BRANCH (a parameter or %local) would hide the global BRANCH. */
 %macro get_repo(url=&REPO_URL., ref=&BRANCH., dir=&LAB_DIR.);
-  %local branch release pfx rc sha;
+  %local release pfx rc sha;
+  /* Resolve &BRANCH. before the local BRANCH exists, or it finds the local. */
+  %let ref = &ref.;
+  %local branch;
   %let branch = %superq(ref);
   %if %length(%superq(branch)) = 0 %then %let branch = main;
 
