@@ -9,11 +9,11 @@ help:
 	@echo "  make validate  - Run SAS static, saved-log, module and repo checks, and pre-commit"
 
 install:
-	python -m pip install --upgrade pip setuptools wheel
-	python -m pip install -r ci/requirements.txt
+	python -m pip install --only-binary :all: --upgrade pip setuptools wheel
+	python -m pip install --only-binary :all: -r ci/requirements.txt
 
 setup-migration:
-	python -m pip install -r integrations/python/requirements.txt
+	python -m pip install --only-binary :all: -r integrations/python/requirements.txt
 	@command -v java >/dev/null 2>&1 || \
 		echo "No Java found; SASPy's IOM mode needs it: sudo apt-get install -y default-jdk-headless"
 

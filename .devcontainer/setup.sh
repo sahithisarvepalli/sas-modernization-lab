@@ -12,7 +12,9 @@ git config core.fileMode false
 
 # pip installs into ~/.local as the vscode user; devcontainer.json puts its bin on PATH.
 export PATH="$HOME/.local/bin:$PATH"
-python -m pip install --no-cache-dir --disable-pip-version-check -r ci/requirements.txt
+# Wheels only: no package setup scripts run at install time.
+python -m pip install --no-cache-dir --disable-pip-version-check --only-binary :all: \
+    -r ci/requirements.txt
 
 # Register the git hook only; pre-commit builds each hook's environment on first use.
 pre-commit install
