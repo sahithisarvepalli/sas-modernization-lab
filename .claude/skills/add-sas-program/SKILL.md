@@ -15,7 +15,7 @@ description: Use when adding or renaming a SAS pipeline program, macro, module, 
 | SAS test | `tests/test_<what>.sas` | Table in `tests/README.md` |
 | Study example | `study/examples/eNN_<topic>.sas` and `answers/eNN.md` | `study/examples/README.md` |
 
-New required files also go in `ci/check_repo_guardrails.py` and `ci/tests/test_structure.py`.
+New required files also go in `ci/check_repo_guardrails.py`.
 
 ## Write It
 

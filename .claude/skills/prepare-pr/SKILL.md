@@ -21,7 +21,7 @@ All three must pass. If `markdownlint` is missing locally, say so; CI still runs
 - Rebased on the latest `main`; no merge commits from `main` on the branch.
 - Commit subjects `area: what changed`; no `Co-Authored-By` or other AI attribution.
 - No new top-level folder and no Python outside `ci/` and `integrations/python/`.
-- Moved or renamed files: guardrail lists, `ci/tests/test_structure.py`, `%include` lines,
+- Moved or renamed files: guardrail list, `%include` lines,
   READMEs and relative links all updated. Nothing deleted that should have moved.
 - No `.log` written by hand; changed SAS either has a fresh log in `results/logs/` or the PR
   says it still needs a SAS OnDemand run.
