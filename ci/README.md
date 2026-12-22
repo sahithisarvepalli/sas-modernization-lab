@@ -8,7 +8,7 @@ GitHub Actions in [`.github/workflows/`](../.github/workflows/) calls them, and 
 | --- | --- | --- |
 | [`check_sas_static.py`](check_sas_static.py) | `.sas` headers, hardcoded paths, absolute libnames, shell execution, SETUP block drift | SAS Static Checks, `make validate` |
 | [`check_sas_logs.py`](check_sas_logs.py) | Saved logs in `results/logs/`: undeclared `ERROR:`/`WARNING:`, stale logs, home paths | SAS Static Checks, pre-commit, `make validate` |
-| [`check_sas_modules.py`](check_sas_modules.py) | Every module in `src/modules/` has a `main.sas` | CI tests, `make validate` |
+| [`check_sas_modules.py`](check_sas_modules.py) | Every module in `src/modules/` has a `main.sas` | `make validate` |
 | [`check_repo_guardrails.py`](check_repo_guardrails.py) | Required folders and files exist | Repo Guardrails, `make validate` |
 | [`sync_example_setup.py`](sync_example_setup.py) | Copies the SETUP block from `study/examples/_setup.sas` into every example | By hand after editing `_setup.sas` |
 

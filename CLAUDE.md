@@ -46,8 +46,8 @@ counts as verified. The README only links to it; keep detail out of the README.
 
 ## Moving or Renaming
 
-Update `ci/check_repo_guardrails.py`, `ci/tests/test_structure.py`, every `%include`, the
-folder READMEs and relative links in the same PR. Never delete content; move it.
+Update `ci/check_repo_guardrails.py`, every `%include`, the folder READMEs and relative links
+in the same PR. Never delete content; move it.
 
 ## Public Repo
 

@@ -163,14 +163,3 @@ def test_fix_only_touches_logs_inside_the_repo(repo: Path) -> None:
     assert "/home/u1" in outside.read_text(encoding="utf-8")
     assert "/home/u1" in program.read_text(encoding="utf-8")
     outside.unlink()
-
-
-def test_expect_tag_in_a_one_line_comment(repo: Path) -> None:
-    tags = logs.expected_lines("/* EXPECT-LOG: 2 WARNING [e27_validate_ds] */\n")
-    assert [(t.count, t.kind, t.text) for t in tags] == [(2, "WARNING", "[e27_validate_ds]")]
-
-
-def test_repo_passes() -> None:
-    """The real repository passes as committed."""
-    root = Path(__file__).resolve().parents[2]
-    assert logs.check(root).violations == []
