@@ -4,7 +4,7 @@
  *            from a reference table, age bands, and a numeric tier code.
  * TOPIC    : PROC FORMAT VALUE and INVALUE, CNTLIN= formats from a table
  *            (with an OTHER row), PUT vs INPUT
- * JD SKILL : SAS Base data manipulation; workflow automation (data-driven
+ * SKILL    : SAS Base data manipulation; workflow automation (data-driven
  *            lookups)
  * SOURCES  : Base SAS Procedures Guide, PROC FORMAT (VALUE, INVALUE,
  *            CNTLIN=, "Input Control Data Set"), documentation.sas.com.
@@ -306,7 +306,7 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e09.md)
+   5. CHECK YOURSELF (answers in answers/e09.md)
    Q1. When would you build a format with CNTLIN= instead of typing a VALUE
        statement, and what columns does the CNTLIN table need?
    Q2. What is the difference between PUT and INPUT? What type does each

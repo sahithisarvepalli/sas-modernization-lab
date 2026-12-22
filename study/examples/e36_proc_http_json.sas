@@ -7,7 +7,7 @@
  * TOPIC    : The JSON libname engine on a file you write yourself (works
  *            offline); PROC HTTP with TIMEOUT=, the status code in
  *            SYS_PROCHTTP_STATUS_CODE, checking before parsing, SYSLIBRC
- * JD SKILL : Integration; workflow automation
+ * SKILL    : Integration; workflow automation
  * SOURCES  : Base SAS 9.4 Procedures Guide (PROC HTTP), SAS 9.4 Global
  *            Statements: Reference (LIBNAME Statement: JSON Engine),
  *            documentation.sas.com. The live call uses the public echo
@@ -292,7 +292,7 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e36.md)
+   5. CHECK YOURSELF (answers in answers/e36.md)
    Q1. How do you call a REST API from SAS and make the job safe when the
        service is down or slow?
    Q2. How does the JSON libname engine lay out nested JSON?

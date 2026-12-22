@@ -7,7 +7,7 @@
  *            to find new, changed and removed keys, an audit table with old
  *            and new values, SQL UPDATE with a correlated subquery, INSERT
  *            ... SELECT, reconciling the result
- * JD SKILL : Data manipulation; integration and documentation
+ * SKILL    : Data manipulation; integration and documentation
  * SOURCES  : SAS 9.4 SQL Procedure User's Guide (FULL JOIN, COALESCE,
  *            UPDATE, INSERT, correlated subqueries), documentation.sas.com.
  * REVISION : study/revision/09_validation.md; Build 7
@@ -286,7 +286,7 @@ quit;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e35.md)
+   5. CHECK YOURSELF (answers in answers/e35.md)
    Q1. A published number has to change. How do you restate it so that
        the old number and the reason are not lost?
    Q2. How do you find which keys are new, changed or removed between two

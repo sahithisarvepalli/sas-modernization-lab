@@ -38,7 +38,7 @@ already compiled. Use it in the next step, or use `SYMGET('x')` at execution tim
 - [`ingest_raw_to_bronze.sas`](../../src/pipeline/ingest_raw_to_bronze.sas): `select count(*) into :_bad_ids trimmed`.
   What is `&_bad_ids` if the table does not exist?
 
-## Interview Questions
+## Check Yourself
 
 1. `CALL SYMPUTX` vs. `%LET`: when is each value available?
 2. How do you build a macro variable holding a space-separated list from a table?

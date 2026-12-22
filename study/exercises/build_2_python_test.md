@@ -2,7 +2,7 @@
 
 **Goal:** `ci/tests/test_check_sas_modules.py` (was `tests/test_python_entry.py`) fails when a SAS module folder is missing or renamed.
 
-**Why it matters:** a test that cannot fail proves nothing. Interviewers who look at CI notice.
+**Why it matters:** a test that cannot fail proves nothing. It only makes CI look green.
 Revision topic: [09 Validation](../revision/09_validation.md).
 
 ## Where

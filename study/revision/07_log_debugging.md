@@ -32,7 +32,7 @@ can still produce wrong numbers.
   switch them on per job or per macro. How would you make that a parameter?
 - [Debug drills](../debug_drills/drills.md), including drill 7 from this repo's own `ingest_raw_to_bronze.sas`.
 
-## Interview Questions
+## Check Yourself
 
 1. What does each of `MPRINT`, `MLOGIC`, `SYMBOLGEN` print? Give a bug each one finds.
 2. Which NOTEs do you treat as errors in a production log check?

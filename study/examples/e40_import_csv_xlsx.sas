@@ -8,7 +8,7 @@
  *            goes wrong, a DATA step with INFILE as the safe alternative;
  *            PROC EXPORT and PROC IMPORT with DBMS=XLSX; LIBNAME XLSX to read
  *            a sheet like a table
- * JD SKILL : Integration; data manipulation
+ * SKILL    : Integration; data manipulation
  * SOURCES  : Base SAS 9.4 Procedures Guide (PROC IMPORT: GUESSINGROWS=,
  *            PROC EXPORT), SAS/ACCESS 9.4 Interface to PC Files: Reference
  *            (XLSX engine, DBMS=XLSX), documentation.sas.com.
@@ -266,7 +266,7 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e40.md)
+   5. CHECK YOURSELF (answers in answers/e40.md)
    Q1. PROC IMPORT loaded a column as numeric and some rows are blank. Why,
        and how do you fix it?
    Q2. PROC IMPORT or a hand-written DATA step: which do you use for a

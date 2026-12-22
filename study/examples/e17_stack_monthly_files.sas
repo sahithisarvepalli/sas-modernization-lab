@@ -4,7 +4,7 @@
  *            for the quarter and keep track of which month each row came from.
  * TOPIC    : SET with several datasets and a name-prefix list, INDSNAME=,
  *            PROC APPEND with and without FORCE
- * JD SKILL : SAS Base data manipulation; workflow automation
+ * SKILL    : SAS Base data manipulation; workflow automation
  * SOURCES  : SAS 9.4 DATA Step Statements reference (SET, INDSNAME=, data set
  *            lists), Base SAS Procedures Guide (PROC APPEND, FORCE),
  *            documentation.sas.com.
@@ -253,7 +253,7 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e17.md)
+   5. CHECK YOURSELF (answers in answers/e17.md)
    Q1. When would you use PROC APPEND instead of a DATA step SET to add a
        month to a history table?
    Q2. What does FORCE do, and what does it hide?

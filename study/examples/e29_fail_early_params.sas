@@ -7,7 +7,7 @@
  * TOPIC    : Required parameters, %SYSFUNC(EXIST), VARNUM and VARTYPE
  *            to check a column, VERIFY to check a YYYYMM value, %RETURN, a status
  *            the caller can test, %ABORT CANCEL (shown, not run)
- * JD SKILL : Macro development; debug and optimize
+ * SKILL    : Macro development; debug and optimize
  * SOURCES  : SAS 9.4 Macro Language: Reference (%RETURN, %ABORT, %SYSFUNC),
  *            SAS 9.4 Functions and CALL Routines (EXIST, OPEN, VARNUM,
  *            VARTYPE, VERIFY, MDY), documentation.sas.com.
@@ -273,7 +273,7 @@ title;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e29.md)
+   5. CHECK YOURSELF (answers in answers/e29.md)
    Q1. What do you check at the start of a shared macro, and why there?
    Q2. %RETURN or %ABORT CANCEL: when do you use each?
    Q3. How does the caller know the macro failed?

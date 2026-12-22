@@ -4,7 +4,7 @@
  *            only ever processes January, and a helper's result vanishes.
  * TOPIC    : %LOCAL and %GLOBAL, how SAS picks a scope, %SYMEXIST,
  *            %SYMLOCAL, %SYMGLOBL, %PUT _LOCAL_ / _USER_, returning a value
- * JD SKILL : Macro development; debugging
+ * SKILL    : Macro development; debugging
  * SOURCES  : SAS 9.4 Macro Language: Reference ("Scopes of Macro
  *            Variables", %SYMEXIST, %SYMLOCAL, %SYMGLOBL), documentation.sas.com.
  * REVISION : study/revision/05_macro_design_and_scope.md; debug drill 4
@@ -246,7 +246,7 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e24.md)
+   5. CHECK YOURSELF (answers in answers/e24.md)
    Q1. A macro variable is assigned inside a nested macro. How does SAS
        decide which symbol table it goes into?
    Q2. Why did e24_driver_bad stop after one month? How would you have

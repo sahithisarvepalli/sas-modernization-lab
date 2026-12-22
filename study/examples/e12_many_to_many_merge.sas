@@ -5,7 +5,7 @@
  *            dependent.
  * TOPIC    : Many-to-many MERGE (the NOTE and the wrong result) vs PROC SQL;
  *            detecting repeated keys before a join
- * JD SKILL : SAS Base data manipulation; debugging
+ * SKILL    : SAS Base data manipulation; debugging
  * SOURCES  : SAS 9.4 Language Reference: Concepts, "Match-Merging"; SQL
  *            Procedure User's Guide (joins), documentation.sas.com.
  * REVISION : study/revision/03_combining_data.md
@@ -235,7 +235,7 @@ title;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e12.md)
+   5. CHECK YOURSELF (answers in answers/e12.md)
    Q1. What exactly does MERGE do inside a BY group when both sides have
        more than one row? Walk through E001.
    Q2. How would you detect a many-to-many join before it runs, and how

@@ -37,7 +37,7 @@ A comma inside a value passed as a parameter splits it into two parameters
   `msg=%str(...)`. Try to predict what breaks if a message contains a comma without `%str`.
 - The quoting test in [Build 4](../exercises/build_4_module_a.md) is where you prove this.
 
-## Interview Questions
+## Check Yourself
 
 1. Difference between `%STR` and `%NRSTR`? Between `%BQUOTE` and `%SUPERQ`?
 2. A parameter value contains `O'Brien`. What breaks, and how do you pass it safely?

@@ -6,7 +6,7 @@
  * TOPIC    : Data-driven code generation two ways: CALL EXECUTE from a
  *            DATA step, and a SELECT INTO macro variable series with a %DO
  *            loop. %SUPERQ and %UNQUOTE for values holding quotes.
- * JD SKILL : Workflow automation; macro development
+ * SKILL    : Workflow automation; macro development
  * SOURCES  : SAS 9.4 Macro Language: Reference (CALL EXECUTE, INTO clause,
  *            %SUPERQ, %UNQUOTE), SAS 9.4 SQL Procedure User's Guide (INTO),
  *            documentation.sas.com.
@@ -271,7 +271,7 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e28.md)
+   5. CHECK YOURSELF (answers in answers/e28.md)
    Q1. How would you apply a list of rules that changes each month without
        editing the program?
    Q2. CALL EXECUTE or SELECT INTO with a %DO loop: which do you prefer, and

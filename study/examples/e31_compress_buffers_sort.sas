@@ -7,7 +7,7 @@
  *            BUFSIZE= and BUFNO= (page size and buffers); SORTSIZE= and
  *            TAGSORT for big sorts; reading the results from
  *            DICTIONARY.TABLES
- * JD SKILL : Debug and optimize
+ * SKILL    : Debug and optimize
  * SOURCES  : SAS 9.4 Data Set Options: Reference (COMPRESS=, BUFSIZE=,
  *            BUFNO=), SAS 9.4 System Options: Reference (SORTSIZE=), Base
  *            SAS 9.4 Procedures Guide (PROC SORT TAGSORT), SAS 9.4 SQL
@@ -271,7 +271,7 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e31.md)
+   5. CHECK YOURSELF (answers in answers/e31.md)
    Q1. When does COMPRESS= help, when does it hurt, and how do you tell?
    Q2. A PROC SORT fails for lack of disk space. What are your options?
    Q3. What do BUFSIZE= and BUFNO= control, and would you change them

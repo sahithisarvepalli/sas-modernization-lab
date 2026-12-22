@@ -5,7 +5,7 @@
  *            Derive age, coverage start and first anniversary.
  * TOPIC    : INPUT with ANYDTDTE. and the ?? modifier, DATESTYLE=,
  *            INTCK discrete vs continuous, INTNX with 'b', 'e' and 's'
- * JD SKILL : SAS Base data manipulation
+ * SKILL    : SAS Base data manipulation
  * SOURCES  : SAS 9.4 Formats and Informats reference (ANYDTDTE.), System
  *            Options reference (DATESTYLE=), Functions reference (INTCK,
  *            INTNX), documentation.sas.com. No paper followed.
@@ -270,7 +270,7 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e07.md)
+   5. CHECK YOURSELF (answers in answers/e07.md)
    Q1. INTCK('MONTH', '31JAN2025'd, '01FEB2025'd) is 1, but with 'C' it is
        0. Which do you use for "months of service" and which for "number of
        monthly files between two dates"?

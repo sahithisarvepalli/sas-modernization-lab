@@ -5,7 +5,7 @@
  *            validate the ID pattern: two letters then seven digits.
  * TOPIC    : STRIP, COMPBL, COMPRESS with modifiers, PRXMATCH, PROPCASE,
  *            CATX, LENGTH of character results
- * JD SKILL : SAS Base data manipulation
+ * SKILL    : SAS Base data manipulation
  * SOURCES  : SAS 9.4 Functions reference (COMPRESS modifiers, PROPCASE,
  *            CATX, PRXMATCH), documentation.sas.com. The ID pattern is the
  *            one stage 01 already uses. No paper followed.
@@ -244,7 +244,7 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e08.md)
+   5. CHECK YOURSELF (answers in answers/e08.md)
    Q1. What is the difference between TRIM, STRIP, COMPBL and COMPRESS?
        When does each one matter?
    Q2. Why did this step declare LENGTH for full_name, and what length
