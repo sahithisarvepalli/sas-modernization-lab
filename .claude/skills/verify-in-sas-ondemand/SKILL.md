@@ -22,7 +22,7 @@ Push the branch, then give Kris these steps with the exact `%save_log` lines:
 4. In the clone: `unzip -o ~/Downloads/sas-lab-results.zip`, then commit `results/logs` to the
    same branch.
 
-A test that ends with `%abort` (like case 8 in `test_validate_ds.sas`) cancels the rest of the
+A test that ends with `%abort` (like the last case in `test_validate_ds.sas`) cancels the rest of the
 submission: put it on the last `%save_log` line.
 
 ## Check the Logs That Come Back
