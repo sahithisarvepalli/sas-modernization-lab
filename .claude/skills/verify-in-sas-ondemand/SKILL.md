@@ -1,6 +1,6 @@
 ---
 name: verify-in-sas-ondemand
-description: Use when SAS code in sas-modernization-lab needs proof that it runs, or when saved SAS OnDemand logs come back. Agents cannot run SAS; this says what to ask Kris to run and how to check the logs that come back.
+description: Use when SAS code in sas-modernization-lab needs proof that it runs, or when saved SAS OnDemand logs come back. Agents cannot run SAS; this says what to ask the user to run and how to check the logs that come back.
 ---
 
 # Verify SAS in SAS OnDemand
@@ -9,9 +9,9 @@ CI has no SAS and neither do you. A program is verified only by its log from SAS
 committed at `results/logs/<program path>.log`. Never write or edit a log yourself. The full
 workflow and the verification criteria are in `docs/SAS_ONDEMAND.md`; follow it, don't restate it.
 
-## Ask Kris to Run It
+## Ask the User to Run It
 
-Push the branch, then ask Kris to run, on that branch:
+Push the branch, then ask the user to run, on that branch:
 
 ```bash
 make sas-run                                        # everything without a good log
@@ -38,4 +38,4 @@ python ci/check_sas_logs.py --fix   # replaces the SAS user ID, then checks
 - Problem NOTEs (uninitialized variables, type conversions, missing values generated, MERGE
   repeats of BY values) do not fail CI. The check prints them as `review:` lines; report each one
   unless the program's `EXPECTED LOG:` header names it.
-- Read the PASS/FAIL lines of tests and report them to Kris as they are.
+- Read the PASS/FAIL lines of tests and report them to the user as they are.

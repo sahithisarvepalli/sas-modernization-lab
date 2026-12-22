@@ -31,9 +31,9 @@ counts as verified. The README only links to it; keep detail out of the README.
   header.
 - Edit the examples' SETUP block only in `study/examples/_setup.sas`, then run
   `python ci/sync_example_setup.py`.
-- You cannot run SAS. Never write, edit or fake a `.log`; ask Kris to run `make sas-run`
+- You cannot run SAS. Never write, edit or fake a `.log`; ask the user to run `make sas-run`
   (skill `verify-in-sas-ondemand`).
-- A SAS login never goes in the repo, GitHub or CI. Only Kris runs `make sas-login` and
+- A SAS login never goes in the repo, GitHub or CI. Only the user runs `make sas-login` and
   `make sas-run`.
 
 ## Git and PRs
@@ -41,7 +41,8 @@ counts as verified. The README only links to it; keep detail out of the README.
 - Branch from `main`: `feat/`, `fix/`, `refactor/`, `docs/`, `test/`, `ci/` plus a short topic.
 - Commit subjects as in history: `area: what changed` (`macros:`, `ci:`, `docs:`, `study:`).
 - No AI attribution: no `Co-Authored-By` trailers, no "Generated with" lines in commits or PRs.
-- Never push to `main`. Open a PR with `.github/pull_request_template.md`; Kris reviews and
+- No personal names in files, commits or PRs; write "the user".
+- Never push to `main`. Open a PR with `.github/pull_request_template.md`; the user reviews and
   merges.
 - Rebase on `main`; never merge `main` into a branch.
 - Hand over only when `make lint`, `make test`, `make validate` and CI are green.
@@ -60,4 +61,4 @@ No employer or client names, code or data; no personal or job-search notes
 
 - `add-sas-program`: add a pipeline program, macro, module, test or example.
 - `verify-in-sas-ondemand`: get SAS verified and the logs back into the repo.
-- `prepare-pr`: checks before handing a PR to Kris.
+- `prepare-pr`: checks before handing a PR to the user.

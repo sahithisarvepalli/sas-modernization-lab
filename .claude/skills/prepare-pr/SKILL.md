@@ -30,5 +30,5 @@ All three must pass. If `markdownlint` is missing locally, say so; CI still runs
 ## Open It
 
 Fill `.github/pull_request_template.md`: summary, type of change, SAS checklist, the three
-`make` results. Leave the merge to Kris. After pushing, watch CI and fix failures on the same
+`make` results. Leave the merge to the user. After pushing, watch CI and fix failures on the same
 branch before handing over.
