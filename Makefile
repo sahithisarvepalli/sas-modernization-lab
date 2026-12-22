@@ -1,11 +1,15 @@
-.PHONY: help install setup-migration clean lint test test-sas validate
+.PHONY: help install sas-setup sas-login sas-check sas-run setup-migration clean lint test test-sas validate
 
 help:
 	@echo "SAS Modernization Lab"
 	@echo "  make install   - Install the CI tooling (ci/requirements.txt)"
-	@echo "  make setup-migration - Add SASPy, swat, pandas, Jupyter and Java (integrations/python)"
+	@echo "  make sas-setup - Install SASPy and Java, to run SAS OnDemand from here"
+	@echo "  make sas-login - Save your SAS OnDemand login and region, outside the repo"
+	@echo "  make sas-check - Sign in to SAS OnDemand and show its release"
+	@echo "  make sas-run   - Run programs without an up-to-date log in SAS OnDemand; check and push the logs"
+	@echo "  make setup-migration - Add swat, pandas and Jupyter on top of sas-setup (integrations/python)"
 	@echo "  make lint      - Run Python and markdown lint checks"
-	@echo "  make test      - Run the tests of the CI checks (ci/tests)"
+	@echo "  make test      - Run the tests of the CI checks and of the SAS OnDemand runner"
 	@echo "  make test-sas  - Opt-in SASPy smoke test against SAS OnDemand (skips without setup)"
 	@echo "  make validate  - Run SAS static, saved-log, module and repo checks, and pre-commit"
 
@@ -13,11 +17,11 @@ install:
 	python -m pip install --only-binary :all: --upgrade pip setuptools wheel
 	python -m pip install --only-binary :all: -r ci/requirements.txt
 
-# SASPy's IOM mode (SAS OnDemand, SAS 9.4) needs a Java runtime; the IOM client jars ship
-# inside the saspy wheel. Java is installed with apt when it is missing and sudo needs no
-# password, as in the dev container.
-setup-migration:
-	python -m pip install --only-binary :all: -r integrations/python/requirements.txt
+# SASPy reaches SAS OnDemand and SAS 9.4 over IOM, which needs a Java runtime; the IOM client
+# jars ship inside the saspy wheel. Java is installed with apt when it is missing and sudo needs
+# no password, as in the dev container.
+sas-setup:
+	python -m pip install --only-binary :all: -r integrations/python/requirements-ondemand.txt
 	@if command -v java >/dev/null 2>&1; then \
 		echo "Java found: $$(java -version 2>&1 | head -n 1)"; \
 	elif command -v apt-get >/dev/null 2>&1 && sudo -n true 2>/dev/null; then \
@@ -26,6 +30,21 @@ setup-migration:
 	else \
 		echo "No Java found; SASPy's IOM mode needs it, e.g. sudo apt-get install -y default-jre-headless"; \
 	fi
+
+sas-login:
+	python integrations/python/sas_login.py
+
+sas-check:
+	@python integrations/python/sas_login.py --if-missing
+	python integrations/python/run_on_sas.py --check
+
+# PROGRAMS="path ..." runs only those; ARGS takes --all or --no-push.
+sas-run:
+	@python integrations/python/sas_login.py --if-missing
+	python integrations/python/run_on_sas.py $(ARGS) $(PROGRAMS)
+
+setup-migration: sas-setup
+	python -m pip install --only-binary :all: -r integrations/python/requirements.txt
 	@test -f integrations/python/sascfg_personal.py || { \
 		cp integrations/python/sascfg_personal.py.example integrations/python/sascfg_personal.py; \
 		echo "Created integrations/python/sascfg_personal.py (git-ignored) from the template"; }
@@ -46,7 +65,7 @@ lint:
 	fi
 
 test:
-	pytest ci/tests -v
+	pytest ci/tests integrations/python/tests -m "not sas" -v
 
 test-sas:
 	pytest integrations/python/tests -m sas --no-cov -v

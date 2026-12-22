@@ -8,7 +8,8 @@ __pycache__/
 
 # SASPy personal config — contains credentials, never commit
 integrations/python/sascfg_personal.py
-config/.authinfo
+.authinfo
+_authinfo
 
 # SAS data and output artifacts
 *.sas7bdat

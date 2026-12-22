@@ -1,0 +1,2 @@
+# What make sas-login, sas-check and sas-run need. CI does not install this.
+saspy==5.110.0

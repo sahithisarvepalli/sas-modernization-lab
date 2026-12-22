@@ -28,7 +28,7 @@ repos:
   - repo: local
     hooks:
       - id: sas-log-home-path
-        name: replace SAS OnDemand home paths in saved SAS logs
+        name: replace SAS OnDemand user IDs in saved SAS logs
         entry: python ci/check_sas_logs.py --fix-only
         language: system
         files: \.log$

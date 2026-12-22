@@ -1,72 +1,33 @@
 """Opt-in smoke test: SASPy connects to SAS OnDemand for Academics and runs a step.
 
-Run with ``make test-sas``. It is not part of ``make test`` or CI. Every test here skips
-when a prerequisite is missing (saspy, Java, a SASPy config with the ``oda`` profile, or
-ODA credentials), and fails only when all of them are present and SAS does not answer.
-
-Environment variables
----------------------
-SASPY_CFG
-    Path to the SASPy config. Defaults to ``integrations/python/sascfg_personal.py``.
-SASPY_CFGNAME
-    Profile to connect with. Defaults to ``oda``.
-ODA_USER, ODA_PASSWORD
-    ODA credentials, used when ``~/.authinfo`` has no ``oda`` line.
+Run with ``make test-sas``. It is not part of ``make test`` or CI. It signs in the same way as
+``make sas-run`` (``run_on_sas.connect``) and skips when SASPy, Java or a login is missing.
 """
 
 from __future__ import annotations
 
-import os
-import shutil
+import sys
 from pathlib import Path
 
 import pytest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import run_on_sas  # noqa: E402
+
 pytestmark = pytest.mark.sas
 
-DEFAULT_CFG = Path(__file__).resolve().parents[1] / "sascfg_personal.py"
 SASHELP_CLASS_ROWS = 19
-
-
-def _config_path() -> Path:
-    return Path(os.environ.get("SASPY_CFG") or DEFAULT_CFG)
-
-
-def _has_authinfo_entry(authkey: str) -> bool:
-    for name in (".authinfo", "_authinfo"):
-        path = Path.home() / name
-        if path.is_file():
-            for line in path.read_text(encoding="utf-8").splitlines():
-                if line.split()[:1] == [authkey]:
-                    return True
-    return False
-
-
-def _missing_prerequisite() -> str | None:
-    cfg = _config_path()
-    if not cfg.is_file():
-        return f"no SASPy config at {cfg}: copy sascfg_personal.py.example there"
-    if not (os.environ.get("JAVA") or shutil.which("java")):
-        return "no Java on PATH: SASPy's IOM mode needs it (make setup-migration installs it)"
-    if not (
-        (os.environ.get("ODA_USER") and os.environ.get("ODA_PASSWORD"))
-        or _has_authinfo_entry("oda")
-    ):
-        return "no ODA credentials: add an 'oda' line to ~/.authinfo or set ODA_USER/ODA_PASSWORD"
-    return None
 
 
 @pytest.fixture(scope="module")
 def sas():
-    saspy = pytest.importorskip("saspy", reason="saspy is not installed: run make setup-migration")
-    reason = _missing_prerequisite()
-    if reason:
-        pytest.skip(reason)
-    session = saspy.SASsession(
-        cfgfile=str(_config_path()),
-        cfgname=os.environ.get("SASPY_CFGNAME", "oda"),
-        results="TEXT",
-    )
+    try:
+        run_on_sas.check_tools()
+        run_on_sas.check_login(Path.home())
+    except run_on_sas.RunError as error:
+        pytest.skip(str(error))
+    session = run_on_sas.connect()
     yield session
     session.endsas()
 
@@ -88,6 +49,7 @@ def test_submit_reads_sashelp_class(sas):
 
 
 def test_sd2df_returns_sashelp_class(sas):
+    pytest.importorskip("pandas", reason="pandas is not installed: run make setup-migration")
     df = sas.sd2df(table="class", libref="sashelp")
     assert len(df) == SASHELP_CLASS_ROWS
     assert {"Name", "Sex", "Age", "Height", "Weight"} <= set(df.columns)

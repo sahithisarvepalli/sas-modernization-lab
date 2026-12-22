@@ -32,6 +32,9 @@ REQUIRED_PATHS = [
     "docs/SAS_ONDEMAND.md",
     "ondemand/save_logs.sas",
     "ondemand/zip_results.sas",
+    "integrations/python/run_on_sas.py",
+    "integrations/python/sas_login.py",
+    "integrations/python/sascfg_oda.py",
     "results/logs",
     "results/reports",
     # CI tooling (the only Python CI runs) and config

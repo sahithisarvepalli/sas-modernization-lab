@@ -1,6 +1,6 @@
 # Optional SASPy and SAS Viya helpers in integrations/python/. CI does not install these.
 # SASPy: SAS/Python bridge (IOM, HTTP, and COM access modes)
-saspy>=5.0.0
+-r requirements-ondemand.txt
 # python-swat: SAS Viya CAS (Cloud Analytic Services) client
 swat>=1.14.0
 # Data science stack required for SASPy DataFrame interchange
