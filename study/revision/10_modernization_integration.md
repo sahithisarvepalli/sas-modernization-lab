@@ -33,7 +33,7 @@ proxy. Check the status code, then the content.
   Module C (`PROC HTTP`, [Build 6](../exercises/build_6_module_c_proc_http.md)).
 - Not built: a SAS vs. Python parity check ([Build 8](../exercises/build_8_migration_parity.md)).
 
-## Interview Questions
+## Check Yourself
 
 1. How would you make a nightly SAS job safe to rerun after a failure halfway through?
 2. How do you call a REST API from SAS and handle a failure?

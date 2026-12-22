@@ -6,7 +6,7 @@
  * TOPIC    : WHERE (statement and data set option) vs subsetting IF, and
  *            why they differ in a MERGE; KEEP=/DROP= on input vs the KEEP
  *            statement; OBS= and FIRSTOBS= for testing on a slice
- * JD SKILL : Debug and optimize; data manipulation
+ * SKILL    : Debug and optimize; data manipulation
  * SOURCES  : SAS 9.4 DATA Step Statements: Reference (WHERE, IF subsetting,
  *            KEEP), SAS 9.4 Data Set Options: Reference (WHERE=, KEEP=,
  *            OBS=, FIRSTOBS=), documentation.sas.com.
@@ -298,7 +298,7 @@ title;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e30.md)
+   5. CHECK YOURSELF (answers in answers/e30.md)
    Q1. WHERE or subsetting IF: what is the difference, and when must you use
        IF?
    Q2. Why can WHERE= and IF give different rows in a MERGE?

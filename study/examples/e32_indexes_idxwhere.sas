@@ -7,7 +7,7 @@
  *            UNIQUE, MSGLEVEL=I, IDXWHERE=YES|NO, IDXNAME=, BY on an
  *            unsorted indexed table, DICTIONARY.INDEXES, why a rebuilt
  *            table has no index
- * JD SKILL : Debug and optimize
+ * SKILL    : Debug and optimize
  * SOURCES  : SAS 9.4 Language Reference: Concepts ("Understanding SAS
  *            Indexes"), SAS 9.4 Data Set Options: Reference (IDXWHERE=,
  *            IDXNAME=), Base SAS 9.4 Procedures Guide (PROC DATASETS INDEX),
@@ -281,7 +281,7 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e32.md)
+   5. CHECK YOURSELF (answers in answers/e32.md)
    Q1. When does SAS use an index for a WHERE, and how do you check?
    Q2. A lookup was fast yesterday and slow today, after the nightly
        rebuild. What is your first guess, and how do you prove it?

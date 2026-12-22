@@ -37,7 +37,7 @@ useful. Create a new variable to carry a value forward.
 - Same step: the `put "WARN: ..."` lines. SAS colours only `WARNING:` in the log; `WARN:` is
   plain text. Ask yourself whether that matters for a log scanner.
 
-## Interview Questions
+## Check Yourself
 
 1. What is in the PDV, and when is it reset?
 2. Why does `total + x;` work without `RETAIN`, but `total = total + x;` does not?

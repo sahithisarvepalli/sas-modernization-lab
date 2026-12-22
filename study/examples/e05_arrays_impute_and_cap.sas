@@ -4,7 +4,7 @@
  *            errors, some months are blank, and a few values are impossible.
  *            Clean them before any full-time test runs on the data.
  * TOPIC    : ARRAY, DIM(), _TEMPORARY_ arrays, OF array[*] in functions
- * JD SKILL : SAS Base data manipulation
+ * SKILL    : SAS Base data manipulation
  * SOURCES  : SAS 9.4 DATA Step Statements reference (ARRAY, including
  *            _TEMPORARY_) and Functions reference (DIM, MEAN),
  *            documentation.sas.com. No paper followed.
@@ -280,7 +280,7 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e05.md)
+   5. CHECK YOURSELF (answers in answers/e05.md)
    Q1. What is a _TEMPORARY_ array, and why use one for the caps instead of
        a normal array or twelve %LET values?
    Q2. Why does the step clean negatives and caps before it takes the mean?

@@ -4,7 +4,7 @@
  *            have no tier, and one plan has no one in one tier.
  * TOPIC    : PROC FREQ one-way and cross-tabs, MISSING vs MISSPRINT,
  *            OUT=, SPARSE, NLEVELS
- * JD SKILL : SAS Base data manipulation (summaries); validation
+ * SKILL    : SAS Base data manipulation (summaries); validation
  * SOURCES  : Base SAS Procedures Guide: Statistical Procedures, PROC FREQ
  *            (TABLES options MISSING, MISSPRINT, SPARSE, OUT=; NLEVELS),
  *            documentation.sas.com.
@@ -220,7 +220,7 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e19.md)
+   5. CHECK YOURSELF (answers in answers/e19.md)
    Q1. What is the difference between MISSING and MISSPRINT, and which
        would you use in a client count report?
    Q2. Why would a report built from PROC FREQ OUT= be missing a row, and

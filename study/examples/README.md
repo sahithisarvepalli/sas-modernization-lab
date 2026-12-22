@@ -3,7 +3,7 @@
 Runnable examples, one technique each, built on benefits and insurance practice scenarios.
 Every example makes its own synthetic data (10 to 60 rows, a few bad on purpose), runs the
 technique, checks the result, shows a commented-out broken version with its log message, and
-ends with three interview questions. Model answers are in [`answers/`](answers/).
+ends with three questions to check yourself. Model answers are in [`answers/`](answers/).
 
 All scenarios are practice scenarios on synthetic data. None of this is employer or client
 code, layout or numbers.
@@ -98,11 +98,11 @@ Once an example runs clean, change it and predict the log before you submit:
 2. The technique, with short "why" comments
 3. Show the result (small PROC PRINT) and a check (%EX_ASSERT_ROWS or PROC COMPARE)
 4. WHAT BREAKS IT: a commented-out broken version and the log message it gives
-5. INTERVIEW: 3 questions (answers in answers/eNN.md)
+5. CHECK YOURSELF: 3 questions (answers in answers/eNN.md)
 6. MY REAL-WORK LINK: one line for you to fill in
 ```
 
-Points worth memorising for interviews are marked `REMEMBER:` in a comment next to the code
+Points worth memorising are marked `REMEMBER:` in a comment next to the code
 they explain. To revise just those, search the folder:
 
 ```sh
@@ -113,11 +113,9 @@ In SAS Studio, use **Edit > Find** on `REMEMBER:` inside an open example.
 
 ## Index
 
-JD skills are from the Accenture Custom Software Engineer JD (SAS Base & Macros).
-
 ### Group A: DATA Step Core
 
-| # | Title | Topic | Scenario | JD skill | Questions |
+| # | Title | Topic | Scenario | Skill | Questions |
 | --- | --- | --- | --- | --- | --- |
 | e01 | [What the PDV holds at each step](e01_pdv_compile_vs_execute.sas) | Compile vs execute, `PUT _ALL_`, `_N_`, `_ERROR_`, `IF 0 THEN SET` | Monthly eligibility file | Data manipulation; debugging | [answers](answers/e01.md) |
 | e02 | [Running paid-to-date per claimant](e02_running_paid_to_date.sas) | `RETAIN`, sum statement, `FIRST.` reset | Claims payments with reversals | Data manipulation | [answers](answers/e02.md) |
@@ -132,7 +130,7 @@ JD skills are from the Accenture Custom Software Engineer JD (SAS Base & Macros)
 
 ### Group B: Combining Data
 
-| # | Title | Topic | Scenario | JD skill | Questions |
+| # | Title | Topic | Scenario | Skill | Questions |
 | --- | --- | --- | --- | --- | --- |
 | e11 | [Members to enrollments](e11_merge_in_flags.sas) | `MERGE` with `IN=`: inner, left and anti joins in one pass | Member master and enrollment feed | Data manipulation | [answers](answers/e11.md) |
 | e12 | [Dependents to elections, both sides repeat](e12_many_to_many_merge.sas) | Many-to-many `MERGE` (the NOTE, wrong result) vs `PROC SQL` | Coverage roster | Data manipulation; debugging | [answers](answers/e12.md) |
@@ -144,7 +142,7 @@ JD skills are from the Accenture Custom Software Engineer JD (SAS Base & Macros)
 
 ### Group C: PROC SQL and Summaries
 
-| # | Title | Topic | Scenario | JD skill | Questions |
+| # | Title | Topic | Scenario | Skill | Questions |
 | --- | --- | --- | --- | --- | --- |
 | e18 | [Claims by plan and month](e18_means_summary_sql.sas) | `PROC MEANS`/`SUMMARY` vs SQL `GROUP BY`; `CLASS` vs `BY`; `NWAY`, `_TYPE_`, `MISSING` | Claims by plan and month | Data manipulation (summaries) | [answers](answers/e18.md) |
 | e19 | [Enrollment counts with missing tiers](e19_freq_missing_levels.sas) | `PROC FREQ` `MISSING` vs `MISSPRINT`, `OUT=`, `SPARSE`, `NLEVELS` | Enrollment counts | Data manipulation; validation | [answers](answers/e19.md) |
@@ -153,7 +151,7 @@ JD skills are from the Accenture Custom Software Engineer JD (SAS Base & Macros)
 
 ### Group D: Macros
 
-| # | Title | Topic | Scenario | JD skill | Questions |
+| # | Title | Topic | Scenario | Skill | Questions |
 | --- | --- | --- | --- | --- | --- |
 | e22 | [Same report for each client](e22_macro_lists_loops.sas) | `%LET` vs `SYMPUTX` vs `INTO`; lists, `%DO`, `%SCAN`, `&&` | Report per client | Macro development; automation | [answers](answers/e22.md) |
 | e23 | [Unresolved or stale after SYMPUTX](e23_symputx_timing_call_execute.sas) | Compile vs run time; `SYMGET`; `CALL EXECUTE` with `%NRSTR` | Count then reuse | Macro development; debugging | [answers](answers/e23.md) |
@@ -166,7 +164,7 @@ JD skills are from the Accenture Custom Software Engineer JD (SAS Base & Macros)
 
 ### Group E: Performance and Production
 
-| # | Title | Topic | Scenario | JD skill | Questions |
+| # | Title | Topic | Scenario | Skill | Questions |
 | --- | --- | --- | --- | --- | --- |
 | e30 | [Read less](e30_where_if_keep_obs.sas) | `WHERE` vs `IF` (and in a `MERGE`), `KEEP=`, `OBS=`/`FIRSTOBS=`, `FULLSTIMER` | Nightly paid-claims extract | Debug and optimize | [answers](answers/e30.md) |
 | e31 | [Table size and sort settings](e31_compress_buffers_sort.sas) | `COMPRESS=`, `BUFSIZE=`, `BUFNO=`, `SORTSIZE=`, `TAGSORT` | Wide member table | Debug and optimize | [answers](answers/e31.md) |
@@ -178,7 +176,7 @@ JD skills are from the Accenture Custom Software Engineer JD (SAS Base & Macros)
 
 ### Group F: Validation, Reporting and Review
 
-| # | Title | Topic | Scenario | JD skill | Questions |
+| # | Title | Topic | Scenario | Skill | Questions |
 | --- | --- | --- | --- | --- | --- |
 | e37 | [Prove the new program matches](e37_proc_compare_parity.sas) | `PROC COMPARE` `ID`, `CRITERION=`, `OUT=`, decoding `SYSINFO` | Legacy vs rewritten report | Validation | [answers](answers/e37.md) |
 | e38 | [Reconcile counts and totals](e38_reconcile_counts_totals.sas) | Header and trailer records, control totals, reconciliation table | Monthly claims file | Validation | [answers](answers/e38.md) |

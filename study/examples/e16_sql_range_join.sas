@@ -5,7 +5,7 @@
  *            overlap that should not exist.
  * TOPIC    : PROC SQL non-equi (range) join with BETWEEN, open-ended spans,
  *            counting matches per row, finding overlapping spans
- * JD SKILL : SAS Base data manipulation (PROC SQL)
+ * SKILL    : SAS Base data manipulation (PROC SQL)
  * SOURCES  : SAS 9.4 SQL Procedure User's Guide (joins, BETWEEN, COALESCE),
  *            documentation.sas.com. No paper followed.
  * REVISION : study/revision/03_combining_data.md
@@ -238,7 +238,7 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e16.md)
+   5. CHECK YOURSELF (answers in answers/e16.md)
    Q1. Why does a range join need a match count afterwards, and what do 0
        and 2 matches each tell you?
    Q2. How do you handle open-ended spans and missing service dates in the

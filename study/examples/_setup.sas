@@ -2,7 +2,7 @@
  * SCENARIO : Practice scenario on synthetic data. Every example includes
  *            this file first so all of them start from the same options.
  * TOPIC    : Session options, row-count and PROC COMPARE checks
- * JD SKILL : Workflow automation (reusable macros)
+ * SKILL    : Workflow automation (reusable macros)
  * SOURCES  : SAS 9.4 Macro Language Reference (%SYSFUNC, OPEN, ATTRN) and
  *            Base SAS Procedures Guide, PROC COMPARE "Results: SYSINFO".
  *

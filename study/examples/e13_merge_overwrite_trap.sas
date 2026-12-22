@@ -4,7 +4,7 @@
  *            A merge to compare them quietly keeps only one of each.
  * TOPIC    : Non-key variable overwrite in MERGE, RENAME= and DROP= as the
  *            fix, values retained when one side has no row
- * JD SKILL : SAS Base data manipulation; debugging
+ * SKILL    : SAS Base data manipulation; debugging
  * SOURCES  : SAS 9.4 Language Reference: Concepts, "Match-Merging" (common
  *            variables), DATA Step data set options RENAME= and DROP=,
  *            documentation.sas.com.
@@ -234,7 +234,7 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e13.md)
+   5. CHECK YOURSELF (answers in answers/e13.md)
    Q1. Both inputs to a MERGE have a column named status. Which value ends
        up in the output, and does it depend on the row?
    Q2. M03 has no payroll row. Why does the naive merge still show the

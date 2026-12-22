@@ -4,7 +4,7 @@
  *            Before changing anything, read what SAS chose to do.
  * TOPIC    : PROC SQL _METHOD codes, OPTIONS MSGLEVEL=I, simple index,
  *            WHERE optimization, the Cartesian-product NOTE
- * JD SKILL : Debug and optimize SAS code
+ * SKILL    : Debug and optimize SAS code
  * SOURCES  : SAS 9.4 SQL Procedure User's Guide ("Using the _METHOD
  *            Option", indexes) and System Options reference (MSGLEVEL=),
  *            documentation.sas.com; Lavery, "The SQL Optimizer Project:
@@ -276,7 +276,7 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e21.md)
+   5. CHECK YOURSELF (answers in answers/e21.md)
    Q1. A PROC SQL join is slow. What do you look at first, and what do the
        _METHOD codes tell you?
    Q2. When does an index help, and when does SAS ignore it?

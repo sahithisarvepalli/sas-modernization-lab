@@ -7,7 +7,7 @@
  *            EMBEDDED_TITLES); PROC REPORT GROUP and ANALYSIS columns,
  *            BREAK and RBREAK, COMPUTE blocks, CALL DEFINE for cell and row
  *            styles, _BREAK_, OUT= to check the numbers
- * JD SKILL : Integration and documentation (reporting)
+ * SKILL    : Integration and documentation (reporting)
  * SOURCES  : SAS 9.4 Output Delivery System: User's Guide (ODS EXCEL
  *            statement), Base SAS 9.4 Procedures Guide (PROC REPORT: COMPUTE,
  *            CALL DEFINE, BREAK, RBREAK), documentation.sas.com.
@@ -251,7 +251,7 @@ quit;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e39.md)
+   5. CHECK YOURSELF (answers in answers/e39.md)
    Q1. How do you produce a formatted Excel report from SAS?
    Q2. How do you highlight cells or rows that meet a condition in PROC
        REPORT?

@@ -42,7 +42,7 @@ only for adjacent rows).
 - Same file: `proc sort data=SILVER.plan_enrollments_clean noduprecs;`. Question for you: is
   that meant to remove exact duplicates, or one row per key? Would `DUPOUT=` help the audit?
 
-## Interview Questions
+## Check Yourself
 
 1. Difference between `NODUPKEY` and `NODUPRECS`? When does `NODUPRECS` miss duplicates?
 2. With `by a b;`, when is `FIRST.b` 1 even though `b` did not change?
