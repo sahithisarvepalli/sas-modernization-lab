@@ -22,7 +22,7 @@ It runs the programs through SASPy, checks the logs, and commits and pushes thos
 first time needs `make sas-setup` and `make sas-login`. If it cannot connect, the SAS Studio
 steps are in `docs/SAS_ONDEMAND.md`.
 
-A test that ends with `%abort` (like case 8 in `test_validate_ds.sas`) cancels the rest of the
+A test that ends with `%abort` (like the last case in `test_validate_ds.sas`) cancels the rest of the
 submission. `make sas-run` submits each program on its own; by hand, put it on the last
 `%save_log` line. Declare it with `EXPECT-LOG: 1 ERROR ABORT CANCEL`.
 
