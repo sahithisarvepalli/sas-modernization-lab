@@ -9,10 +9,7 @@
 # placed in the saspy package directory.  The SAS_config_names list controls
 # which profiles are available; SAS_config_options selects the default.
 
-import os
-import shutil
-
-SAS_config_names = ["default", "oda", "iom_workspace", "http_viya"]
+SAS_config_names = ["default", "iom_workspace", "http_viya"]
 
 SAS_config_options = {
     # Set to the name you pass to saspy.SASsession(cfgname='...')
@@ -21,25 +18,7 @@ SAS_config_options = {
     "prompt": True,
 }
 
-# ── SAS OnDemand for Academics (IOM) ────────────────────────────────────────
-# Settings from https://support.sas.com/ondemand/saspy.html. Needs Java 8u162+ on PATH
-# (or JAVA set to its path) and outbound access to port 8591.
-#
-# Credentials, in either form, never in this file:
-#   ~/.authinfo (chmod 600):  oda user YOUR_ODA_USER_OR_EMAIL password YOUR_ODA_PASSWORD
-#   or the ODA_USER and ODA_PASSWORD environment variables.
-# ODA_REGION picks your home region: usw2 (default), usw2-2, euw1, apse1 or apse1-2.
-_oda_region = os.environ.get("ODA_REGION", "usw2")
-oda = {
-    "java": os.environ.get("JAVA") or shutil.which("java") or "java",
-    "iomhost": [f"odaws01-{_oda_region}.oda.sas.com", f"odaws02-{_oda_region}.oda.sas.com"],
-    "iomport": 8591,
-    "authkey": "oda",
-    "encoding": "utf-8",
-}
-if os.environ.get("ODA_USER") and os.environ.get("ODA_PASSWORD"):
-    oda["omruser"] = os.environ["ODA_USER"]
-    oda["omrpw"] = os.environ["ODA_PASSWORD"]
+# SAS OnDemand for Academics needs no entry here: sascfg_oda.py is its config.
 
 # ── IOM access mode ─────────────────────────────────────────────────────────
 # Traditional SAS Workspace Server (on-prem or SAS Grid).
@@ -69,4 +48,4 @@ http_viya = {
 
 # ── Default profile ──────────────────────────────────────────────────────────
 # Points to whichever profile is your daily driver.
-default = oda
+default = iom_workspace

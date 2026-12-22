@@ -376,11 +376,12 @@ data GOLD.wellness_incentive_summary;
 
   /* --- Monetary incentive value (illustrative mapping) ---------------- */
   /* Platinum = $300 premium reduction, Gold = $150 HRA, Silver = $75 GC */
-  INCENTIVE_VALUE_USD = case(INCENTIVE_TIER)
-    when 'PLATINUM' then 300
-    when 'GOLD'     then 150
-    when 'SILVER'   then  75
-    otherwise            0
+  /* REMEMBER: CASE is PROC SQL only; a DATA step uses SELECT.            */
+  select (INCENTIVE_TIER);
+    when ('PLATINUM') INCENTIVE_VALUE_USD = 300;
+    when ('GOLD')     INCENTIVE_VALUE_USD = 150;
+    when ('SILVER')   INCENTIVE_VALUE_USD = 75;
+    otherwise         INCENTIVE_VALUE_USD = 0;
   end;
 
 run;

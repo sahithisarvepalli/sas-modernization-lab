@@ -23,7 +23,7 @@ Revision topic: [09 Validation](../revision/09_validation.md).
 
 - [ ] `MODULE_ROOTS` (or its replacement) points at `src/modules/`.
 - [ ] A test using `tmp_path` proves a missing module is reported.
-- [ ] The existing smoke test still passes on the real repo.
+- [ ] `python ci/check_sas_modules.py` still passes on the real repo.
 - [ ] `ruff check` passes.
 
 **Suggested commit message:** `test: discover SAS modules on disk; fail when one is missing`

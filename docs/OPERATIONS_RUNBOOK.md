@@ -11,9 +11,9 @@ make validate
 
 ## CI expectations
 
-- `CI` runs lint, tests, and validation
-- `SAS Static Checks` scans `.sas` files for risky patterns
-- `Repo Guardrails` verifies mandatory structure, docs, and basic secret patterns
+- `Validate` runs the same four commands on every pull request
+- It fails while the pipeline or a SAS test has no passing log of the current code; run
+  `make sas-run` ([guide](SAS_ONDEMAND.md#every-run))
 
 ## Incident response
 

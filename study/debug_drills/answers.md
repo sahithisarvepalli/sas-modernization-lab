@@ -49,9 +49,9 @@ with `%ELSE %DO; ... %END;`, and no nested `%IF`. Before 9.4M5, `%IF` in open co
 allowed at all. The snippet uses `%THEN` and `%ELSE` without `%DO`, so SAS rejects it and the
 audit log call does not run as written.
 
-Places with the same pattern (as of this guide): `ingest_raw_to_bronze.sas` lines 62, 65, 77, 115, 128, 165, and
-`clean_bronze_to_silver.sas` line 285 (`%else` without `%do`). Fix each with `%do; ... %end;`, or wrap the checks in a
-macro. This is a real finding about the built code; put it in your "what I'd fix next" answer.
+The pipeline had this pattern five times in `ingest_raw_to_bronze.sas` and once in
+`clean_bronze_to_silver.sas` (`%else` without `%do`). The fix was `%do; ... %end;` around each
+branch; wrapping the checks in a macro also works. `ci/check_sas_static.py` now fails on it.
 
 ## 8. Unsorted BY
 

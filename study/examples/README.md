@@ -48,23 +48,24 @@ belongs to. This works for any `.sas` file in the repo, not only the examples. C
 (`python ci/check_sas_logs.py`) fails when a saved log:
 
 - has an `ERROR:` or `WARNING:` line that the program does not declare;
-- is older than its program (the `.sas` changed in a later commit, or has uncommitted
-  changes, and the `.log` did not);
-- still has your SAS OnDemand home path in it;
+- was made from other code, or stops before its `END` line;
+- still has your SAS OnDemand user ID in it;
 - has no program at the matching path;
 - sits beside its program instead of under `results/logs/`.
 
 An example with no log yet is only listed. Echoed source lines start with a line number, so
 `%put %str(E)RROR: ...;` in the code never counts; only real output does.
 
-**Saving logs.** Put the repo in your SAS OnDemand home with
+**Saving logs.** Run `make sas-run`
+([steps](../../docs/SAS_ONDEMAND.md#run-from-your-computer)); it runs every example without a good
+log and commits the logs. By hand: put the repo in your SAS OnDemand home with
 [`get_repo.sas`](../../ondemand/get_repo.sas) ([steps](../../docs/SAS_ONDEMAND.md)), open
 [`save_logs.sas`](../../ondemand/save_logs.sas) in SAS Studio and submit it. It runs every
 example and writes each log under `results/logs/`. To run one program, change its last line
 to, for example, `%save_log(study/examples/e17_stack_monthly_files)`. Then submit
 [`zip_results.sas`](../../ondemand/zip_results.sas), download `sas-lab-results.zip` from your
 home folder and run `unzip -o sas-lab-results.zip` at the top of your clone; every log lands
-under `results/logs/`. Commit them. The pre-commit hook replaces your home path with `~`;
+under `results/logs/`. Commit them. The pre-commit hook replaces your user ID;
 without the hook, run `python ci/check_sas_logs.py --fix`.
 
 **Declaring a lesson's warning.** When an example teaches a warning or error on purpose, add a

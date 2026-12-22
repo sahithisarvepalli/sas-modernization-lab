@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import subprocess
 import sys
@@ -53,10 +54,21 @@ def repo(tmp_path: Path) -> Path:
 LOGS = Path("results") / "logs" / "study" / "examples"
 
 
+def _ran(root: Path, program: str, body: str, *shared: str, end: bool = True) -> str:
+    """A log as save_logs.sas writes it for the files as they are now."""
+    lines = [f"NOTE: [save_log] START {program} commit=unknown sas=9.04.01M9"]
+    for name in (f"{program}.sas", *shared):
+        sha256 = hashlib.sha256((root / name).read_bytes()).hexdigest()
+        lines.append(f"NOTE: [save_log] SOURCE {name} sha256={sha256}")
+    return "\n".join([*lines, body, f"NOTE: [save_log] END {program}\n" if end else ""])
+
+
 def _save(root: Path, name: str, text: str, commit: bool = True) -> None:
     """Write a program into study/examples/, or a .log into results/logs/study/examples/."""
     folder = root / (LOGS if name.endswith(".log") else Path("study") / "examples")
     folder.mkdir(parents=True, exist_ok=True)
+    if name.endswith(".log") and (root / f"study/examples/{name[:-4]}.sas").exists():
+        text = _ran(root, f"study/examples/{name[:-4]}", text)
     (folder / name).write_text(text, encoding="utf-8")
     if commit:
         _git(root, "add", ".")
@@ -69,6 +81,12 @@ def test_clean_log_passes_and_echoed_source_is_ignored(repo: Path) -> None:
     assert result.violations == []
     assert result.checked == 1
     assert result.missing_logs == ["study/examples/e17_append.sas"]
+
+
+@pytest.mark.parametrize("program", ["tests/test_x", "src/pipeline/run_pipeline"])
+def test_test_or_pipeline_without_a_log_fails(repo: Path, program: str) -> None:
+    _write_all(repo, {f"{program}.sas": "run;\n"})
+    assert logs.check(repo).violations == [f"results/logs/{program}.log: missing; run make sas-run"]
 
 
 def test_just_saved_log_is_checked_before_commit(repo: Path) -> None:
@@ -87,7 +105,7 @@ def test_just_saved_log_is_checked_before_commit(repo: Path) -> None:
 def test_undeclared_error_or_warning_fails(repo: Path, line: str) -> None:
     _save(repo, "e01_demo.log", CLEAN_LOG + line + "\n")
     violations = logs.check(repo).violations
-    assert any("e01_demo.log:4: not declared with EXPECT-LOG" in v for v in violations)
+    assert any("e01_demo.log:6: not declared with EXPECT-LOG" in v for v in violations)
 
 
 def test_declared_warning_passes(repo: Path) -> None:
@@ -101,22 +119,83 @@ def test_declared_warning_that_disappears_fails(repo: Path) -> None:
     assert any("EXPECT-LOG says 1 WARNING" in v and "found 0" in v for v in violations)
 
 
-def test_log_is_stale_after_program_changes_in_a_later_commit(repo: Path) -> None:
+@pytest.mark.parametrize("commit", [True, False])
+def test_log_is_stale_after_its_program_changes(repo: Path, commit: bool) -> None:
     _save(repo, "e01_demo.log", CLEAN_LOG)
-    _save(repo, "e01_demo.sas", "data y; run;\n")
-    assert any("later commit" in v for v in logs.check(repo).violations)
+    _save(repo, "e01_demo.sas", "data y; run;\n", commit=commit)
+    violations = logs.check(repo).violations
+    assert any("stale, study/examples/e01_demo.sas changed since" in v for v in violations)
 
 
-def test_log_is_stale_while_program_has_uncommitted_changes(repo: Path) -> None:
-    _save(repo, "e01_demo.log", CLEAN_LOG)
-    _save(repo, "e01_demo.sas", "data y; run;\n", commit=False)
-    assert any("newer than e01_demo.log" in v for v in logs.check(repo).violations)
-
-
-def test_program_and_log_in_the_same_commit_is_fresh(repo: Path) -> None:
-    (repo / "study" / "examples" / "e01_demo.sas").write_text("data y; run;\n", encoding="utf-8")
-    _save(repo, "e01_demo.log", CLEAN_LOG)
+def test_log_from_a_clone_with_windows_line_endings_passes(repo: Path) -> None:
+    program = repo / "study/examples/e01_demo.sas"
+    program.write_bytes(b"data x; run;\r\n")
+    _save(repo, "e01_demo.log", CLEAN_LOG, commit=False)
+    program.write_bytes(b"data x; run;\n")
     assert logs.check(repo).violations == []
+
+
+def test_log_without_run_info_fails(repo: Path) -> None:
+    path = repo / LOGS / "e01_demo.log"
+    path.parent.mkdir(parents=True)
+    path.write_text(CLEAN_LOG, encoding="utf-8")
+    assert any("no SOURCE lines" in v for v in logs.check(repo).violations)
+
+
+def _write_all(root: Path, files: dict[str, str]) -> None:
+    for name, text in files.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text(text, encoding="utf-8")
+
+
+def test_pipeline_log_covers_its_macros_and_input_data(repo: Path) -> None:
+    shared = ["src/macros/validation.sas", "data/raw/a.csv"]
+    _write_all(repo, {name: "x\n" for name in [*shared, "src/pipeline/run_pipeline.sas"]})
+    program = "src/pipeline/run_pipeline"
+    text = _ran(repo, program, "NOTE: ok", *shared)
+    _write_all(repo, {f"results/logs/{program}.log": text})
+    assert logs.check(repo).violations == []
+    for name in shared:
+        _write_all(repo, {name: "changed\n"})
+        assert any(f"stale, {name} changed" in v for v in logs.check(repo).violations)
+        _write_all(repo, {name: "x\n"})
+    _write_all(repo, {"src/macros/new.sas": "x\n"})
+    assert any("new.sas was not there" in v for v in logs.check(repo).violations)
+
+
+def test_cut_off_log_fails_unless_the_program_cancels_itself(repo: Path) -> None:
+    program = "study/examples/e01_demo"
+    cancel = "ERROR: Execution canceled by an %ABORT CANCEL statement."
+    log = f"results/logs/{program}.log"
+    _write_all(repo, {log: _ran(repo, program, "NOTE: ok", end=False)})
+    assert any("cut off" in v for v in logs.check(repo).violations)
+    _write_all(repo, {f"{program}.sas": "/* EXPECT-LOG: 1 ERROR ABORT CANCEL */\n"})
+    _write_all(repo, {log: _ran(repo, program, cancel, end=False)})
+    assert logs.check(repo).violations == []
+
+
+def test_suspicious_note_is_listed_unless_declared(repo: Path) -> None:
+    note = "NOTE: Missing values were generated as a result of performing an operation."
+    _save(repo, "e01_demo.log", note)
+    result = logs.check(repo)
+    assert result.violations == []
+    assert len(result.notes) == 1
+    _save(repo, "e01_demo.sas", "/* EXPECT-LOG: 1 NOTE Missing values were generated */\n")
+    _save(repo, "e01_demo.log", note)
+    result = logs.check(repo)
+    assert (result.violations, result.notes) == ([], [])
+
+
+def test_text_on_a_wrapped_line_is_part_of_the_message(repo: Path) -> None:
+    _save(repo, "e17_append.log", "WARNING: Variable\n         adj_reason was not found.")
+    assert logs.check(repo).violations == []
+
+
+def test_login_in_a_log_fails_without_being_shown(repo: Path) -> None:
+    _save(repo, "e01_demo.log", "oda user me " + "password s3cret")
+    violations = logs.check(repo).violations
+    assert any("looks like a SAS OnDemand login" in v for v in violations)
+    assert "s3cret" not in "".join(violations)
 
 
 def test_log_without_program_fails(repo: Path) -> None:
@@ -139,19 +218,25 @@ def test_logs_work_in_any_folder(repo: Path) -> None:
     )
     log_dir = repo / "results" / "logs" / "tests"
     log_dir.mkdir(parents=True)
-    (log_dir / "test_x.log").write_text("ERROR: [validate_ds] bad mode\n", encoding="utf-8")
+    text = _ran(repo, "tests/test_x", "ERROR: [validate_ds] bad mode")
+    (log_dir / "test_x.log").write_text(text, encoding="utf-8")
     result = logs.check(repo)
     assert result.violations == []
     assert result.checked == 1
 
 
-def test_home_path_fails_until_fixed(repo: Path) -> None:
-    _save(repo, "e01_demo.log", CLEAN_LOG + "NOTE: Log at /home/u63123456/logs.\n")
-    assert any("home path" in v for v in logs.check(repo).violations)
+def test_user_id_fails_until_fixed(repo: Path) -> None:
+    _save(
+        repo,
+        "e01_demo.log",
+        CLEAN_LOG + "NOTE: Log at /home/u63123456/logs.\nOwner Name=u63123456\n",
+    )
+    assert any("user ID" in v for v in logs.check(repo).violations)
     log = repo / LOGS / "e01_demo.log"
     assert logs.fix([log], repo) == 1
     assert "~/logs" in log.read_text(encoding="utf-8")
-    assert not any("home path" in v for v in logs.check(repo).violations)
+    assert "Owner Name=sas-user" in log.read_text(encoding="utf-8")
+    assert not any("user ID" in v for v in logs.check(repo).violations)
 
 
 def test_fix_only_touches_logs_inside_the_repo(repo: Path) -> None:
@@ -163,14 +248,3 @@ def test_fix_only_touches_logs_inside_the_repo(repo: Path) -> None:
     assert "/home/u1" in outside.read_text(encoding="utf-8")
     assert "/home/u1" in program.read_text(encoding="utf-8")
     outside.unlink()
-
-
-def test_expect_tag_in_a_one_line_comment(repo: Path) -> None:
-    tags = logs.expected_lines("/* EXPECT-LOG: 2 WARNING [e27_validate_ds] */\n")
-    assert [(t.count, t.kind, t.text) for t in tags] == [(2, "WARNING", "[e27_validate_ds]")]
-
-
-def test_repo_passes() -> None:
-    """The real repository passes as committed."""
-    root = Path(__file__).resolve().parents[2]
-    assert logs.check(root).violations == []

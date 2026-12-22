@@ -36,11 +36,58 @@ def hardcoded_path_violations(paths: list[Path]) -> list[str]:
         hits: dict[int, list[str]] = {}
         for label, pattern in HARDCODED_PATH_PATTERNS.items():
             for match in pattern.finditer(text):
-                hits.setdefault(text.count("\n", 0, match.start()) + 1, []).append(label)
+                hits.setdefault(_line(text, match.start()), []).append(label)
         for line, labels in sorted(hits.items()):
             violations.append(
                 f"{path}:{line}: hardcoded path ({', '.join(labels)}); use %sysget(PROJECT_ROOT)"
             )
+    return violations
+
+
+BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.DOTALL)
+MACRO_BODY = re.compile(r"%macro\b.*?%mend\b", re.IGNORECASE | re.DOTALL)
+BRANCH_WITHOUT_DO = re.compile(r"%(?:then|else)\s+(?!%do\b|%if\b)", re.IGNORECASE)
+
+
+def _blank(pattern: re.Pattern[str], text: str) -> str:
+    """Remove what *pattern* matches but keep the line numbers."""
+    return pattern.sub(lambda m: "\n" * m.group().count("\n"), text)
+
+
+def _line(text: str, at: int) -> int:
+    return text.count("\n", 0, at) + 1
+
+
+def _is_closed(text: str, start: int) -> bool:
+    """Whether the bracket at *start* is closed, ignoring brackets in quotes."""
+    depth, quote = 0, ""
+    for char in text[start:]:
+        if quote:
+            quote = "" if char == quote else quote
+        elif char in "\"'":
+            quote = char
+        elif char in "()":
+            depth += 1 if char == "(" else -1
+            if depth == 0:
+                return True
+    return False
+
+
+def endless_code_violations(paths: list[Path]) -> list[str]:
+    """Find code that leaves SAS waiting for more, which makes a run through SASPy hang."""
+    violations = []
+    for path in paths:
+        text = _blank(BLOCK_COMMENT, path.read_text(encoding="utf-8"))
+        violations += [
+            f"{path}:{_line(text, call.start())}: {call.group()} is never closed"
+            for call in re.finditer(r"%\w+\(", text)
+            if not _is_closed(text, call.end() - 1)
+        ]
+        code = _blank(MACRO_BODY, text)
+        violations += [
+            f"{path}:{_line(code, m.start())}: %IF outside a macro needs %DO; ... %END;"
+            for m in BRANCH_WITHOUT_DO.finditer(code)
+        ]
     return violations
 
 
@@ -78,6 +125,7 @@ def main() -> int:
 
     # Paths: every .sas file, including the pipeline programs in src/pipeline (Build 1).
     violations.extend(hardcoded_path_violations(all_sas_files()))
+    violations.extend(endless_code_violations(all_sas_files()))
 
     # Each example carries its own copy of the shared SETUP block so it runs
     # as a single file; fail if any copy has drifted from _setup.sas.

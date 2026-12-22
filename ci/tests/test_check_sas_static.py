@@ -1,61 +1,98 @@
-"""The static checker fails on a hardcoded project root in any .sas file (Build 1)."""
+"""Tests for ci/check_sas_static.py: each rule fails on the SAS it is there to stop."""
 
 from __future__ import annotations
 
-import subprocess
-import sys
 from pathlib import Path
 
+import check_sas_static as static
 import pytest
 
-REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO / "ci"))
-
-from check_sas_static import hardcoded_path_violations  # noqa: E402
+HEADER = "/*\nPurpose: x\nInputs: x\nOutputs: x\nUsage: x\n*/\n"
+SETUP = "/* ---- SETUP BEGIN ---- */\n%let x = 1;\n/* ---- SETUP END ---- */\n"
 
 
-def _sas(tmp_path: Path, text: str) -> list[str]:
-    path = tmp_path / "stage.sas"
-    path.write_text(text, encoding="utf-8")
-    return hardcoded_path_violations([path])
+@pytest.fixture
+def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """The smallest repo that passes: one macro and one example in step with _setup.sas."""
+    files = {
+        "src/macros/ok.sas": HEADER,
+        "study/examples/_setup.sas": HEADER + SETUP,
+        "study/examples/e01_demo.sas": HEADER + SETUP,
+    }
+    for name, text in files.items():
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text(text, encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    return tmp_path
+
+
+def test_clean_repo_passes(repo: Path) -> None:
+    assert static.main() == 0
+
+
+@pytest.mark.parametrize(
+    ("name", "text", "message"),
+    [
+        ("src/macros/bad.sas", HEADER.replace("Usage:", ""), "missing headers Usage:"),
+        ("src/macros/bad.sas", HEADER + "libname raw '/data/raw';\n", "absolute libname"),
+        ("src/macros/bad.sas", HEADER + "x 'rm -rf data';\n", "(x command)"),
+        ("src/macros/bad.sas", HEADER + "systask command 'ls';\n", "(systask)"),
+        ("src/macros/bad.sas", HEADER + "filename f pipe 'ls';\n", "(filename pipe)"),
+        # Pipeline programs skip the header rule but not the path rule.
+        ("src/pipeline/bad.sas", "%let root = /opt/lab;\n", "absolute path in %let"),
+        ("src/pipeline/bad.sas", "%if &n. > 0 %then\n  %put x;\n", "bad.sas:1: %IF outside"),
+        ("src/pipeline/bad.sas", "%log(m=%str(0 to (500]));\nrun;\n", "%log( is never closed"),
+        ("study/examples/e02_bad.sas", HEADER + SETUP.replace("1", "2"), "SETUP block differs"),
+        ("study/examples/e02_bad.sas", HEADER, "expected one SETUP block, found 0"),
+    ],
+)
+def test_broken_rule_fails(
+    repo: Path, capsys: pytest.CaptureFixture[str], name: str, text: str, message: str
+) -> None:
+    (repo / name).parent.mkdir(parents=True, exist_ok=True)
+    (repo / name).write_text(text, encoding="utf-8")
+    assert static.main() == 1
+    violations = capsys.readouterr().err.splitlines()[1:]
+    assert len(violations) == 1
+    assert name in violations[0]
+    assert message in violations[0]
 
 
 @pytest.mark.parametrize(
     "line",
     [
-        "%let PROJECT_ROOT = /workspaces/sas-modernization-lab;",
-        "%LET data_root=/opt/sas/data;",
-        r"%let root = C:\projects\lab;",
-        '%include "/workspaces/sas-modernization-lab/src/pipeline/pipeline_config.sas";',
-        r"%include 'D:\lab\sas_code\pipeline_config.sas';",
+        "%let PROJECT_ROOT = /workspaces/sas-modernization-lab;",  # two rules, one message
+        r"%LET root=C:\projects\lab;",
+        '%include "/opt/lab/pipeline_config.sas";',
+        r"%include 'D:\lab\pipeline_config.sas';",
         "/* old path: /workspaces/sas-modernization-lab */",
     ],
 )
-def test_hardcoded_root_fails(tmp_path: Path, line: str) -> None:
-    violations = _sas(tmp_path, f"data _null_; run;\n{line}\n")
+def test_hardcoded_path_is_reported_once_with_its_line(tmp_path: Path, line: str) -> None:
+    path = tmp_path / "stage.sas"
+    path.write_text(f"data _null_; run;\n{line}\n", encoding="utf-8")
+    violations = static.hardcoded_path_violations([path])
     assert len(violations) == 1
     assert "stage.sas:2: hardcoded path" in violations[0]
 
 
-@pytest.mark.parametrize(
-    "line",
-    [
-        '%include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";',
-        "%let DATA_ROOT = &PROJECT_ROOT./data;",
-        "%let ODA_HOME = %sysget(HOME);",
-        '%include "src/macros/logging.sas";',
-    ],
-)
-def test_root_from_environment_passes(tmp_path: Path, line: str) -> None:
-    assert _sas(tmp_path, line + "\n") == []
-
-
-def test_checker_passes_on_repo() -> None:
-    result = subprocess.run(
-        [sys.executable, "ci/check_sas_static.py"],
-        cwd=REPO,
-        capture_output=True,
-        text=True,
-        check=False,
+def test_complete_code_is_not_reported_as_endless(tmp_path: Path) -> None:
+    path = tmp_path / "stage.sas"
+    path.write_text(
+        "%macro m; %if &n. %then %put a; %else %put b; %mend m;\n"
+        "%if &n. %then %do; %put a; %end; %else %do; %put b; %end;\n"
+        "/* %if &n. %then %put (; */ %put %sysfunc(cats(')', \"(\"));\n",
+        encoding="utf-8",
     )
-    assert result.returncode == 0, result.stderr
+    assert static.endless_code_violations([path]) == []
+
+
+def test_paths_built_from_the_environment_pass(tmp_path: Path) -> None:
+    path = tmp_path / "stage.sas"
+    path.write_text(
+        '%include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";\n'
+        "%let DATA_ROOT = &PROJECT_ROOT./data;\n"
+        '%include "src/macros/logging.sas";\n',
+        encoding="utf-8",
+    )
+    assert static.hardcoded_path_violations([path]) == []
