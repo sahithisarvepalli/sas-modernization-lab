@@ -127,6 +127,14 @@ def test_log_is_stale_after_its_program_changes(repo: Path, commit: bool) -> Non
     assert any("stale, study/examples/e01_demo.sas changed since" in v for v in violations)
 
 
+def test_log_from_a_clone_with_windows_line_endings_passes(repo: Path) -> None:
+    program = repo / "study/examples/e01_demo.sas"
+    program.write_bytes(b"data x; run;\r\n")
+    _save(repo, "e01_demo.log", CLEAN_LOG, commit=False)
+    program.write_bytes(b"data x; run;\n")
+    assert logs.check(repo).violations == []
+
+
 def test_log_without_run_info_fails(repo: Path) -> None:
     path = repo / LOGS / "e01_demo.log"
     path.parent.mkdir(parents=True)

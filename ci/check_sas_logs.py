@@ -12,7 +12,7 @@ The check fails when a saved log:
   included) that its program does not declare with an ``EXPECT-LOG`` tag;
 - is missing a line its program declares, or has a different number of them;
 - was made from other code: ``save_logs.sas`` prints the SHA-256 of the program and of the
-  files it uses, and each one must match the file in the repo now;
+  files it uses, and each one must match the file in the repo now, line endings aside;
 - stops before its ``END`` line, unless the program declares the ``%ABORT CANCEL`` that
   stopped it;
 - still contains a SAS OnDemand user ID, such as in ``/home/u12345678`` (``--fix`` replaces
@@ -207,6 +207,12 @@ def sources_for(root: Path, program: Path) -> list[Path]:
     return sorted(shared | {program})
 
 
+def _hashes(path: Path) -> set[str]:
+    """SHA-256 with LF and with CRLF line endings: an older Windows clone uploads CRLF."""
+    lf = path.read_bytes().replace(b"\r\n", b"\n")
+    return {hashlib.sha256(text).hexdigest() for text in (lf, lf.replace(b"\n", b"\r\n"))}
+
+
 def check_run(
     root: Path, log: Path, program: Path, lines: list[str], expected: list[Expected]
 ) -> list[str]:
@@ -217,7 +223,7 @@ def check_run(
     problems = []
     for source in sources_for(root, program):
         name = source.as_posix()
-        if ran.get(name) != hashlib.sha256((root / source).read_bytes()).hexdigest():
+        if ran.get(name) not in _hashes(root / source):
             why = "changed since" if name in ran else "was not there for"
             problems.append(f"{log}: stale, {name} {why} this run; run make sas-run")
     problems += [
