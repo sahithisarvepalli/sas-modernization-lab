@@ -1,0 +1,167 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              114.23k
+      OS Memory           12196.00k
+      Timestamp           12/22/2026 10:39:17 AM
+      Step Count                        19  Switch Count  0
+      Page Faults                       0
+      Page Reclaims                     18
+      Page Swaps                        0
+      Voluntary Context Switches        9
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           8
+      
+
+
+NOTE: [save_log] START tests/test_validate_ds commit=b5f44d29ed49e109c302b21effb9f3bd54a36347 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              414.78k
+      OS Memory           12196.00k
+      Timestamp           12/22/2026 10:39:17 AM
+      Step Count                        20  Switch Count  0
+      Page Faults                       0
+      Page Reclaims                     53
+      Page Swaps                        0
+      Voluntary Context Switches        0
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           0
+      
+
+
+NOTE: [save_log] SOURCE tests/test_validate_ds.sas sha256=a7fdb5e9df4afffa60a2a67a03b5220d25b03fb44728a0b2f0c93e749b72006a
+NOTE: [save_log] SOURCE src/macros/logging.sas sha256=fee574b12dcd768d2f5b5df2127c52d345905c59007a7b5a9bde4742c0429df5
+NOTE: [save_log] SOURCE src/macros/validation.sas sha256=e9df1f63e84b3c72e64cfb75f48b08e20d2f206b2cc751258aa55cf92d2b9137
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.01 seconds
+      system cpu time     0.01 seconds
+      memory              647.92k
+      OS Memory           12452.00k
+      Timestamp           12/22/2026 10:39:17 AM
+      Step Count                        21  Switch Count  0
+      Page Faults                       0
+      Page Reclaims                     177
+      Page Swaps                        0
+      Voluntary Context Switches        14
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           0
+      
+
+
+NOTE: The data set WORK.TV_CLAIMS has 12 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              529.43k
+      OS Memory           12712.00k
+      Timestamp           12/22/2026 10:39:17 AM
+      Step Count                        22  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     105
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+
+NOTE: DATA STEP view saved on file WORK.TV_CLAIMS_V.
+NOTE: A stored DATA STEP view cannot run under a different operating system.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              887.26k
+      OS Memory           12972.00k
+      Timestamp           12/22/2026 10:39:17 AM
+      Step Count                        23  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     164
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.TV_CLAIMS.
+NOTE: The data set WORK.TV_CLAIMS has been updated.  There were 0 observations rewritten, 0 observations added and 2 observations deleted.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              675.81k
+      OS Memory           12968.00k
+      Timestamp           12/22/2026 10:39:17 AM
+      Step Count                        24  Switch Count  0
+      Page Faults                       0
+      Page Reclaims                     108
+      Page Swaps                        0
+      Voluntary Context Switches        0
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           0
+      
+
+NOTE: [validate_ds] PASS case 1 table: 10 row(s).
+NOTE: [test_validate_ds] PASS 1 table counts 10 live rows: status=PASS nobs=10
+NOTE: View WORK.TV_CLAIMS_V.VIEW used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              5846.60k
+      OS Memory           18092.00k
+      Timestamp           12/22/2026 10:39:17 AM
+      Step Count                        25  Switch Count  7
+      Page Faults                       0
+      Page Reclaims                     70
+      Page Swaps                        0
+      Voluntary Context Switches        14
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           0
+      
+NOTE: There were 10 observations read from the data set WORK.TV_CLAIMS.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.01 seconds
+      system cpu time     0.00 seconds
+      memory              5846.60k
+      OS Memory           18092.00k
+      Timestamp           12/22/2026 10:39:17 AM
+      Step Count                        25  Switch Count  8
+      Page Faults                       0
+      Page Reclaims                     248
+      Page Swaps                        0
+      Voluntary Context Switches        18
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           0
+      
+
+NOTE: [validate_ds] PASS case 2 view: 10 row(s).
+NOTE: [test_validate_ds] PASS 2 view: status=PASS nobs=10
+WARNING: [validate_ds] case 3 below min: 10 row(s) is below min=11.
+NOTE: [test_validate_ds] PASS 3 below min warns: status=WARN nobs=10
+WARNING: [validate_ds] case 4 above max: 10 row(s) is above max=5.
+NOTE: [test_validate_ds] PASS 4 above max warns: status=WARN nobs=10
+WARNING: [validate_ds] case 5 missing: work.no_such_table does not exist.
+NOTE: [test_validate_ds] PASS 5 missing dataset warns: status=WARN nobs=.
+NOTE: [test_validate_ds] case 6: the next line is an expected ERROR and the program stops.
+ERROR: [validate_ds] mode= must be ABORT or WARN, got [WARNN].
+ERROR: Execution canceled by an %ABORT CANCEL statement.
+NOTE: The SAS System stopped processing due to receiving a CANCEL request.
+1355       
+1356       proc printto;run;
+
