@@ -6,6 +6,7 @@ import hashlib
 import re
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import pytest
@@ -40,12 +41,18 @@ class FakeSas:
     """Keeps uploaded files in memory and writes the logs save_logs.sas would write."""
 
     def __init__(
-        self, extra: dict[str, str] | None = None, silent: str = "", dies_at: str = ""
+        self,
+        extra: dict[str, str] | None = None,
+        silent: str = "",
+        dies_at: str = "",
+        hangs_at: str = "",
     ) -> None:
         self.files: dict[str, bytes] = {}
         self.extra = extra or {}  # program: a line to add to its log
         self.silent = silent  # program that writes no log
         self.dies_at = dies_at  # program that ends the session
+        self.hangs_at = hangs_at  # program that never finishes
+        self.killed = threading.Event()
         self.ran: list[str] = []
         self.ended = False
 
@@ -59,6 +66,10 @@ class FakeSas:
         program = call.group(1)
         self.ran.append(program)
         if program == self.dies_at:
+            raise ConnectionError
+        if program == self.hangs_at:
+            self.files[BASE + log_name(program)] = b"NOTE: stuck in step 2\n"
+            self.killed.wait(10)
             raise ConnectionError
         if program == self.silent:
             return {"LOG": "ERROR: could not open the log\n"}
@@ -209,6 +220,44 @@ def test_lost_session_keeps_finished_logs_for_the_next_run(
     assert start(monkeypatch, sas) == 0
     assert sas.ran == [EXAMPLE, PIPELINE]
     assert log_name(TEST) in git(clone, "ls-files", "results")
+
+
+def test_program_over_the_time_limit_is_stopped_and_the_next_one_runs(
+    clone: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    sas = FakeSas(hangs_at=EXAMPLE)
+    monkeypatch.setattr(run, "kill_session", lambda s: s.killed.set())
+    monkeypatch.setattr(run, "PROGRESS_SECONDS", 0.1)
+    assert start(monkeypatch, sas, "--timeout=0.005") == 1
+    assert sas.killed.is_set()
+    assert sas.ran == ALL
+    out, err = capsys.readouterr()
+    assert "still running" in out
+    assert "did not finish" in err
+    assert "stuck in step 2" in err
+    assert log_name(EXAMPLE) not in git(clone, "ls-files", "results")
+    assert log_name(PIPELINE) in git(clone, "ls-files", "results")
+
+
+def test_ctrl_c_ends_sas_and_keeps_the_log_so_far(
+    clone: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    before = git(clone, "rev-parse", "HEAD")
+    sas = FakeSas(hangs_at=EXAMPLE)
+    monkeypatch.setattr(run, "kill_session", lambda s: s.killed.set())
+    wait = threading.Thread.join
+
+    def press_ctrl_c(thread: threading.Thread, timeout: float | None = None) -> None:
+        wait(thread, 0.2)
+        if sas.ran[-1:] == [EXAMPLE] and not sas.killed.is_set():
+            raise KeyboardInterrupt
+
+    monkeypatch.setattr(threading.Thread, "join", press_ctrl_c)
+    assert start(monkeypatch, sas) == 130
+    assert sas.killed.is_set()
+    assert "stuck in step 2" in capsys.readouterr().out
+    assert (clone / log_name(EXAMPLE)).read_text() == "NOTE: stuck in step 2\n"
+    assert git(clone, "rev-parse", "HEAD") == before
 
 
 def test_no_push_commits_nothing(clone: Path, monkeypatch: pytest.MonkeyPatch) -> None:

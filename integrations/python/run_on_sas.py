@@ -9,7 +9,8 @@ stays in your home folder and is only used to sign in to SAS.
    whose saved log is missing, out of date or failing (``--all`` runs every one).
 3. Copy them and the files they use to ``~/sas-modernization-lab-run`` in SAS OnDemand.
 4. Run each one through ``ondemand/save_logs.sas``, in its own submission, so a program that
-   stops with ``%abort cancel`` does not stop the next one.
+   stops with ``%abort cancel`` does not stop the next one. One that runs past the time limit
+   is stopped, and the log it wrote so far is kept.
 5. Download each log, replace the SAS user ID in it and run the CI log checks.
 6. Commit and push the logs that pass. A log that fails stays in ``results/logs/``, uncommitted.
 """
@@ -17,11 +18,16 @@ stays in your home folder and is only used to sign in to SAS.
 from __future__ import annotations
 
 import argparse
+import logging
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
+import threading
+import time
+from collections.abc import Callable
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -47,8 +53,88 @@ OUTPUT_FOLDERS = (
 AUTHINFO = "_authinfo" if os.name == "nt" else ".authinfo"
 
 
+PROGRESS_SECONDS = 15  # how often to say that SAS is still running
+STEP_LIMIT = 5 * 60  # seconds for one upload, download or other helper step
+PROGRAM_MINUTES = 10
+
+
 class RunError(Exception):
     """A problem with a message that says what to do."""
+
+
+class TimeLimitError(RunError):
+    """SAS did not answer in time, and its session was ended."""
+
+
+def kill_session(sas: Any) -> None:
+    """End a session that no longer answers. SASPy has no time limit of its own."""
+    logging.getLogger("saspy").setLevel(logging.CRITICAL + 1)  # it would report the kill
+    process = sas._io.pid  # the Java process that holds the connection
+    if process is None:
+        return
+    if os.name == "nt":
+        process.kill()
+    else:
+        os.kill(process, signal.SIGKILL)
+
+
+class Session:
+    """A SASPy session whose calls show progress, have a time limit and stop on Ctrl+C.
+
+    SASPy waits for a marker at the end of the log. Code that leaves a quote, a bracket or an
+    %IF block open swallows that marker, and then SASPy waits forever.
+    """
+
+    def __init__(self) -> None:
+        self.sas = connect()
+
+    def _call(self, call: Callable[[], Any], limit: float) -> Any:
+        done: dict[str, Any] = {}
+
+        def work() -> None:
+            try:
+                done["value"] = call()
+            except Exception as error:  # raised again in the main thread
+                done["error"] = error
+
+        worker = threading.Thread(target=work, daemon=True)
+        start = time.monotonic()
+        worker.start()
+        try:
+            while True:
+                left = start + limit - time.monotonic()
+                worker.join(max(0.0, min(PROGRESS_SECONDS, left)))
+                if not worker.is_alive():
+                    break
+                seconds = time.monotonic() - start
+                if seconds >= limit:
+                    raise TimeLimitError(f"SAS did not finish within {limit / 60:g} minute(s).")
+                print(f"  still running, {seconds:.0f}s (limit {limit:.0f}s)", flush=True)
+        except (KeyboardInterrupt, TimeLimitError):
+            kill_session(self.sas)
+            worker.join(5)
+            raise
+        if "error" in done:
+            raise done["error"]
+        return done["value"]
+
+    def submit(self, code: str, limit: float = STEP_LIMIT, **options: Any) -> dict[str, str]:
+        return self._call(lambda: self.sas.submit(code, **options), limit)
+
+    def upload(self, local: str, remote: str) -> dict[str, Any]:
+        return self._call(lambda: self.sas.upload(local, remote), STEP_LIMIT)
+
+    def download(self, local: str, remote: str) -> dict[str, Any]:
+        return self._call(lambda: self.sas.download(local, remote), STEP_LIMIT)
+
+    def dirlist(self, path: str) -> list[str]:
+        return self._call(lambda: self.sas.dirlist(path), STEP_LIMIT)
+
+    def restart(self) -> None:
+        self.sas = connect()
+
+    def endsas(self) -> None:
+        self.sas.endsas()
 
 
 def git(root: Path, *args: str) -> str:
@@ -133,10 +219,12 @@ def connect() -> Any:
         ) from error
 
 
-def submit(sas: Any, code: str) -> str:
+def submit(sas: Session, code: str, limit: float = STEP_LIMIT) -> str:
     # printto=True puts the log back if a program stops while it is sent to a file.
     try:
-        return sas.submit(code, results="TEXT", printto=True)["LOG"]
+        return sas.submit(code, limit, results="TEXT", printto=True)["LOG"]
+    except TimeLimitError:
+        raise
     except Exception as error:  # SASPy raises its own types when the session is gone
         raise RunError(
             f"The SAS session ended ({type(error).__name__}). Logs downloaded so far are in "
@@ -146,7 +234,7 @@ def submit(sas: Any, code: str) -> str:
 
 def check_connection() -> None:
     check_login(Path.home())
-    sas = connect()
+    sas = Session()
     try:
         log = submit(sas, "%put RELEASE=&sysvlong.;")
     finally:
@@ -184,7 +272,7 @@ def files_to_upload(root: Path, programs: list[Path]) -> list[str]:
     return sorted(path.as_posix() for path in {*needed, RUNNER})
 
 
-def remote_home(sas: Any) -> str:
+def remote_home(sas: Session) -> str:
     log = submit(sas, "%put RUN_HOME=%sysget(HOME);")
     match = re.search(r"^RUN_HOME=(/[\w./-]+)\s*$", log, re.MULTILINE)
     if not match:
@@ -226,7 +314,7 @@ def prepare_folders_code(remote: str, files: list[str]) -> str:
     return "\n".join([*lines, "run;"])
 
 
-def upload_sources(sas: Any, root: Path, remote: str, programs: list[Path]) -> None:
+def upload_sources(sas: Session, root: Path, remote: str, programs: list[Path]) -> None:
     files = files_to_upload(root, programs)
     print(f"Copying {len(files)} file(s) to ~/{RUN_FOLDER}...")
     submit(sas, prepare_folders_code(remote, files))
@@ -236,7 +324,7 @@ def upload_sources(sas: Any, root: Path, remote: str, programs: list[Path]) -> N
             raise RunError(f"Could not upload {name}:\n{done['LOG']}")
 
 
-def download(sas: Any, root: Path, remote: str, name: str) -> Path:
+def download(sas: Session, root: Path, remote: str, name: str) -> Path:
     path = root / name
     path.parent.mkdir(parents=True, exist_ok=True)
     done = sas.download(str(path), f"{remote}/{name}")
@@ -245,7 +333,23 @@ def download(sas: Any, root: Path, remote: str, name: str) -> Path:
     return path
 
 
-def run_program(sas: Any, root: Path, remote: str, commit: str, program: Path) -> list[str]:
+def save_partial_log(sas: Session, root: Path, remote: str, program: Path) -> str:
+    """Fetch what a stopped program logged, in a new session, and say where it is."""
+    log = check_sas_logs.log_for(program)
+    print("  Fetching the log it wrote so far...", flush=True)
+    sas.restart()
+    try:
+        path = download(sas, root, remote, log.as_posix())
+    except RunError:
+        return "It wrote no log."
+    check_sas_logs.fix([path], root)
+    tail = path.read_text(encoding="utf-8", errors="replace").splitlines()[-15:]
+    return "\n".join([f"Its log so far is in {log}. The last lines:", *tail])
+
+
+def run_program(
+    sas: Session, root: Path, remote: str, commit: str, program: Path, limit: float
+) -> list[str]:
     """Run one program, save its log in the clone and return what is wrong with it."""
     log = check_sas_logs.log_for(program)
     # Delete the last run's log first, so a run that writes none cannot show an old one.
@@ -256,6 +360,7 @@ def run_program(sas: Any, root: Path, remote: str, commit: str, program: Path) -
         f"%let LAB_DIR = {remote};\n%let RUN_COMMIT = {commit};\n"
         f'%include "&LAB_DIR./{RUNNER.as_posix()}";\n'
         f"%save_log({program.with_suffix('').as_posix()})",
+        limit,
     )
     try:
         path = download(sas, root, remote, log.as_posix())
@@ -269,7 +374,7 @@ def run_program(sas: Any, root: Path, remote: str, commit: str, program: Path) -
     return problems
 
 
-def download_reports(sas: Any, root: Path, remote: str) -> None:
+def download_reports(sas: Session, root: Path, remote: str) -> None:
     """Fetch the Excel and PDF reports to look at. They are git-ignored."""
     names = sas.dirlist(f"{remote}/{REPORTS.as_posix()}")
     names = [name for name in names if re.fullmatch(r"\w[\w.-]*", name)]
@@ -279,13 +384,24 @@ def download_reports(sas: Any, root: Path, remote: str) -> None:
 
 
 def run_programs(
-    sas: Any, root: Path, remote: str, commit: str, programs: list[Path]
+    sas: Session, root: Path, remote: str, commit: str, programs: list[Path], limit: float
 ) -> dict[Path, list[str]]:
     """Run every program and return the problems of those that failed."""
     failed = {}
     for number, program in enumerate(programs, start=1):
         print(f"[{number}/{len(programs)}] {program}", flush=True)
-        problems = run_program(sas, root, remote, commit, program)
+        try:
+            problems = run_program(sas, root, remote, commit, program, limit)
+        except TimeLimitError as error:
+            problems = [
+                f"{error} The code may leave a quote, a bracket or an %IF block open. If it only "
+                f"needs longer, use ARGS=--timeout=<minutes>. "
+                f"{save_partial_log(sas, root, remote, program)}"
+            ]
+        except KeyboardInterrupt:
+            print("\nStopping SAS. Press Ctrl+C again to skip fetching the log.", flush=True)
+            print(save_partial_log(sas, root, remote, program))
+            raise
         if problems:
             failed[program] = problems
             print(f"  FAILED: {len(problems)} problem(s)")
@@ -325,6 +441,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("programs", nargs="*", help="paths such as tests/test_validate_ds.sas")
     parser.add_argument("--all", action="store_true", help="also run programs with a good log")
     parser.add_argument("--no-push", action="store_true", help="stop after the log checks")
+    parser.add_argument(
+        "--timeout",
+        type=float,
+        default=PROGRAM_MINUTES,
+        metavar="MINUTES",
+        help=f"stop a program that runs longer than this (default {PROGRAM_MINUTES})",
+    )
     parser.add_argument("--check", action="store_true", help="only sign in and show the release")
     args = parser.parse_args(argv)
     try:
@@ -339,11 +462,11 @@ def main(argv: list[str] | None = None) -> int:
         failed: dict[Path, list[str]] = {}
         if programs:
             check_login(Path.home())
-            sas = connect()
+            sas = Session()
             try:
                 remote = f"{remote_home(sas)}/{RUN_FOLDER}"
                 upload_sources(sas, ROOT, remote, programs)
-                failed = run_programs(sas, ROOT, remote, commit, programs)
+                failed = run_programs(sas, ROOT, remote, commit, programs, args.timeout * 60)
             finally:
                 sas.endsas()
         else:
@@ -355,6 +478,13 @@ def main(argv: list[str] | None = None) -> int:
     except RunError as error:
         print(f"\nStopped: {error}", file=sys.stderr)
         return 1
+    except KeyboardInterrupt:
+        print(
+            "\nStopped. SAS was ended and nothing was committed. Finished logs are in "
+            "results/logs/; make sas-run continues with the rest.",
+            file=sys.stderr,
+        )
+        return 130
     if failed:
         report_failures(failed)
         return 1

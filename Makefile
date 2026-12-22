@@ -38,7 +38,7 @@ sas-check:
 	@python integrations/python/sas_login.py --if-missing
 	python integrations/python/run_on_sas.py --check
 
-# PROGRAMS="path ..." runs only those; ARGS takes --all or --no-push.
+# PROGRAMS="path ..." runs only those; ARGS takes --all, --no-push or --timeout=<minutes>.
 sas-run:
 	@python integrations/python/sas_login.py --if-missing
 	python integrations/python/run_on_sas.py $(ARGS) $(PROGRAMS)

@@ -58,6 +58,7 @@ Commit your changes on the pull request branch, then:
 | `make sas-run PROGRAMS="tests/test_validate_ds.sas"` | Only the programs you name, separated by spaces |
 | `make sas-run ARGS=--all` | Every one, even with a good log |
 | `make sas-run ARGS=--no-push` | The same as `make sas-run`, but commits nothing |
+| `make sas-run ARGS=--timeout=30` | The same, with 30 minutes for each program instead of 10 |
 
 It:
 
@@ -71,6 +72,12 @@ It:
 A log that fails stays in `results/logs/` for you to read and is not committed. Fix the program,
 commit and run again; the programs that passed are skipped. When the pipeline runs, its Excel and
 PDF reports are downloaded to `results/reports/`, which Git ignores.
+
+While SAS works, a `still running` line appears every 15 seconds. A program that passes the time
+limit is stopped, the log it wrote so far is saved and the next program runs.
+
+To stop a run yourself, press **Ctrl+C**, not Ctrl+Z. Ctrl+C ends the SAS session and saves the log
+so far. Ctrl+Z only pauses the command and leaves SAS running; if you pressed it, type `kill %1`.
 
 ## How the Pieces Fit
 
@@ -370,6 +377,7 @@ Start with `make sas-check`: it separates a connection problem from a problem in
 | `The load balancing object spawner timed out` | Usually the wrong region; `apse1` and `apse1-2` are easy to mix up. Compare it with your SAS Studio web address and change it with `git config sas.region <code>`. |
 | `Could not connect to SAS OnDemand` | Check the region, then run `make sas-login` to type the password again. If it still fails, try another network: some block port 8591. |
 | `The SAS session ended` | Run `make sas-run` again; it continues with the programs that have no good log. |
+| `SAS did not finish within 10 minute(s)` | Read the end of the log it names. Usually the code leaves a quote, a bracket or an `%IF` without `%DO` open. If it only needs longer, use `ARGS=--timeout=<minutes>`. |
 | `Commit these files first` | Commit the files it lists, so the logs belong to a commit. |
 
 ### Runs and Logs
