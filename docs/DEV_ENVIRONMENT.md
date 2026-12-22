@@ -1,14 +1,14 @@
 # Development Environment
 
 Where to edit the repo and run its checks. SAS itself runs in SAS OnDemand
-([`SAS_ONDEMAND.md`](SAS_ONDEMAND.md)); nothing here runs SAS.
+([`SAS_ONDEMAND.md`](SAS_ONDEMAND.md)); `make sas-run` sends programs there.
 
 | Tool | Used for | Installed |
 | --- | --- | --- |
 | Python 3.11 with `ci/requirements.txt` | `make lint`, `make test`, `make validate` | By default |
 | Node.js for markdownlint, shellcheck | `make lint`, pre-commit | By pre-commit, on first use |
-| `integrations/python/requirements.txt` (SASPy, swat, pandas, Jupyter) | SAS-to-Python migration experiments | `make setup-migration` |
-| Java runtime (`default-jre-headless`) | SASPy's IOM connection to SAS OnDemand or a SAS 9.4 Workspace Server | `make setup-migration`, with apt when sudo needs no password |
+| SASPy and a Java runtime (`default-jre-headless`) | `make sas-login`, `make sas-check`, `make sas-run` | `make sas-setup`; Java with apt when sudo needs no password |
+| `integrations/python/requirements.txt` (swat, pandas, Jupyter) | SAS-to-Python migration experiments | `make setup-migration` |
 
 ## Dev Container (Recommended)
 
@@ -19,10 +19,10 @@ Code and choose **Reopen in Container**. The repo is mounted at
 there.
 
 The first `make lint` or commit takes about a minute longer while pre-commit sets up its
-markdownlint and shellcheck environments. For migration experiments, run
-`make setup-migration` once; it adds about 650 MB of Python packages plus a headless Java
-runtime. `make test-sas` then checks that SASPy reaches SAS OnDemand; setup is in
-[`integrations/python/README.md`](../integrations/python/README.md).
+markdownlint and shellcheck environments. To run SAS from here, run
+`make sas-setup` and `make sas-login` once
+([steps](SAS_ONDEMAND.md#run-from-your-computer)). For migration experiments,
+`make setup-migration` adds about 650 MB of Python packages.
 
 The container installs only the SAS, Python, Pylance and Ruff extensions. Add others, such as
 Jupyter or GitLens, from the Extensions view; VS Code remembers them for this container.
@@ -58,12 +58,13 @@ On Linux, macOS or WSL:
 ```bash
 python3.11 -m venv .venv && source .venv/bin/activate
 make install              # ci/requirements.txt
-make setup-migration       # only for migration experiments
+make sas-setup            # only to run SAS OnDemand from here
+make setup-migration      # only for migration experiments
 pre-commit install
 export PROJECT_ROOT="$PWD"
 make lint && make test && make validate
 ```
 
-pre-commit fetches markdownlint and shellcheck itself. Java is needed only for SASPy's IOM
-mode; `make setup-migration` installs `default-jre-headless` with apt when sudo needs no
+pre-commit fetches markdownlint and shellcheck itself. Java is needed only for SASPy;
+`make sas-setup` installs `default-jre-headless` with apt when sudo needs no
 password, and otherwise prints the command.

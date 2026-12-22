@@ -12,10 +12,10 @@ run. CI has no SAS. Python exists only to check the SAS.
 | `tests/` | SAS tests `test_<what>.sas` | PASS NOTE / FAIL ERROR line per case |
 | `results/logs/` | Saved SAS OnDemand logs | Same path as the program: `results/logs/<program path>.log` |
 | `results/reports/` | ODS output | Written by the pipeline; git-ignored, never committed |
-| `ondemand/` | Programs submitted in SAS Studio | `get_repo`, `check_setup`, `save_logs`, `zip_results` |
+| `ondemand/` | SAS programs that run in SAS OnDemand | `get_repo`, `check_setup`, `save_logs`, `zip_results` |
 | `study/` | Field guide and examples e01 to e41 | Each example runs as one file |
 | `ci/` | Python CI checks and their pytest tests | Standard library only |
-| `integrations/python/` | Optional SASPy and Viya helpers | Not used by CI; add nothing here unasked |
+| `integrations/python/` | `make sas-run`, `sas-login` and `sas-check`; Viya helpers | CI tests it without SAS and never connects; add nothing here unasked |
 
 No new top-level folders, and no Python outside `ci/` and `integrations/python/`.
 
@@ -31,8 +31,10 @@ counts as verified. The README only links to it; keep detail out of the README.
   header.
 - Edit the examples' SETUP block only in `study/examples/_setup.sas`, then run
   `python ci/sync_example_setup.py`.
-- You cannot run SAS. Never write, edit or fake a `.log`; ask Kris to run the program in SAS
-  OnDemand (skill `verify-in-sas-ondemand`).
+- You cannot run SAS. Never write, edit or fake a `.log`; ask Kris to run `make sas-run`
+  (skill `verify-in-sas-ondemand`).
+- A SAS login never goes in the repo, GitHub or CI. Only Kris runs `make sas-login` and
+  `make sas-run`.
 
 ## Git and PRs
 

@@ -1,7 +1,7 @@
 # SAS OnDemand Runners
 
-Programs you submit in SAS Studio on SAS OnDemand for Academics. They move code from GitHub
-into SAS OnDemand and results back out. Full steps: [`docs/SAS_ONDEMAND.md`](../docs/SAS_ONDEMAND.md).
+SAS programs that run in SAS OnDemand for Academics. `make sas-run` uses `save_logs.sas` for you;
+submit them yourself in SAS Studio when you work without it. Full steps: [`docs/SAS_ONDEMAND.md`](../docs/SAS_ONDEMAND.md).
 
 | Program | When to submit it |
 | --- | --- |

@@ -11,30 +11,31 @@ workflow and the verification criteria are in `docs/SAS_ONDEMAND.md`; follow it,
 
 ## Ask Kris to Run It
 
-Push the branch, then give Kris these steps with the exact `%save_log` lines:
+Push the branch, then ask Kris to run, on that branch:
 
-1. In SAS Studio, set `BRANCH` in the saved `get_repo.sas` to the branch name and submit it
-   (delete `~/sas-modernization-lab` first when switching branches), then submit
-   `ondemand/check_setup.sas` and look for `NOTE: [check_setup] DONE`.
-2. In `ondemand/save_logs.sas`, replace the last line with one line per program, for example
-   `%save_log(src/pipeline/run_pipeline)` or `%save_log(tests/test_validate_ds)`, and submit.
-3. Submit `ondemand/zip_results.sas` and download `sas-lab-results.zip`.
-4. In the clone: `unzip -o ~/Downloads/sas-lab-results.zip`, then commit `results/logs` to the
-   same branch.
+```bash
+make sas-run                                        # everything without a good log
+make sas-run PROGRAMS="tests/test_validate_ds.sas"  # or only the changed programs
+```
+
+It runs the programs through SASPy, checks the logs, and commits and pushes those that pass. The
+first time needs `make sas-setup` and `make sas-login`. If it cannot connect, the SAS Studio
+steps are in `docs/SAS_ONDEMAND.md`.
 
 A test that ends with `%abort` (like case 8 in `test_validate_ds.sas`) cancels the rest of the
-submission: put it on the last `%save_log` line.
+submission. `make sas-run` submits each program on its own; by hand, put it on the last
+`%save_log` line. Declare it with `EXPECT-LOG: 1 ERROR ABORT CANCEL`.
 
 ## Check the Logs That Come Back
 
 ```bash
-python ci/check_sas_logs.py --fix   # replaces /home/uNNNN with ~, then checks
+python ci/check_sas_logs.py --fix   # replaces the SAS user ID, then checks
 ```
 
 - Undeclared `ERROR:` or `WARNING:`: fix the program, or add `EXPECT-LOG:` if the message is
   the lesson. Then ask for a rerun; never trim the log.
-- Stale log: the program changed after the run. Ask for a rerun.
+- Stale log: the program or a file it uses changed after the run. Ask for a rerun.
 - Problem NOTEs (uninitialized variables, type conversions, missing values generated, MERGE
-  repeats of BY values) are not checked by CI. Search the log for them and report each one
+  repeats of BY values) do not fail CI. The check prints them as `review:` lines; report each one
   unless the program's `EXPECTED LOG:` header names it.
 - Read the PASS/FAIL lines of tests and report them to Kris as they are.

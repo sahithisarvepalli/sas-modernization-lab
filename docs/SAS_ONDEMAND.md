@@ -4,18 +4,73 @@ How code in this repo gets from VS Code to SAS OnDemand for Academics and back, 
 proves that it ran. This page is the source of truth for that workflow; the
 [root README](../README.md) only summarizes it.
 
-1. [How the Pieces Fit](#how-the-pieces-fit)
-2. [One-Time Setup](#one-time-setup)
-3. [After Every Clone or Pull](#after-every-clone-or-pull)
-4. [Running a SAS Program](#running-a-sas-program)
-5. [When Is It Verified?](#when-is-it-verified)
-6. [Saving Logs and Outputs](#saving-logs-and-outputs)
-7. [Testing an Open Pull Request](#testing-an-open-pull-request)
-8. [Troubleshooting](#troubleshooting)
+1. [Run From Your Computer](#run-from-your-computer)
+2. [How the Pieces Fit](#how-the-pieces-fit)
+3. [One-Time Setup](#one-time-setup)
+4. [After Every Clone or Pull](#after-every-clone-or-pull)
+5. [Running a SAS Program](#running-a-sas-program)
+6. [When Is It Verified?](#when-is-it-verified)
+7. [Saving Logs and Outputs](#saving-logs-and-outputs)
+8. [Testing an Open Pull Request](#testing-an-open-pull-request)
+9. [Troubleshooting](#troubleshooting)
 
-These programs have not been run in SAS OnDemand from this repo yet. The first run confirms
-them; if a step fails, the `ERROR:` line says what to do, and the upload steps under
-[If the Clone Fails](#if-the-clone-fails) still work.
+`make sas-run` is the normal way to run code and save its logs. The SAS Studio steps from
+[One-Time Setup](#one-time-setup) on are for exploring a program, or for when the command
+cannot connect. Neither has been run against SAS OnDemand from this repo yet.
+
+## Run From Your Computer
+
+SASPy signs in to SAS OnDemand, runs the programs there and brings the logs back.
+
+### Set Up Once
+
+In the dev container, or on a computer with Python 3.11 or later:
+
+```bash
+make sas-setup    # installs SASPy, and Java where apt can
+make sas-login    # asks for your user ID, password and home region, then signs in to test them
+```
+
+Your home region is the code in your SAS Studio web address:
+
+| Code | Region |
+| --- | --- |
+| `usw2` | US 1 |
+| `usw2-2` | US 2 |
+| `euw1` | Europe 1 |
+| `apse1` | Asia Pacific 1 |
+| `apse1-2` (default) | Asia Pacific 2 |
+
+The login is saved in `~/.authinfo` (`_authinfo` on Windows), in plain text because SASPy needs
+that, readable only by you. The region is saved with `git config sas.region`. Neither is in the
+repo, and CI fails on a committed login. Rebuilding the dev container removes the login, SASPy
+and Java, so run both commands again after a rebuild.
+
+`make sas-check` signs in and shows the SAS release, and changes nothing.
+
+### Every Run
+
+Commit your changes on the pull request branch, then:
+
+| Command | Runs |
+| --- | --- |
+| `make sas-run` | Every SAS test, study example and the pipeline whose saved log is missing, out of date or failing |
+| `make sas-run PROGRAMS="tests/test_validate_ds.sas"` | Only the programs you name, separated by spaces |
+| `make sas-run ARGS=--all` | Every one, even with a good log |
+| `make sas-run ARGS=--no-push` | The same as `make sas-run`, but commits nothing |
+
+It:
+
+1. stops if you are on `main`, have uncommitted code or are behind GitHub;
+2. copies the programs and the files they use to `~/sas-modernization-lab-run` in SAS OnDemand,
+   apart from the `~/sas-modernization-lab` copy you use in SAS Studio;
+3. runs each program through `ondemand/save_logs.sas` and downloads its log to `results/logs/`;
+4. replaces your SAS user ID in the logs and runs the CI log checks;
+5. commits the logs that pass and pushes your branch.
+
+A log that fails stays in `results/logs/` for you to read and is not committed. Fix the program,
+commit and run again; the programs that passed are skipped. When the pipeline runs, its Excel and
+PDF reports are downloaded to `results/reports/`, which Git ignores.
 
 ## How the Pieces Fit
 
@@ -28,9 +83,14 @@ them; if a step fails, the `ERROR:` line says what to do, and the upload steps u
 The loop is always the same:
 
 1. Change code in VS Code and push.
-2. In SAS OnDemand, submit `get_repo.sas` to pull it, then `check_setup.sas`.
-3. Run the programs and check them against [When Is It Verified?](#when-is-it-verified).
-4. Save the logs, zip them, download the zip, unzip it into your clone, commit and push.
+2. Run `make sas-run`, and check the logs against
+   [When Is It Verified?](#when-is-it-verified).
+
+By hand in SAS Studio, step 2 becomes:
+
+1. In SAS OnDemand, submit `get_repo.sas` to pull it, then `check_setup.sas`.
+2. Run the programs and check them.
+3. Save the logs, zip them, download the zip, unzip it into your clone, commit and push.
 
 SAS can clone a Git repository itself, so you paste one program,
 [`ondemand/get_repo.sas`](../ondemand/get_repo.sas), once; after that there is nothing to copy
@@ -78,7 +138,7 @@ The repo lands in your home folder with the same layout as on GitHub:
 ```
 
 Keep the folder name `sas-modernization-lab` in your home folder. Every program in `ondemand/`
-starts with `%let LAB_DIR = %sysget(HOME)/sas-modernization-lab;`; if you put the repo
+sets `%let LAB_DIR = %sysget(HOME)/sas-modernization-lab;` near the top; if you put the repo
 elsewhere, change that line in each one.
 
 ### Libraries and Data Paths
@@ -149,7 +209,8 @@ was skipped.
 
 ### Any Program, Keeping Its Log
 
-This is the run that counts as proof, because the log is saved for CI.
+This is the run that counts as proof, because the log is saved for CI. `make sas-run` does it for
+you; by hand:
 
 1. Open [`ondemand/save_logs.sas`](../ondemand/save_logs.sas).
 2. As written it runs every study example. To run something else, replace its last line with
@@ -171,13 +232,13 @@ back.
 ## When Is It Verified?
 
 A program counts as verified when every row below holds for its latest run. CI checks the first
-two rows on every push; the others are yours to check before you commit the log.
+two rows on every push; the others are yours to check.
 
 | Check | Verified when | Checked by |
 | --- | --- | --- |
 | Errors and warnings | No `ERROR:` and no `WARNING:` line, except those the program declares with `EXPECT-LOG:` in its header | CI (`ci/check_sas_logs.py`) |
-| Freshness | The saved log is newer than the last change to its program, and has no `/home/u...` path | CI |
-| Problem notes | None of the notes below, unless the program's header lists it as the lesson (`EXPECTED LOG:`) | You |
+| Same code | The SHA-256 of the program, and of the macros, pipeline programs and input CSVs it uses, match the repo; the log reaches its `END` line and has no SAS user ID | CI |
+| Problem notes | None of the notes below, unless the program's header lists it as the lesson (`EXPECTED LOG:`) | You; the check lists them as `review:` lines, and `EXPECT-LOG: <count> NOTE <text>` declares one |
 | Built-in checks | Every check prints `PASS`; no `FAIL` line | You (a `FAIL` is also an `ERROR:`, so CI catches it) |
 | Outputs | The expected datasets exist with sensible row counts, and the reports open | You |
 
@@ -221,6 +282,8 @@ A program is **verified** when all five rows hold and its saved log is committed
 
 ### How
 
+`make sas-run` does all of this ([Every Run](#every-run)). By hand:
+
 1. Run the programs through `save_logs.sas`, as in
    [Any Program, Keeping Its Log](#any-program-keeping-its-log).
 2. Open [`ondemand/zip_results.sas`](../ondemand/zip_results.sas) and submit it. It packs
@@ -238,8 +301,8 @@ A program is **verified** when all five rows hold and its saved log is committed
    git push
    ```
 
-   The pre-commit hook does the `--fix` step for you (it replaces your SAS OnDemand home path
-   with `~`). `check_sas_logs.py` prints any problem CI would find.
+   The pre-commit hook does the `--fix` step for you (it replaces your SAS OnDemand user
+   ID). `check_sas_logs.py` prints any problem CI would find.
 
 ### Naming
 
@@ -271,6 +334,8 @@ committing it.
 
 ## Testing an Open Pull Request
 
+Check out the branch in your clone and run `make sas-run`. By hand in SAS Studio:
+
 1. Copy the branch name from the pull request page, for example `refactor/sas-first-layout`.
 2. Delete the `sas-modernization-lab` folder. A branch is always a fresh clone.
 3. In `get_repo.sas`, set `%let BRANCH = refactor/sas-first-layout;` and submit.
@@ -290,6 +355,21 @@ Then delete the SAS OnDemand folder and submit `get_repo.sas` again so both copi
 
 ## Troubleshooting
 
+### Connection
+
+Start with `make sas-check`: it separates a connection problem from a problem in the SAS code.
+
+| You see | Do this |
+| --- | --- |
+| `Java was not found` or `SASPy is not installed` | Run `make sas-setup`. |
+| `No SAS OnDemand login is saved` | Run `make sas-login`. |
+| `The load balancing object spawner timed out` | Usually the wrong region; `apse1` and `apse1-2` are easy to mix up. Compare it with your SAS Studio web address and change it with `git config sas.region <code>`. |
+| `Could not connect to SAS OnDemand` | Check the region, then run `make sas-login` to type the password again. If it still fails, try another network: some block port 8591. |
+| `The SAS session ended` | Run `make sas-run` again; it continues with the programs that have no good log. |
+| `Commit these files first` | Commit the files it lists, so the logs belong to a commit. |
+
+### Runs and Logs
+
 | You see | Do this |
 | --- | --- |
 | `ERROR: [get_repo] Pull failed` | Saved logs or your own edits changed files that the pull also changes. Delete the `sas-modernization-lab` folder (right click, **Delete**) and submit `get_repo.sas` again for a clean copy. |
@@ -298,7 +378,8 @@ Then delete the SAS OnDemand folder and submit `get_repo.sas` again so both copi
 | `ERROR: [PIPELINE_CONFIG] Environment variable PROJECT_ROOT is not set or is empty.` | Submit the `options set=PROJECT_ROOT=...;` line in the same session, or run through `save_logs.sas`. |
 | The **LOG** tab stays empty after `save_logs.sas` | The log went to `results/logs/`. If a program stopped the submission, submit `proc printto; run;`. |
 | CI: `not declared with EXPECT-LOG` | Fix the program, or add `EXPECT-LOG:` if the message is the lesson; rerun and save the log again. |
-| CI: `stale` | The program changed after the run; rerun it and save the log again. |
+| CI: `stale` | The program or a file it uses changed after the run; run `make sas-run`. |
+| CI: `no SOURCE lines` or `no END line` | The log was not written by `save_logs.sas`, or the run was cut off; run `make sas-run`. |
 
 ### If the Clone Fails
 

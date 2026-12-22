@@ -19,11 +19,11 @@ sas-modernization-lab/
 ├── tests/               SAS test programs
 ├── results/             logs/ from SAS OnDemand runs (committed); reports/ (ignored)
 ├── data/                raw/ CSV inputs; processed/ Bronze, Silver, Gold datasets
-├── ondemand/            Submit in SAS Studio: get_repo, check_setup, save_logs, zip_results
+├── ondemand/            SAS programs that run there: get_repo, check_setup, save_logs, zip_results
 ├── study/               SAS field guide: topics, examples e01 to e41, drills, builds
 ├── docs/                Guides and reference
 ├── ci/                  Python checks that CI runs, and their tests
-├── integrations/python/ Optional SASPy and SAS Viya helpers (not used by CI)
+├── integrations/python/ SASPy runner for SAS OnDemand; SAS Viya helpers
 ├── config/              .env.example (PROJECT_ROOT)
 └── CLAUDE.md            Rules for Claude and other agents
 ```
@@ -34,13 +34,13 @@ Folder READMEs: [`src/`](src/README.md), [`tests/`](tests/README.md),
 
 ## Workflow in Brief
 
-1. Edit in VS Code and push a branch.
-2. In SAS Studio, submit `get_repo.sas` to pull it, then `check_setup.sas`.
-3. Run programs through `save_logs.sas`; check them against
-   [When Is It Verified?](docs/SAS_ONDEMAND.md#when-is-it-verified).
-4. Submit `zip_results.sas`, unzip the download into your clone, commit `results/logs/`, push.
-5. CI checks every saved log against its program.
+1. Edit in VS Code and commit on a branch.
+2. Run `make sas-run`: SASPy runs the programs in SAS OnDemand, checks the logs, commits the ones
+   that pass and pushes. The first time, run `make sas-setup` and `make sas-login`.
+3. Check the logs against [When Is It Verified?](docs/SAS_ONDEMAND.md#when-is-it-verified).
+4. CI checks every saved log against its program.
 
+The same works by hand in SAS Studio, without SASPy.
 Every step in detail: [`docs/SAS_ONDEMAND.md`](docs/SAS_ONDEMAND.md).
 
 ## The ACA Pipeline
@@ -61,6 +61,7 @@ Raw CSVs become Bronze, Silver and Gold datasets and then Excel and PDF reports.
 | SAS tests | [`tests/test_validate_ds.sas`](tests/test_validate_ds.sas) |
 | Saved SAS OnDemand logs | Checked in CI; none saved yet |
 | SASPy and Viya REST helpers | Built, not tested against a live SAS server |
+| `make sas-run`: SASPy runs programs in SAS OnDemand and saves their logs | Built, not run against SAS OnDemand yet |
 | Execution notebook | Planned, not in the repo yet |
 
 ## Study Guide

@@ -16,5 +16,5 @@ under [`../results/logs/tests/`](../results/logs/) as proof; CI then checks that
 - Print one `PASS` NOTE or `FAIL` ERROR line per case, as `test_validate_ds.sas` does.
 - Declare every `WARNING:` or `ERROR:` the test triggers on purpose with an `EXPECT-LOG:` line
   in the header, or the log check fails.
-- Run it in SAS OnDemand with `%save_log(tests/test_<what>)` in
-  [`ondemand/save_logs.sas`](../ondemand/save_logs.sas), and commit the log.
+- Commit it, then run `make sas-run`, which saves and commits the log
+  ([steps](../docs/SAS_ONDEMAND.md#run-from-your-computer)).

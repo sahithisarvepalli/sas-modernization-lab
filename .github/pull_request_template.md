@@ -18,7 +18,7 @@
 - [ ] No hardcoded absolute `libname` paths; code finds the repo through `%sysget(PROJECT_ROOT)`
 - [ ] No risky shell-execution patterns (`x` command, `systask`, `filename pipe`)
 - [ ] SASPy / Viya credentials read from environment — no secrets in code
-- [ ] Changed SAS run in SAS OnDemand; logs committed under `results/logs/`, or the PR says why not
+- [ ] Changed SAS run in SAS OnDemand (`make sas-run`); logs committed under `results/logs/`, or the PR says why not
 
 ## Validation
 
