@@ -83,6 +83,12 @@ def test_clean_log_passes_and_echoed_source_is_ignored(repo: Path) -> None:
     assert result.missing_logs == ["study/examples/e17_append.sas"]
 
 
+@pytest.mark.parametrize("program", ["tests/test_x", "src/pipeline/run_pipeline"])
+def test_test_or_pipeline_without_a_log_fails(repo: Path, program: str) -> None:
+    _write_all(repo, {f"{program}.sas": "run;\n"})
+    assert logs.check(repo).violations == [f"results/logs/{program}.log: missing; run make sas-run"]
+
+
 def test_just_saved_log_is_checked_before_commit(repo: Path) -> None:
     _save(repo, "e01_demo.log", CLEAN_LOG + "ERROR: boom\n", commit=False)
     assert any("not declared" in v for v in logs.check(repo).violations)

@@ -25,8 +25,8 @@ A ``.log`` saved beside its program instead of under ``results/logs/`` also fail
 A ``NOTE:`` that often means a bug (``REVIEW_NOTES``) is printed for a person to read and does
 not fail the check, unless the program declares it.
 
-SAS tests, study examples and the pipeline without a log are listed but do not fail, unless
-``--require-all`` is given.
+The pipeline and every SAS test must have a log, so a pull request cannot merge without one.
+Study examples without a log are listed but do not fail, unless ``--require-all`` is given.
 
 Declare an expected line anywhere in the program, usually in its header:
 
@@ -254,7 +254,13 @@ def check(root: Path = Path(".")) -> Result:
         result.violations += problems
         result.notes += review
         result.checked += (root / program_for(log)).exists()
-    result.missing_logs = [str(p) for p in expected_programs(root) if log_for(p) not in logs]
+    for program in expected_programs(root):
+        if log_for(program) in logs:
+            continue
+        if program.is_relative_to("study"):
+            result.missing_logs.append(str(program))
+        else:
+            result.violations.append(f"{log_for(program)}: missing; run make sas-run")
     return result
 
 
@@ -294,7 +300,7 @@ def main(argv: list[str] | None = None) -> int:
         help="only replace user IDs; exit 1 if a log changed (the pre-commit hook)",
     )
     ap.add_argument(
-        "--require-all", action="store_true", help="fail when a program has no saved log"
+        "--require-all", action="store_true", help="also fail when a study example has no log"
     )
     args = ap.parse_args(argv)
 
@@ -317,7 +323,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(f"SAS log checks passed for {result.checked} saved log(s).")
     if result.missing_logs:
-        print(f"{len(result.missing_logs)} program(s) have no saved log yet.")
+        print(f"{len(result.missing_logs)} study example(s) have no saved log yet.")
     return 0
 
 

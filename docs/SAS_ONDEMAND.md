@@ -272,6 +272,10 @@ the raw counts.
 
 A program is **verified** when all five rows hold and its saved log is committed with CI green.
 
+The `validate` check on a pull request fails until `src/pipeline/run_pipeline.sas` and every
+`tests/test_*.sas` have a passing log of the code in that pull request. A study example may have
+no log yet, but a log it does have must pass too.
+
 ## Saving Logs and Outputs
 
 ### When
@@ -378,6 +382,7 @@ Start with `make sas-check`: it separates a connection problem from a problem in
 | `ERROR: [PIPELINE_CONFIG] Environment variable PROJECT_ROOT is not set or is empty.` | Submit the `options set=PROJECT_ROOT=...;` line in the same session, or run through `save_logs.sas`. |
 | The **LOG** tab stays empty after `save_logs.sas` | The log went to `results/logs/`. If a program stopped the submission, submit `proc printto; run;`. |
 | CI: `not declared with EXPECT-LOG` | Fix the program, or add `EXPECT-LOG:` if the message is the lesson; rerun and save the log again. |
+| CI: `missing; run make sas-run` | The pipeline or a SAS test has no saved log on this branch; run `make sas-run`. |
 | CI: `stale` | The program or a file it uses changed after the run; run `make sas-run`. |
 | CI: `no SOURCE lines` or `no END line` | The log was not written by `save_logs.sas`, or the run was cut off; run `make sas-run`. |
 

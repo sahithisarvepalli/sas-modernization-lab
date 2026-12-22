@@ -54,15 +54,16 @@ REQUIRED_PATHS = [
     Path("study/debug_drills/drills.md"),
     Path("study/debug_drills/answers.md"),
     Path(".devcontainer/devcontainer.json"),
-    Path(".github/workflows/ci.yml"),
-    Path(".github/workflows/sas-static-checks.yml"),
-    Path(".github/workflows/repo-guardrails.yml"),
+    Path(".github/workflows/validate.yml"),
 ]
 
 LOGIN_FILES = {".authinfo", "_authinfo", "sascfg_personal.py"}
 SECRET_PATTERNS = {
     "SAS OnDemand login": re.compile(r"\boda user [\w.@+-]+ password \S"),
     "login header": re.compile(r"\b(?:Basic|Bearer) [0-9A-Za-z+/=_.-]{20,}"),
+    "GitHub token": re.compile(r"\b(?:gh[pousr]_[0-9A-Za-z]{36}|github_pat_\w{40,})"),
+    "AWS key": re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
+    "Google API key": re.compile(r"\bAIza[0-9A-Za-z_-]{35}"),
 }
 
 

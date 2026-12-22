@@ -55,10 +55,11 @@ See `integrations/python/sascfg_personal.py.example` for the full template.
 
 ## Quality gates
 
-GitHub Actions enforce three independent workflows on every push and PR:
+One GitHub Actions workflow, [`validate.yml`](../.github/workflows/validate.yml), runs on every
+pull request and on `main`:
 
-| Workflow | What it checks |
+| Step | What it checks |
 | -------- | -------------- |
-| `ci.yml` | Python lint (Ruff), tests (pytest), pre-commit hooks |
-| `sas-static-checks.yml` | SAS header completeness, hardcoded paths, risky shell patterns, saved logs in `results/logs/` |
-| `repo-guardrails.yml` | Required folder/file structure, secret-pattern scan |
+| `make lint` | Python (Ruff) and Markdown |
+| `make test` | The CI checks and the SAS OnDemand runner (pytest) |
+| `make validate` | SAS headers, paths and shell patterns; modules; repo structure and secrets; pre-commit hooks; a passing log for the pipeline and every SAS test |
