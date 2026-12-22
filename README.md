@@ -68,7 +68,7 @@ Raw CSVs become Bronze, Silver and Gold datasets and then Excel and PDF reports.
 
 [`study/`](study/README.md) is a SAS field guide built on this repo: ten topic pages, 41 worked
 examples, debug drills, eight build exercises, and production readiness notes. Useful for
-revising SAS Base and Macros or preparing for SAS programming interviews.
+learning or revising SAS Base and Macros.
 
 ## Local Checks
 

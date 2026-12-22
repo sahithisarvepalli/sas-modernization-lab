@@ -7,7 +7,7 @@
  * TOPIC    : Header and trailer records (INPUT with @), control totals,
  *            a reconciliation table with one row per check, rounding money
  *            to the cent before comparing
- * JD SKILL : Validation; integration and documentation
+ * SKILL    : Validation; integration and documentation
  * SOURCES  : SAS 9.4 DATA Step Statements: Reference (INPUT, trailing @),
  *            Base SAS 9.4 Procedures Guide (PROC SORT DUPOUT=),
  *            documentation.sas.com.
@@ -276,14 +276,6 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e38.md)
-   Q1. How do you prove a job lost no rows and no money between input and
-       output?
-   Q2. What are a header and trailer record for, and how do you read them?
-   Q3. Your reconciliation is off by 0.01. What do you check?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

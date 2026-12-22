@@ -13,7 +13,7 @@ description: Use when adding or renaming a SAS pipeline program, macro, module, 
 | Macro | The matching file in `src/macros/`, or a new `<purpose>.sas` | `src/README.md` if it is a new file |
 | Module | `src/modules/<module>/main.sas` | `EXPECTED_MODULES` in `ci/check_sas_modules.py` |
 | SAS test | `tests/test_<what>.sas` | Table in `tests/README.md` |
-| Study example | `study/examples/eNN_<topic>.sas` and `answers/eNN.md` | `study/examples/README.md` |
+| Study example | `study/examples/eNN_<topic>.sas` | `study/examples/README.md`, `study/examples/what_to_check.md` |
 
 New required files also go in `ci/check_repo_guardrails.py`.
 

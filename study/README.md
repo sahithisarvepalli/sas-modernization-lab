@@ -1,15 +1,15 @@
 # SAS Field Guide: Base, Macros, Debugging, and Tuning
 
 A practical guide for SAS developers who want to sharpen SAS Base and Macros, log debugging,
-and performance tuning, or prepare for SAS programming interviews. Every topic page points at
-working code in this repo, so you learn by reading and changing real code, not by rereading notes.
+and performance tuning. Every topic page points at working code in this repo, so you learn by
+reading and changing real code, not by rereading notes.
 
 Everything here is generic: simulated ACA data, public reference code, and patterns common to
 batch SAS work. No employer or client code.
 
 ## How to Use It
 
-1. Read one topic page. Answer its three questions out loud before checking the code.
+1. Read one topic page. Explain its "Must Know" points out loud before checking the code.
 2. Find the "In this repo" pointer and explain that code line by line.
 3. Do the linked debug drill or build exercise. Write the code yourself; the briefs give goal,
    hints, and acceptance criteria only.
@@ -30,8 +30,8 @@ Working with SAS DI Studio teams? Add one day for the [DI Studio concept map](pr
 
 | Folder | What is in it |
 | --- | --- |
-| [`revision/`](revision/) | Ten topic pages: summary, must-know syntax, the classic trap, where it is in this repo, three interview questions |
-| [`examples/`](examples/) | Runnable worked examples on synthetic benefits data, with checks, a broken version, and interview questions; answers in `examples/answers/` |
+| [`revision/`](revision/) | Ten topic pages: summary, must-know syntax, the classic trap, where it is in this repo |
+| [`examples/`](examples/) | Runnable worked examples on synthetic benefits data, with checks, a broken version, and [what to look for in the log](examples/what_to_check.md) |
 | [`debug_drills/`](debug_drills/) | Broken snippets with the log they produce; answers in a separate file |
 | [`exercises/`](exercises/) | Build 1 to 8 briefs: goal, hints, acceptance criteria, suggested commit message |
 | [`production_notes/`](production_notes/) | What the built code would need for production; hand-coded SAS vs. DI Studio concept map |

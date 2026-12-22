@@ -4,7 +4,7 @@
  *            coded W (waived), and one plan code is blank.
  * TOPIC    : Missing-value propagation, SUM() vs +, N/NMISS, COALESCE and
  *            COALESCEC, MISSING(), special missing values, CALL MISSING
- * JD SKILL : SAS Base data manipulation
+ * SKILL    : SAS Base data manipulation
  * SOURCES  : SAS 9.4 Language Reference: Concepts, "Missing Values";
  *            Functions reference (SUM, COALESCE, MISSING, CALL MISSING),
  *            documentation.sas.com. No paper followed.
@@ -256,16 +256,6 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e04.md)
-   Q1. For M002, why is q_total_plus missing but q_total_sum 360? When is
-       each the right choice?
-   Q2. Why is low_naive 1 for M004 and M005? Name two other places where
-       "missing is smaller than any number" bites.
-   Q3. M007's waived month 2 was filled with 220 by COALESCE. Was that
-       right? How would you fill blank months but leave waived ones alone?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

@@ -4,7 +4,7 @@
  *            same-day corrections. Downstream needs only the latest row.
  * TOPIC    : PROC SORT + LAST., NODUPKEY with DUPOUT=, NODUPRECS and why it
  *            can miss duplicates, deterministic tie-breaks
- * JD SKILL : SAS Base data manipulation
+ * SKILL    : SAS Base data manipulation
  * SOURCES  : Base SAS Procedures Guide, PROC SORT (NODUPKEY, NODUPRECS,
  *            DUPOUT=, EQUALS) and SORTDUP= system option, documentation.sas.com.
  * REVISION : study/revision/02_by_group_processing.md
@@ -260,16 +260,6 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e03.md)
-   Q1. Why can NODUPRECS leave duplicate rows in the output? How do you make
-       it reliable, and what does SORTDUP= have to do with it?
-   Q2. Two rows for the same member have the same cov_start. How do you
-       decide which is latest, and how do you make the choice repeatable?
-   Q3. NODUPKEY and IF LAST. both give one row per key. When would you pick
-       each, and how do you see what NODUPKEY threw away?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

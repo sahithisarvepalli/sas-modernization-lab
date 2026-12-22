@@ -8,7 +8,7 @@
  *            EXECUTE ... BY), implicit pass-through through a LIBNAME,
  *            SASTRACE to see the SQL sent to the database, what stops a
  *            query from being passed down
- * JD SKILL : Integration; debug and optimize
+ * SKILL    : Integration; debug and optimize
  * SOURCES  : SAS/ACCESS 9.4 for Relational Databases: Reference ("SQL
  *            Pass-Through Facility", "Passing Joins and WHERE Clauses to
  *            the DBMS", SASTRACE= and SASTRACELOC= system options),
@@ -278,15 +278,6 @@ title;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e33.md)
-   Q1. Explicit or implicit pass-through: what is the difference and when
-       do you choose each?
-   Q2. How do you find out whether a query ran in the database or in SAS?
-   Q3. A job pulls 50 million rows to build a 12-row summary. What do you
-       change?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

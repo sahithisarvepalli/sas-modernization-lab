@@ -5,7 +5,7 @@
  *            again.
  * TOPIC    : PROC TRANSPOSE both ways vs an ARRAY + OUTPUT loop and a
  *            DO UNTIL(LAST.) loop; checking keys before transposing
- * JD SKILL : SAS Base data manipulation
+ * SKILL    : SAS Base data manipulation
  * SOURCES  : Base SAS Procedures Guide, PROC TRANSPOSE (BY, ID, VAR, PREFIX=,
  *            NAME=), documentation.sas.com. No paper followed.
  * REVISION : study/revision/02_by_group_processing.md
@@ -279,16 +279,6 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e06.md)
-   Q1. When would you pick PROC TRANSPOSE over an ARRAY loop, and the other
-       way round?
-   Q2. In the DO UNTIL(LAST.emp_id) step, why do hrs1-hrs12 start missing
-       for each employee, and what would go wrong if you RETAINed them?
-   Q3. A long table has a duplicate employee-month. What does PROC
-       TRANSPOSE do, and how do you find the duplicates before it runs?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

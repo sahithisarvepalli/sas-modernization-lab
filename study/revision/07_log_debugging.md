@@ -32,12 +32,6 @@ can still produce wrong numbers.
   switch them on per job or per macro. How would you make that a parameter?
 - [Debug drills](../debug_drills/drills.md), including drill 7 from this repo's own `ingest_raw_to_bronze.sas`.
 
-## Interview Questions
-
-1. What does each of `MPRINT`, `MLOGIC`, `SYMBOLGEN` print? Give a bug each one finds.
-2. Which NOTEs do you treat as errors in a production log check?
-3. A batch job ended with return code 0 but the output is wrong. Where do you start?
-
 ## References
 
 - [SAS-in-Practice Section 7](https://github.com/sahithisarvepalli/SAS-in-Practice/blob/HEAD/Section%207/SAS%20Section7.sas): syntax, logic, and data errors

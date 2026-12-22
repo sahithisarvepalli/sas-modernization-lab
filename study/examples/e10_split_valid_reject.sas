@@ -4,7 +4,7 @@
  *            to a reject table with a reason, so the sender can fix them.
  * TOPIC    : Multiple OUTPUT targets, SELECT/WHEN/OTHERWISE, a reject-reason
  *            column, collecting every reason with CATX, row reconciliation
- * JD SKILL : SAS Base data manipulation; workflow automation
+ * SKILL    : SAS Base data manipulation; workflow automation
  * SOURCES  : SAS 9.4 DATA Step Statements reference (SELECT, OUTPUT, DATA
  *            statement), SET statement NOBS= option, documentation.sas.com.
  *            No paper followed.
@@ -250,16 +250,6 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e10.md)
-   Q1. Rec 11 has four problems but reject_reason shows one. Why, and when
-       is one reason enough?
-   Q2. How do you write rows to two tables in one DATA step, and how do you
-       give each table different columns?
-   Q3. How would you prove that no row was lost or written twice between
-       the feed and the two output tables?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

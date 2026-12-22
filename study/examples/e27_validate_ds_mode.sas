@@ -6,7 +6,7 @@
  * TOPIC    : Keyword parameters with defaults, validating parameters,
  *            %SYSFUNC(EXIST), counting a view, %SYSEVALF for decimals,
  *            %ABORT CANCEL, a global status for the caller
- * JD SKILL : Macro development; workflow automation; data quality
+ * SKILL    : Macro development; workflow automation; data quality
  * SOURCES  : SAS 9.4 Macro Language: Reference (%SYSEVALF, %ABORT, %RETURN,
  *            %SYSFUNC), SAS 9.4 Functions and CALL Routines (EXIST),
  *            documentation.sas.com.
@@ -278,14 +278,6 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e27.md)
-   Q1. How do you design a validation macro that a whole team can reuse?
-   Q2. When should a check warn and when should it stop the job? How do you
-       stop it?
-   Q3. Why does this macro count rows with PROC SQL and not ATTRN(NLOBS)?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

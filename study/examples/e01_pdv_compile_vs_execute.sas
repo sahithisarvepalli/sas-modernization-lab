@@ -3,7 +3,7 @@
  *            lists member, month, plan and hours worked. Before writing any
  *            rules on it, trace what the PDV holds row by row.
  * TOPIC    : Compile vs execute, PUT _ALL_, _N_, _ERROR_, IF 0 THEN SET
- * JD SKILL : SAS Base data manipulation; debugging
+ * SKILL    : SAS Base data manipulation; debugging
  * SOURCES  : SAS 9.4 Language Reference: Concepts, "How the DATA Step Works";
  *            DATA Step Statements reference (PUT, SET, LENGTH), both on
  *            documentation.sas.com. No paper followed.
@@ -273,16 +273,6 @@ quit;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e01.md)
-   Q1. In the trace, the ">> top" line for _N_=2 shows member_id=M0001 but
-       ft_flag=. (missing). Why do the two behave differently?
-   Q2. E01_FT_IF and E01_FT_WHERE keep the same rows, but loop_n differs.
-       Explain why, and say which one you would use and when.
-   Q3. What does IF 0 THEN SET do at compile time and at execution time?
-       What would the shell step do without STOP? Give one real use.
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

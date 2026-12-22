@@ -3,7 +3,7 @@
  *            enrollment feed must be joined. Downstream wants matched rows,
  *            members with no enrollment, and enrollments with no member.
  * TOPIC    : MERGE with BY and IN=: inner, left and anti joins in one pass
- * JD SKILL : SAS Base data manipulation
+ * SKILL    : SAS Base data manipulation
  * SOURCES  : SAS 9.4 DATA Step Statements reference (MERGE, IN= data set
  *            option), documentation.sas.com. No paper followed.
  * REVISION : study/revision/03_combining_data.md
@@ -241,16 +241,6 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e11.md)
-   Q1. Write the IF conditions for inner, left, right, full and both anti
-       joins using IN= flags.
-   Q2. What does MERGE do without a BY statement, and how do you stop it
-       from ever happening silently?
-   Q3. When would you use MERGE instead of a PROC SQL join, and the other
-       way round?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

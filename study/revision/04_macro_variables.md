@@ -38,12 +38,6 @@ already compiled. Use it in the next step, or use `SYMGET('x')` at execution tim
 - [`ingest_raw_to_bronze.sas`](../../src/pipeline/ingest_raw_to_bronze.sas): `select count(*) into :_bad_ids trimmed`.
   What is `&_bad_ids` if the table does not exist?
 
-## Interview Questions
-
-1. `CALL SYMPUTX` vs. `%LET`: when is each value available?
-2. How do you build a macro variable holding a space-separated list from a table?
-3. What does `&&var&i` resolve to, step by step, when `i=2` and `var2=SALES`?
-
 ## References
 
 - [sas-code-examples Macro Language 1 and 2](https://github.com/sahithisarvepalli/sas-code-examples/tree/HEAD/By%20Syntax/Macro%20Language)

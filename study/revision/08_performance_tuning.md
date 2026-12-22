@@ -47,12 +47,6 @@ returns most rows, SAS will (correctly) ignore it.
 - The indexed vs. unindexed `_METHOD` comparison is part of
   [Build 4](../exercises/build_4_module_a.md).
 
-## Interview Questions
-
-1. A 40-minute DB2 job now takes 3 hours. What do you check first?
-2. `WHERE` vs. `IF`: which can use an index, and why?
-3. What does `_METHOD` show, and how would you use it to justify a change?
-
 ## References
 
 - [sas-code-examples SQL Procedure](https://github.com/sahithisarvepalli/sas-code-examples/tree/HEAD/By%20Syntax/SQL%20Procedure)

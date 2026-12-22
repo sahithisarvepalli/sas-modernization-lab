@@ -34,12 +34,6 @@ silently. Rename or drop them.
 - Same file, reference check: `not in (select ...)` subqueries find orphan employees. An
   anti-join (`left join ... where b.id is null`) is the usual alternative.
 
-## Interview Questions
-
-1. When would you choose a hash lookup over `MERGE`? What are its limits?
-2. What does SAS do with a many-to-many `MERGE`? How would you detect it?
-3. How does `NOT IN` behave if the subquery returns a missing key? (Hint: SAS SQL and DB2 differ.)
-
 ## References
 
 - [SAS-Tutorials Base Certification guide](https://github.com/sahithisarvepalli/SAS-Tutorials/blob/HEAD/Base_Certification_Resource_Guide.md), "Combine SAS Data Sets"

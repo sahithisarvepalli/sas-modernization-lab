@@ -4,7 +4,7 @@
  *            rate tiers for each plan. The claims table is big and unsorted.
  * TOPIC    : Hash FIND(), CHECK(), REF(), MULTIDATA with FIND_NEXT(),
  *            host variables; hash vs format vs SQL join
- * JD SKILL : SAS Base data manipulation; debug and optimize
+ * SKILL    : SAS Base data manipulation; debug and optimize
  * SOURCES  : SAS 9.4 Component Objects: Reference (hash object methods FIND,
  *            CHECK, REF, FIND_NEXT, NUM_ITEMS), documentation.sas.com.
  *            No paper followed.
@@ -353,16 +353,6 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e14.md)
-   Q1. When would you use a hash lookup instead of MERGE, a format or a SQL
-       join? What limits a hash?
-   Q2. Why does the step call CALL MISSING before FIND, and what goes
-       wrong without it?
-   Q3. What is the difference between FIND, CHECK and REF, and when does
-       MULTIDATA matter?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

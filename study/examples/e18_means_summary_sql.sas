@@ -4,7 +4,7 @@
  *            Two claims arrived with no plan code.
  * TOPIC    : PROC MEANS and SUMMARY with CLASS, OUTPUT OUT=, _TYPE_,
  *            NWAY, MISSING; CLASS vs BY; the same numbers from SQL GROUP BY
- * JD SKILL : SAS Base data manipulation (summaries)
+ * SKILL    : SAS Base data manipulation (summaries)
  * SOURCES  : Base SAS Procedures Guide, PROC MEANS (CLASS, NWAY, MISSING,
  *            CHARTYPE, OUTPUT statement), documentation.sas.com.
  * REVISION : study/revision/08_performance_tuning.md, study/revision/09_validation.md
@@ -273,15 +273,6 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e18.md)
-   Q1. What is _TYPE_ in a PROC MEANS output dataset, and what does NWAY
-       do to it?
-   Q2. CLASS or BY: what is the difference in input, output and memory?
-   Q3. A PROC MEANS grand total does not match the SQL total of the same
-       column. What are the likely causes?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

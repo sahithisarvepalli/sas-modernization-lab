@@ -5,7 +5,7 @@
  *            difference explained.
  * TOPIC    : PROC COMPARE with ID, CRITERION= and METHOD=, OUT= with
  *            OUTNOEQUAL and OUTDIF, LISTALL, and decoding SYSINFO bit by bit
- * JD SKILL : Validation; debug and optimize
+ * SKILL    : Validation; debug and optimize
  * SOURCES  : Base SAS 9.4 Procedures Guide (PROC COMPARE: ID statement,
  *            CRITERION=, METHOD=, OUT= options, "Macro Return Codes
  *            (SYSINFO)"), documentation.sas.com.
@@ -250,15 +250,6 @@ title;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e37.md)
-   Q1. How do you prove a rewritten program gives the same output as the
-       old one?
-   Q2. How do you stop rounding noise from failing the comparison without
-       hiding real differences?
-   Q3. How do you use PROC COMPARE's result in code, to pass or fail a job?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

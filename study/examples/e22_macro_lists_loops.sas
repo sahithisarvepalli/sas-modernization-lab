@@ -4,7 +4,7 @@
  *            from the data, not from someone editing the program.
  * TOPIC    : %LET vs CALL SYMPUTX vs PROC SQL INTO (a list and a numbered
  *            series); looping with %DO, %SCAN and COUNTW; &&var&i
- * JD SKILL : Macro development; workflow automation
+ * SKILL    : Macro development; workflow automation
  * SOURCES  : SAS 9.4 Macro Language: Reference (%DO, %SCAN, CALL SYMPUTX,
  *            indirect references) and SQL Procedure User's Guide (INTO
  *            clause), documentation.sas.com.
@@ -256,14 +256,6 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e22.md)
-   Q1. Compare %LET, CALL SYMPUTX and PROC SQL INTO: when does each set its
-       value, and when would you use each?
-   Q2. How do you loop over a list of values in a macro? Write the loop.
-   Q3. What does &&cl&i resolve to, step by step, when i is 2?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

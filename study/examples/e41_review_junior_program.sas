@@ -6,7 +6,7 @@
  * TOPIC    : Code review: what to look for and how to write a finding;
  *            the rewrite (parameters, IN= logic, sum statement vs plus,
  *            CLASS and missing values, checks); the technical spec
- * JD SKILL : SME and mentoring; integration and documentation; validation
+ * SKILL    : SME and mentoring; integration and documentation; validation
  * SOURCES  : docs/templates/technical_spec.md (this repo); SAS 9.4 DATA
  *            Step Statements: Reference (MERGE, IN=, sum statement), Base
  *            SAS 9.4 Procedures Guide (PROC MEANS CLASS, MISSING),
@@ -307,14 +307,6 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e41.md)
-   Q1. You are asked to review a junior colleague's SAS program. What do
-       you look for, in what order?
-   Q2. How do you give the feedback?
-   Q3. What goes in a technical spec for a SAS program, and who uses it?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

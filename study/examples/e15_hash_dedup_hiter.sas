@@ -5,7 +5,7 @@
  *            version; a third wants only claims whose latest status is OPEN.
  * TOPIC    : Hash ADD() and REPLACE() for dedup, OUTPUT() to write a hash,
  *            ORDERED:, hash iterator (HITER) FIRST()/NEXT()
- * JD SKILL : SAS Base data manipulation; debug and optimize
+ * SKILL    : SAS Base data manipulation; debug and optimize
  * SOURCES  : SAS 9.4 Component Objects: Reference (hash ADD, REPLACE,
  *            OUTPUT; hash iterator FIRST, NEXT), documentation.sas.com.
  * REVISION : study/revision/03_combining_data.md
@@ -269,16 +269,6 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e15.md)
-   Q1. How do you keep the first and the last row per key with a hash, and
-       why is neither one a sort?
-   Q2. What is a hash iterator for, and why does the iterator step end with
-       STOP?
-   Q3. The feed is 50 million rows with 40 million distinct claim IDs.
-       Would you still use a hash for the dedup? What would you check?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

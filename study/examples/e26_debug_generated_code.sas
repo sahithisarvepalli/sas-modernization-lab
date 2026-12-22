@@ -5,7 +5,7 @@
  *            misbehaves, you need to see the code it actually generated.
  * TOPIC    : MPRINT, MLOGIC, SYMBOLGEN; MFILE to save generated code to a
  *            file and rerun it without the macro
- * JD SKILL : Macro development; debug and optimize
+ * SKILL    : Macro development; debug and optimize
  * SOURCES  : SAS 9.4 Macro Language: Reference (system options MPRINT,
  *            MLOGIC, SYMBOLGEN, MFILE), documentation.sas.com.
  * REVISION : study/revision/07_log_debugging.md
@@ -239,15 +239,6 @@ title;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e26.md)
-   Q1. What does each of MPRINT, MLOGIC and SYMBOLGEN show? Which would you
-       turn on first, and why?
-   Q2. How do you capture the exact code a macro generated?
-   Q3. A macro-generated step fails and the log points at the macro call.
-       What steps do you take?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

@@ -2,8 +2,8 @@
 
 Runnable examples, one technique each, built on benefits and insurance practice scenarios.
 Every example makes its own synthetic data (10 to 60 rows, a few bad on purpose), runs the
-technique, checks the result, shows a commented-out broken version with its log message, and
-ends with three interview questions. Model answers are in [`answers/`](answers/).
+technique, checks the result, and shows a commented-out broken version with its log message.
+[`what_to_check.md`](what_to_check.md) lists what to look for in each log.
 
 All scenarios are practice scenarios on synthetic data. None of this is employer or client
 code, layout or numbers.
@@ -98,11 +98,10 @@ Once an example runs clean, change it and predict the log before you submit:
 2. The technique, with short "why" comments
 3. Show the result (small PROC PRINT) and a check (%EX_ASSERT_ROWS or PROC COMPARE)
 4. WHAT BREAKS IT: a commented-out broken version and the log message it gives
-5. INTERVIEW: 3 questions (answers in answers/eNN.md)
-6. MY REAL-WORK LINK: one line for you to fill in
+5. MY REAL-WORK LINK: one line for you to fill in
 ```
 
-Points worth memorising for interviews are marked `REMEMBER:` in a comment next to the code
+Points worth memorising are marked `REMEMBER:` in a comment next to the code
 they explain. To revise just those, search the folder:
 
 ```sh
@@ -113,78 +112,76 @@ In SAS Studio, use **Edit > Find** on `REMEMBER:` inside an open example.
 
 ## Index
 
-JD skills are from the Accenture Custom Software Engineer JD (SAS Base & Macros).
-
 ### Group A: DATA Step Core
 
-| # | Title | Topic | Scenario | JD skill | Questions |
+| # | Title | Topic | Scenario | Skill | What to check |
 | --- | --- | --- | --- | --- | --- |
-| e01 | [What the PDV holds at each step](e01_pdv_compile_vs_execute.sas) | Compile vs execute, `PUT _ALL_`, `_N_`, `_ERROR_`, `IF 0 THEN SET` | Monthly eligibility file | Data manipulation; debugging | [answers](answers/e01.md) |
-| e02 | [Running paid-to-date per claimant](e02_running_paid_to_date.sas) | `RETAIN`, sum statement, `FIRST.` reset | Claims payments with reversals | Data manipulation | [answers](answers/e02.md) |
-| e03 | [Latest coverage record per member](e03_latest_coverage_record.sas) | `LAST.` vs `NODUPKEY` + `DUPOUT=` vs `NODUPRECS`, tie-breaks | Coverage feed with resends | Data manipulation | [answers](answers/e03.md) |
-| e04 | [Premiums with missing months](e04_missing_values_premiums.sas) | Missing propagation, `SUM()` vs `+`, `COALESCE`/`COALESCEC`, `.W`, `CALL MISSING` | Quarterly premiums | Data manipulation | [answers](answers/e04.md) |
-| e05 | [Twelve monthly hours: impute and cap](e05_arrays_impute_and_cap.sas) | Arrays, `DIM()`, `_TEMPORARY_` | Payroll hours extract | Data manipulation | [answers](answers/e05.md) |
-| e06 | [Wide monthly hours to long and back](e06_transpose_wide_long.sas) | `PROC TRANSPOSE` both ways vs array + `OUTPUT` and `DO UNTIL(LAST.)` | Hours file for a client deliverable | Data manipulation | [answers](answers/e06.md) |
-| e07 | [Dates arriving as text](e07_text_dates_intck_intnx.sas) | `ANYDTDTE.`, `??`, `DATESTYLE=`, `INTCK` discrete vs `'C'`, `INTNX` `'b'`/`'e'`/`'s'` | Member DOB and hire dates | Data manipulation | [answers](answers/e07.md) |
-| e08 | [Character cleanup of names and IDs](e08_character_cleanup.sas) | `STRIP`, `COMPBL`, `COMPRESS` modifiers, `PRXMATCH`, `PROPCASE`, `CATX` | Member roster | Data manipulation | [answers](answers/e08.md) |
-| e09 | [Plan codes to descriptions and age bands](e09_formats_cntlin.sas) | `PROC FORMAT` `VALUE`/`INVALUE`, `CNTLIN=` with OTHER, `PUT` vs `INPUT` | Enrollment decode | Data manipulation; workflow automation | [answers](answers/e09.md) |
-| e10 | [Split one feed into valid and reject](e10_split_valid_reject.sas) | Multiple `OUTPUT`, `SELECT`/`WHEN`, reject reasons, `NOBS=` reconcile | Enrollment load | Data manipulation; workflow automation | [answers](answers/e10.md) |
+| e01 | [What the PDV holds at each step](e01_pdv_compile_vs_execute.sas) | Compile vs execute, `PUT _ALL_`, `_N_`, `_ERROR_`, `IF 0 THEN SET` | Monthly eligibility file | Data manipulation; debugging | [check](what_to_check.md#e01) |
+| e02 | [Running paid-to-date per claimant](e02_running_paid_to_date.sas) | `RETAIN`, sum statement, `FIRST.` reset | Claims payments with reversals | Data manipulation | [check](what_to_check.md#e02) |
+| e03 | [Latest coverage record per member](e03_latest_coverage_record.sas) | `LAST.` vs `NODUPKEY` + `DUPOUT=` vs `NODUPRECS`, tie-breaks | Coverage feed with resends | Data manipulation | [check](what_to_check.md#e03) |
+| e04 | [Premiums with missing months](e04_missing_values_premiums.sas) | Missing propagation, `SUM()` vs `+`, `COALESCE`/`COALESCEC`, `.W`, `CALL MISSING` | Quarterly premiums | Data manipulation | [check](what_to_check.md#e04) |
+| e05 | [Twelve monthly hours: impute and cap](e05_arrays_impute_and_cap.sas) | Arrays, `DIM()`, `_TEMPORARY_` | Payroll hours extract | Data manipulation | [check](what_to_check.md#e05) |
+| e06 | [Wide monthly hours to long and back](e06_transpose_wide_long.sas) | `PROC TRANSPOSE` both ways vs array + `OUTPUT` and `DO UNTIL(LAST.)` | Hours file for a client deliverable | Data manipulation | [check](what_to_check.md#e06) |
+| e07 | [Dates arriving as text](e07_text_dates_intck_intnx.sas) | `ANYDTDTE.`, `??`, `DATESTYLE=`, `INTCK` discrete vs `'C'`, `INTNX` `'b'`/`'e'`/`'s'` | Member DOB and hire dates | Data manipulation | [check](what_to_check.md#e07) |
+| e08 | [Character cleanup of names and IDs](e08_character_cleanup.sas) | `STRIP`, `COMPBL`, `COMPRESS` modifiers, `PRXMATCH`, `PROPCASE`, `CATX` | Member roster | Data manipulation | [check](what_to_check.md#e08) |
+| e09 | [Plan codes to descriptions and age bands](e09_formats_cntlin.sas) | `PROC FORMAT` `VALUE`/`INVALUE`, `CNTLIN=` with OTHER, `PUT` vs `INPUT` | Enrollment decode | Data manipulation; workflow automation | [check](what_to_check.md#e09) |
+| e10 | [Split one feed into valid and reject](e10_split_valid_reject.sas) | Multiple `OUTPUT`, `SELECT`/`WHEN`, reject reasons, `NOBS=` reconcile | Enrollment load | Data manipulation; workflow automation | [check](what_to_check.md#e10) |
 
 ### Group B: Combining Data
 
-| # | Title | Topic | Scenario | JD skill | Questions |
+| # | Title | Topic | Scenario | Skill | What to check |
 | --- | --- | --- | --- | --- | --- |
-| e11 | [Members to enrollments](e11_merge_in_flags.sas) | `MERGE` with `IN=`: inner, left and anti joins in one pass | Member master and enrollment feed | Data manipulation | [answers](answers/e11.md) |
-| e12 | [Dependents to elections, both sides repeat](e12_many_to_many_merge.sas) | Many-to-many `MERGE` (the NOTE, wrong result) vs `PROC SQL` | Coverage roster | Data manipulation; debugging | [answers](answers/e12.md) |
-| e13 | [Same-named columns overwriting in a merge](e13_merge_overwrite_trap.sas) | Overwrite trap, `RENAME=`, BY-variable length WARNING | Benefits vs payroll status | Data manipulation; debugging | [answers](answers/e13.md) |
-| e14 | [Plan lookup on a large claims table](e14_hash_lookup.sas) | Hash `FIND`/`CHECK`/`REF`, `MULTIDATA`; hash vs format vs SQL | Claims enrichment | Data manipulation; optimize | [answers](answers/e14.md) |
-| e15 | [Dedup claims in one pass without sorting](e15_hash_dedup_hiter.sas) | Hash `ADD`/`REPLACE`/`OUTPUT`, `HITER` | Claims resends | Data manipulation; optimize | [answers](answers/e15.md) |
-| e16 | [Coverage on the date of service](e16_sql_range_join.sas) | `PROC SQL` range join, open-ended spans, match counts, overlaps | Claims to coverage spans | Data manipulation | [answers](answers/e16.md) |
-| e17 | [Stacking monthly files](e17_stack_monthly_files.sas) | `SET` data set lists, `INDSNAME=`, `PROC APPEND` and `FORCE` | Monthly premium extracts | Data manipulation; workflow automation | [answers](answers/e17.md) |
+| e11 | [Members to enrollments](e11_merge_in_flags.sas) | `MERGE` with `IN=`: inner, left and anti joins in one pass | Member master and enrollment feed | Data manipulation | [check](what_to_check.md#e11) |
+| e12 | [Dependents to elections, both sides repeat](e12_many_to_many_merge.sas) | Many-to-many `MERGE` (the NOTE, wrong result) vs `PROC SQL` | Coverage roster | Data manipulation; debugging | [check](what_to_check.md#e12) |
+| e13 | [Same-named columns overwriting in a merge](e13_merge_overwrite_trap.sas) | Overwrite trap, `RENAME=`, BY-variable length WARNING | Benefits vs payroll status | Data manipulation; debugging | [check](what_to_check.md#e13) |
+| e14 | [Plan lookup on a large claims table](e14_hash_lookup.sas) | Hash `FIND`/`CHECK`/`REF`, `MULTIDATA`; hash vs format vs SQL | Claims enrichment | Data manipulation; optimize | [check](what_to_check.md#e14) |
+| e15 | [Dedup claims in one pass without sorting](e15_hash_dedup_hiter.sas) | Hash `ADD`/`REPLACE`/`OUTPUT`, `HITER` | Claims resends | Data manipulation; optimize | [check](what_to_check.md#e15) |
+| e16 | [Coverage on the date of service](e16_sql_range_join.sas) | `PROC SQL` range join, open-ended spans, match counts, overlaps | Claims to coverage spans | Data manipulation | [check](what_to_check.md#e16) |
+| e17 | [Stacking monthly files](e17_stack_monthly_files.sas) | `SET` data set lists, `INDSNAME=`, `PROC APPEND` and `FORCE` | Monthly premium extracts | Data manipulation; workflow automation | [check](what_to_check.md#e17) |
 
 ### Group C: PROC SQL and Summaries
 
-| # | Title | Topic | Scenario | JD skill | Questions |
+| # | Title | Topic | Scenario | Skill | What to check |
 | --- | --- | --- | --- | --- | --- |
-| e18 | [Claims by plan and month](e18_means_summary_sql.sas) | `PROC MEANS`/`SUMMARY` vs SQL `GROUP BY`; `CLASS` vs `BY`; `NWAY`, `_TYPE_`, `MISSING` | Claims by plan and month | Data manipulation (summaries) | [answers](answers/e18.md) |
-| e19 | [Enrollment counts with missing tiers](e19_freq_missing_levels.sas) | `PROC FREQ` `MISSING` vs `MISSPRINT`, `OUT=`, `SPARSE`, `NLEVELS` | Enrollment counts | Data manipulation; validation | [answers](answers/e19.md) |
-| e20 | [Employer FTE report](e20_sql_fte_report.sas) | SQL `CASE`, `CALCULATED`, `HAVING`, subqueries, `COALESCE` | Employer FTE count | Data manipulation (SQL) | [answers](answers/e20.md) |
-| e21 | [Why is this join slow?](e21_sql_method_indexes.sas) | `_METHOD`, `MSGLEVEL=I`, indexes, Cartesian NOTE | Nightly join tuning | Debug and optimize | [answers](answers/e21.md) |
+| e18 | [Claims by plan and month](e18_means_summary_sql.sas) | `PROC MEANS`/`SUMMARY` vs SQL `GROUP BY`; `CLASS` vs `BY`; `NWAY`, `_TYPE_`, `MISSING` | Claims by plan and month | Data manipulation (summaries) | [check](what_to_check.md#e18) |
+| e19 | [Enrollment counts with missing tiers](e19_freq_missing_levels.sas) | `PROC FREQ` `MISSING` vs `MISSPRINT`, `OUT=`, `SPARSE`, `NLEVELS` | Enrollment counts | Data manipulation; validation | [check](what_to_check.md#e19) |
+| e20 | [Employer FTE report](e20_sql_fte_report.sas) | SQL `CASE`, `CALCULATED`, `HAVING`, subqueries, `COALESCE` | Employer FTE count | Data manipulation (SQL) | [check](what_to_check.md#e20) |
+| e21 | [Why is this join slow?](e21_sql_method_indexes.sas) | `_METHOD`, `MSGLEVEL=I`, indexes, Cartesian NOTE | Nightly join tuning | Debug and optimize | [check](what_to_check.md#e21) |
 
 ### Group D: Macros
 
-| # | Title | Topic | Scenario | JD skill | Questions |
+| # | Title | Topic | Scenario | Skill | What to check |
 | --- | --- | --- | --- | --- | --- |
-| e22 | [Same report for each client](e22_macro_lists_loops.sas) | `%LET` vs `SYMPUTX` vs `INTO`; lists, `%DO`, `%SCAN`, `&&` | Report per client | Macro development; automation | [answers](answers/e22.md) |
-| e23 | [Unresolved or stale after SYMPUTX](e23_symputx_timing_call_execute.sas) | Compile vs run time; `SYMGET`; `CALL EXECUTE` with `%NRSTR` | Count then reuse | Macro development; debugging | [answers](answers/e23.md) |
-| e24 | [Scope bug in nested macros](e24_macro_scope.sas) | `%LOCAL`/`%GLOBAL`, `%SYMEXIST`, returning a value | Monthly driver loop | Macro development; debugging | [answers](answers/e24.md) |
-| e25 | [Names with &, %, commas, quotes](e25_macro_quoting.sas) | `%STR`, `%NRSTR`, `%BQUOTE`, `%SUPERQ`, `SYMGET` | Client names in titles | Macro development | [answers](answers/e25.md) |
-| e26 | [Debug a generated program](e26_debug_generated_code.sas) | `MPRINT`, `MLOGIC`, `SYMBOLGEN`, `MFILE` (writes to `ODA_HOME`) | Per-plan extracts | Debug and optimize | [answers](answers/e26.md) |
-| e27 | [Validation macro, WARN or ABORT](e27_validate_ds_mode.sas) | Parameter checks, views, `%SYSEVALF`, `%ABORT CANCEL` | Stage output checks | Macro development; validation | [answers](answers/e27.md) |
-| e28 | [Code from a rules table](e28_rules_driven_codegen.sas) | `CALL EXECUTE` vs `INTO` + `%DO`; `%SUPERQ`, `%UNQUOTE` | Data-quality rules | Workflow automation | [answers](answers/e28.md) |
-| e29 | [Fail early on bad parameters](e29_fail_early_params.sas) | Guard clauses, `EXIST`, `VARNUM`, `%RETURN`, status variable | Shared summary macro | Macro development | [answers](answers/e29.md) |
+| e22 | [Same report for each client](e22_macro_lists_loops.sas) | `%LET` vs `SYMPUTX` vs `INTO`; lists, `%DO`, `%SCAN`, `&&` | Report per client | Macro development; automation | [check](what_to_check.md#e22) |
+| e23 | [Unresolved or stale after SYMPUTX](e23_symputx_timing_call_execute.sas) | Compile vs run time; `SYMGET`; `CALL EXECUTE` with `%NRSTR` | Count then reuse | Macro development; debugging | [check](what_to_check.md#e23) |
+| e24 | [Scope bug in nested macros](e24_macro_scope.sas) | `%LOCAL`/`%GLOBAL`, `%SYMEXIST`, returning a value | Monthly driver loop | Macro development; debugging | [check](what_to_check.md#e24) |
+| e25 | [Names with &, %, commas, quotes](e25_macro_quoting.sas) | `%STR`, `%NRSTR`, `%BQUOTE`, `%SUPERQ`, `SYMGET` | Client names in titles | Macro development | [check](what_to_check.md#e25) |
+| e26 | [Debug a generated program](e26_debug_generated_code.sas) | `MPRINT`, `MLOGIC`, `SYMBOLGEN`, `MFILE` (writes to `ODA_HOME`) | Per-plan extracts | Debug and optimize | [check](what_to_check.md#e26) |
+| e27 | [Validation macro, WARN or ABORT](e27_validate_ds_mode.sas) | Parameter checks, views, `%SYSEVALF`, `%ABORT CANCEL` | Stage output checks | Macro development; validation | [check](what_to_check.md#e27) |
+| e28 | [Code from a rules table](e28_rules_driven_codegen.sas) | `CALL EXECUTE` vs `INTO` + `%DO`; `%SUPERQ`, `%UNQUOTE` | Data-quality rules | Workflow automation | [check](what_to_check.md#e28) |
+| e29 | [Fail early on bad parameters](e29_fail_early_params.sas) | Guard clauses, `EXIST`, `VARNUM`, `%RETURN`, status variable | Shared summary macro | Macro development | [check](what_to_check.md#e29) |
 
 ### Group E: Performance and Production
 
-| # | Title | Topic | Scenario | JD skill | Questions |
+| # | Title | Topic | Scenario | Skill | What to check |
 | --- | --- | --- | --- | --- | --- |
-| e30 | [Read less](e30_where_if_keep_obs.sas) | `WHERE` vs `IF` (and in a `MERGE`), `KEEP=`, `OBS=`/`FIRSTOBS=`, `FULLSTIMER` | Nightly paid-claims extract | Debug and optimize | [answers](answers/e30.md) |
-| e31 | [Table size and sort settings](e31_compress_buffers_sort.sas) | `COMPRESS=`, `BUFSIZE=`, `BUFNO=`, `SORTSIZE=`, `TAGSORT` | Wide member table | Debug and optimize | [answers](answers/e31.md) |
-| e32 | [Indexes](e32_indexes_idxwhere.sas) | Simple and composite indexes, `IDXWHERE=`, `IDXNAME=`, lost on rebuild | Member lookups | Debug and optimize | [answers](answers/e32.md) |
-| e33 | [Pass-through to a database](e33_pass_through_pattern.sas) | Explicit and implicit pass-through, `SASTRACE` (pattern only; needs a database) | Monthly database summary | Integration | [answers](answers/e33.md) |
-| e34 | [A load you can run twice](e34_rerun_safe_control_table.sas) | Delete-then-insert, control table, skip and force | Daily claims load | Workflow automation | [answers](answers/e34.md) |
-| e35 | [Restatement with audit trail](e35_restatement_audit.sas) | Versions and current flag, `FULL JOIN` diff, audit rows | Restating January totals | Data manipulation; documentation | [answers](answers/e35.md) |
-| e36 | [Call a REST API safely](e36_proc_http_json.sas) | JSON libname; `PROC HTTP` `TIMEOUT=`, status check (live call needs internet; writes to `ODA_HOME`) | Claims feed from a service | Integration | [answers](answers/e36.md) |
+| e30 | [Read less](e30_where_if_keep_obs.sas) | `WHERE` vs `IF` (and in a `MERGE`), `KEEP=`, `OBS=`/`FIRSTOBS=`, `FULLSTIMER` | Nightly paid-claims extract | Debug and optimize | [check](what_to_check.md#e30) |
+| e31 | [Table size and sort settings](e31_compress_buffers_sort.sas) | `COMPRESS=`, `BUFSIZE=`, `BUFNO=`, `SORTSIZE=`, `TAGSORT` | Wide member table | Debug and optimize | [check](what_to_check.md#e31) |
+| e32 | [Indexes](e32_indexes_idxwhere.sas) | Simple and composite indexes, `IDXWHERE=`, `IDXNAME=`, lost on rebuild | Member lookups | Debug and optimize | [check](what_to_check.md#e32) |
+| e33 | [Pass-through to a database](e33_pass_through_pattern.sas) | Explicit and implicit pass-through, `SASTRACE` (pattern only; needs a database) | Monthly database summary | Integration | [check](what_to_check.md#e33) |
+| e34 | [A load you can run twice](e34_rerun_safe_control_table.sas) | Delete-then-insert, control table, skip and force | Daily claims load | Workflow automation | [check](what_to_check.md#e34) |
+| e35 | [Restatement with audit trail](e35_restatement_audit.sas) | Versions and current flag, `FULL JOIN` diff, audit rows | Restating January totals | Data manipulation; documentation | [check](what_to_check.md#e35) |
+| e36 | [Call a REST API safely](e36_proc_http_json.sas) | JSON libname; `PROC HTTP` `TIMEOUT=`, status check (live call needs internet; writes to `ODA_HOME`) | Claims feed from a service | Integration | [check](what_to_check.md#e36) |
 
 ### Group F: Validation, Reporting and Review
 
-| # | Title | Topic | Scenario | JD skill | Questions |
+| # | Title | Topic | Scenario | Skill | What to check |
 | --- | --- | --- | --- | --- | --- |
-| e37 | [Prove the new program matches](e37_proc_compare_parity.sas) | `PROC COMPARE` `ID`, `CRITERION=`, `OUT=`, decoding `SYSINFO` | Legacy vs rewritten report | Validation | [answers](answers/e37.md) |
-| e38 | [Reconcile counts and totals](e38_reconcile_counts_totals.sas) | Header and trailer records, control totals, reconciliation table | Monthly claims file | Validation | [answers](answers/e38.md) |
-| e39 | [Formatted Excel report](e39_ods_excel_report.sas) | `ODS EXCEL`, `PROC REPORT` `COMPUTE`, `CALL DEFINE`, `OUT=` (writes to `ODA_HOME`) | Paid claims workbook | Reporting; documentation | [answers](answers/e39.md) |
-| e40 | [Read CSV and Excel files](e40_import_csv_xlsx.sas) | `PROC IMPORT` `GUESSINGROWS=`, DATA step `INFILE`, `DBMS=XLSX`, `LIBNAME XLSX` (writes to `ODA_HOME`) | Client member list | Integration | [answers](answers/e40.md) |
-| e41 | [Review a junior's program](e41_review_junior_program.sas) | Code review findings, rewrite with checks, [filled tech spec](e41_tech_spec.md) | Monthly paid by plan | SME and mentoring; documentation | [answers](answers/e41.md) |
+| e37 | [Prove the new program matches](e37_proc_compare_parity.sas) | `PROC COMPARE` `ID`, `CRITERION=`, `OUT=`, decoding `SYSINFO` | Legacy vs rewritten report | Validation | [check](what_to_check.md#e37) |
+| e38 | [Reconcile counts and totals](e38_reconcile_counts_totals.sas) | Header and trailer records, control totals, reconciliation table | Monthly claims file | Validation | [check](what_to_check.md#e38) |
+| e39 | [Formatted Excel report](e39_ods_excel_report.sas) | `ODS EXCEL`, `PROC REPORT` `COMPUTE`, `CALL DEFINE`, `OUT=` (writes to `ODA_HOME`) | Paid claims workbook | Reporting; documentation | [check](what_to_check.md#e39) |
+| e40 | [Read CSV and Excel files](e40_import_csv_xlsx.sas) | `PROC IMPORT` `GUESSINGROWS=`, DATA step `INFILE`, `DBMS=XLSX`, `LIBNAME XLSX` (writes to `ODA_HOME`) | Client member list | Integration | [check](what_to_check.md#e40) |
+| e41 | [Review a junior's program](e41_review_junior_program.sas) | Code review findings, rewrite with checks, [filled tech spec](e41_tech_spec.md) | Monthly paid by plan | SME and mentoring; documentation | [check](what_to_check.md#e41) |
 
 ### Group G: Debug Drills
 

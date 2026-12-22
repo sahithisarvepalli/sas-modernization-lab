@@ -5,7 +5,7 @@
  *            here is a simplified practice rule, not tax guidance.
  * TOPIC    : SQL CASE, CALCULATED, GROUP BY with HAVING, COALESCE,
  *            correlated and non-correlated subqueries
- * JD SKILL : SAS Base data manipulation (PROC SQL)
+ * SKILL    : SAS Base data manipulation (PROC SQL)
  * SOURCES  : SAS 9.4 SQL Procedure User's Guide (CASE expression,
  *            CALCULATED, HAVING, subqueries), documentation.sas.com.
  * REVISION : study/revision/03_combining_data.md
@@ -285,15 +285,6 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e20.md)
-   Q1. What does CALCULATED do, and where can you use it?
-   Q2. WHERE vs HAVING: which rows does each one see, and can you use an
-       aggregate in WHERE?
-   Q3. What is a correlated subquery, and how else could you find the
-       employees above their employer's average?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

@@ -4,7 +4,7 @@
  *            from a DATA step. The counts come out blank or from last run.
  * TOPIC    : Macro compile time vs DATA step execution time, SYMGET,
  *            CALL EXECUTE timing and %NRSTR
- * JD SKILL : Macro development; debugging
+ * SKILL    : Macro development; debugging
  * SOURCES  : SAS 9.4 Macro Language: Reference ("Timing Issues", CALL
  *            EXECUTE routine, SYMGET function), documentation.sas.com.
  * REVISION : study/revision/04_macro_variables.md; debug drill 6
@@ -249,16 +249,6 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e23.md)
-   Q1. Why can't you use &x in the same DATA step that runs CALL SYMPUTX
-       for x? Give two ways around it.
-   Q2. What runs when, with CALL EXECUTE('%mymacro(...)')? Why does %NRSTR
-       fix the timing?
-   Q3. After the EARLY run, a global macro variable n exists. Where did it
-       come from, and why is that a risk?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

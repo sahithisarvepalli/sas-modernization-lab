@@ -3,7 +3,7 @@
  *            one row per payment, including reversals. Each claimant needs
  *            a running paid-to-date and a final total.
  * TOPIC    : RETAIN, sum statement, BY-group FIRST. reset
- * JD SKILL : SAS Base data manipulation
+ * SKILL    : SAS Base data manipulation
  * SOURCES  : SAS 9.4 DATA Step Statements reference (Sum statement, RETAIN,
  *            BY) on documentation.sas.com. No paper followed.
  * REVISION : study/revision/01_data_step_pdv.md, study/revision/02_by_group_processing.md
@@ -254,16 +254,6 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e02.md)
-   Q1. Why does "ptd + paid_amt;" keep its value across rows without a
-       RETAIN statement, while "ptd = ptd + paid_amt;" does not?
-   Q2. C300 has one payment with a missing amount. What do the sum statement,
-       SUM() and the + operator each give for C300, and why?
-   Q3. The feed is 40 million rows and already grouped by claimant but not
-       sorted. How would you get the running total without a full sort?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

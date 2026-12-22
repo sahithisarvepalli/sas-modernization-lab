@@ -4,7 +4,7 @@
  *            Some names contain characters the macro language treats as
  *            syntax: a comma, an ampersand, a percent sign, an apostrophe.
  * TOPIC    : %STR, %NRSTR, %BQUOTE, %SUPERQ, SYMGET; one test case each
- * JD SKILL : Macro development; debugging
+ * SKILL    : Macro development; debugging
  * SOURCES  : SAS 9.4 Macro Language: Reference ("Macro Quoting", %SUPERQ,
  *            %BQUOTE); Ian Whitlock, "A Serious Look at Macro Quoting"
  *            (conference paper), for the compile vs execution split.
@@ -220,16 +220,6 @@ run;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e25.md)
-   Q1. What is the difference between %STR and %NRSTR, and between
-       %BQUOTE and %SUPERQ?
-   Q2. A client name from a table contains & and %. How do you put it in a
-       TITLE statement without warnings?
-   Q3. Why does a comma in a parameter value break a macro call, and what
-       are two ways to fix it?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

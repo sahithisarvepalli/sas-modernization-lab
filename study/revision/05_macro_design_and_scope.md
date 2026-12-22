@@ -47,12 +47,6 @@ outer loop runs the wrong number of times (or forever) with no error.
 - Before and after story: [SAS-Tutorials, Turning a program into a macro](https://github.com/sahithisarvepalli/SAS-Tutorials/blob/HEAD/Turning%20a%20program%20into%20a%20macro.md).
   Practise telling a before-and-after story of your own: repeated logic turned into one macro.
 
-## Interview Questions
-
-1. How do you avoid macro variable scope bugs in nested macros?
-2. Keyword or positional parameters for a shared macro library? Why?
-3. When should you *not* write a macro?
-
 ## Still Shaky
 
 -

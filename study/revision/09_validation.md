@@ -43,12 +43,6 @@ makes everything look different.
 - Not built: any `PROC COMPARE` or double-programming check. The restatement path in
   [Build 7](../exercises/build_7_restatement.md) is the place to add one.
 
-## Interview Questions
-
-1. How do you prove a migrated job produces the same output as the old one?
-2. What does `&SYSINFO` tell you after `PROC COMPARE`?
-3. Describe a test plan item that caught a defect before production.
-
 ## Still Shaky
 
 -

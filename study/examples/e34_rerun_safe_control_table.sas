@@ -6,7 +6,7 @@
  * TOPIC    : Idempotent loads (delete the period, then insert), a control
  *            table with one row per step per run, skip steps that already
  *            succeeded, force a rerun, SYSCC and SYSERR for status
- * JD SKILL : Workflow automation; macro development
+ * SKILL    : Workflow automation; macro development
  * SOURCES  : SAS 9.4 Macro Language: Reference (automatic macro variables
  *            SYSCC, SYSERR), SAS 9.4 SQL Procedure User's Guide (DELETE,
  *            INSERT), Base SAS 9.4 Procedures Guide (PROC APPEND),
@@ -297,14 +297,6 @@ quit;
    ========================================================================== */
 
 /* ==========================================================================
-   5. INTERVIEW (answers in answers/e34.md)
-   Q1. What makes a load safe to rerun?
-   Q2. What would you record in a control table, and who reads it?
-   Q3. A job failed halfway through. How do you restart it without
-       repeating the steps that worked?
-   ========================================================================== */
-
-/* ==========================================================================
-   6. MY REAL-WORK LINK (fill in yourself, one line):
+   5. MY REAL-WORK LINK (fill in yourself, one line):
    ________________________________________________________________________
    ========================================================================== */

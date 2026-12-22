@@ -20,7 +20,7 @@ This repo is public and generic, written so any SAS developer can learn from it.
 - Yes: generic SAS patterns, simulated data, public references, honest notes on what is and is
   not built.
 - No: employer or client names, code, or data; job applications, job descriptions, or
-  company-specific interview prep; personal career notes. Those live in a private repo.
+  interview questions and prep; personal career notes. Those live in a private repo.
 
 ## Development environment
 
