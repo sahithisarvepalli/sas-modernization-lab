@@ -40,6 +40,8 @@ def test_clean_repo_passes(repo: Path) -> None:
         ("src/macros/bad.sas", HEADER + "filename f pipe 'ls';\n", "(filename pipe)"),
         # Pipeline programs skip the header rule but not the path rule.
         ("src/pipeline/bad.sas", "%let root = /opt/lab;\n", "absolute path in %let"),
+        ("src/pipeline/bad.sas", "%if &n. > 0 %then\n  %put x;\n", "bad.sas:1: %IF outside"),
+        ("src/pipeline/bad.sas", "%log(m=%str(0 to (500]));\nrun;\n", "%log( is never closed"),
         ("study/examples/e02_bad.sas", HEADER + SETUP.replace("1", "2"), "SETUP block differs"),
         ("study/examples/e02_bad.sas", HEADER, "expected one SETUP block, found 0"),
     ],
@@ -72,6 +74,17 @@ def test_hardcoded_path_is_reported_once_with_its_line(tmp_path: Path, line: str
     violations = static.hardcoded_path_violations([path])
     assert len(violations) == 1
     assert "stage.sas:2: hardcoded path" in violations[0]
+
+
+def test_complete_code_is_not_reported_as_endless(tmp_path: Path) -> None:
+    path = tmp_path / "stage.sas"
+    path.write_text(
+        "%macro m; %if &n. %then %put a; %else %put b; %mend m;\n"
+        "%if &n. %then %do; %put a; %end; %else %do; %put b; %end;\n"
+        "/* %if &n. %then %put (; */ %put %sysfunc(cats(')', \"(\"));\n",
+        encoding="utf-8",
+    )
+    assert static.endless_code_violations([path]) == []
 
 
 def test_paths_built_from_the_environment_pass(tmp_path: Path) -> None:

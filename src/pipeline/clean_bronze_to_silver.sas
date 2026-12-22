@@ -9,7 +9,7 @@
  *   • ARRAY processing with iterative DO loops        — bulk imputation
  *   • PROPCASE / UPCASE / STRIP / COMPRESS            — string normalization
  *   • IF 0 THEN SET   — PDV population without reading data
- *   • ANYDTDTE informat  — flexible date string parsing
+ *   • VVALUE + INPUT  — read a date column whether it is text or numeric
  *   • PROC SORT NODUPRECS  — exact-duplicate elimination
  *   • BY-group LAST.variable  — keep latest record per key
  *
@@ -101,11 +101,13 @@ data SILVER.hr_payroll_clean (drop=_i _dept_rc);
   EMP_STATUS = strip(upcase(EMP_STATUS));
 
   /* -------------------------------------------------------------------- */
-  /* Date conversion: raw MM/DD/YYYY string → SAS date value               */
-  /* ANYDTDTE10. is a flexible informat that handles many date formats.    */
+  /* Date conversion: MM/DD/YYYY → SAS date value                          */
+  /* REMEMBER: PROC IMPORT reads MM/DD/YYYY as a numeric SAS date, so      */
+  /* STRIP(HIRE_DATE) gives digits like 21564. VVALUE returns the text as  */
+  /* displayed, for a numeric or a character column.                       */
   /* -------------------------------------------------------------------- */
   format HIRE_DATE_SAS date9.;
-  HIRE_DATE_SAS = input(strip(HIRE_DATE), anydtdte10.);
+  HIRE_DATE_SAS = input(vvalue(HIRE_DATE), mmddyy10.);
 
   if missing(HIRE_DATE_SAS) then
     put "WARN: Unparseable HIRE_DATE='" HIRE_DATE "' for EMPLOYEE_ID=" EMPLOYEE_ID;
@@ -185,10 +187,10 @@ data SILVER.plan_enrollments_clean (drop=_plan_rc);
 
   /* --- Date parsing ---------------------------------------------------- */
   format ENROLLMENT_DT_SAS TERMINATION_DT_SAS date9.;
-  ENROLLMENT_DT_SAS  = input(strip(ENROLLMENT_DT),  anydtdte10.);
+  ENROLLMENT_DT_SAS  = input(vvalue(ENROLLMENT_DT), mmddyy10.);
 
-  if strip(TERMINATION_DT) ne ''
-    then TERMINATION_DT_SAS = input(strip(TERMINATION_DT), anydtdte10.);
+  if not missing(TERMINATION_DT)
+    then TERMINATION_DT_SAS = input(vvalue(TERMINATION_DT), mmddyy10.);
   else      TERMINATION_DT_SAS = .;  /* NULL = still-active enrollment */
 
   /* --- Derived: is this enrollment currently active? ------------------- */
@@ -235,7 +237,7 @@ data SILVER.wellness_activity_clean;
 
   /* --- Date parsing ---------------------------------------------------- */
   format ACTIVITY_DATE_SAS date9.;
-  ACTIVITY_DATE_SAS = input(strip(ACTIVITY_DATE), anydtdte10.);
+  ACTIVITY_DATE_SAS = input(vvalue(ACTIVITY_DATE), mmddyy10.);
 
   if missing(ACTIVITY_DATE_SAS) then
     put "WARN: Bad ACTIVITY_DATE='" ACTIVITY_DATE "' for EMPLOYEE_ID=" EMPLOYEE_ID;
@@ -283,9 +285,10 @@ quit;
   run;
   title;
 %end;
-%else
+%else %do;
   %AUDIT_LOG(step=SILVER_REF_INTEGRITY, status=SUCCESS,
              msg=All enrollment and wellness records reference known EMPLOYEE_IDs);
+%end;
 
 %AUDIT_LOG(step=SILVER_STAGE_COMPLETE, status=SUCCESS,
            msg=%str(All 3 Silver datasets created and validated));

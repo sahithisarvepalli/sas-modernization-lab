@@ -96,7 +96,7 @@ Log (fresh session): `WARNING: Apparent symbolic reference N_ROWS not resolved.`
 
 ## Drill 7: From This Repo (Ingest Program)
 
-[`src/pipeline/ingest_raw_to_bronze.sas`](../../src/pipeline/ingest_raw_to_bronze.sas), around line 62:
+[`src/pipeline/ingest_raw_to_bronze.sas`](../../src/pipeline/ingest_raw_to_bronze.sas), before it was fixed:
 
 ```sas
 %if %eval(&_bad_ids. > 0) %then
@@ -108,8 +108,7 @@ Log (fresh session): `WARNING: Apparent symbolic reference N_ROWS not resolved.`
 ```
 
 This is open code, not inside a `%macro`. What does SAS require for `%IF` in open code, and how
-many other places in the ingest and clean programs have the same pattern? (No log given: this has not been
-run from the repo. Work it out from the rules.)
+would you fix this? (No log given. Work it out from the rules.)
 
 ## Drill 8: BY Without a Sort
 

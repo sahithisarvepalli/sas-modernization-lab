@@ -29,7 +29,7 @@
      FIRST_NAME     char      — Given name
      DEPT_CODE      char(6)   — Maps to department master reference table
      JOB_CLASS      char      — Title/classification code
-     HIRE_DATE      char      — MM/DD/YYYY string (converted in Silver)
+     HIRE_DATE      num       — MM/DD/YYYY in the file; PROC IMPORT makes it a SAS date
      HOURLY_RATE    num       — Base hourly wage (USD)
      STATE_CD       char(2)   — US state code for tax/regulatory jurisdictions
      HOURS_JAN ..
@@ -52,6 +52,8 @@ run;
 %CHECK_NULLS(ds=BRONZE.hr_payroll_raw, var=EMPLOYEE_ID, threshold_pct=0);
 %CHECK_NULLS(ds=BRONZE.hr_payroll_raw, var=HIRE_DATE,   threshold_pct=1);
 
+/* REMEMBER: outside a macro, %IF and %ELSE need %DO; ... %END;. Without them SAS
+   skips code looking for an %END, and a program run through SASPy never ends. */
 /* --- Format validation: EMPLOYEE_ID must match /^[A-Z]{2}[0-9]{7}$/ --- */
 proc sql noprint;
   select count(*) as invalid_ids
@@ -60,12 +62,14 @@ proc sql noprint;
   where  not prxmatch('/^[A-Z]{2}[0-9]{7}$/', strip(upcase(EMPLOYEE_ID)));
 quit;
 
-%if %eval(&_bad_ids. > 0) %then
+%if %eval(&_bad_ids. > 0) %then %do;
   %AUDIT_LOG(step=BRONZE_VALIDATE_EMP_ID, status=WARN, records=&_bad_ids.,
              msg=%str(&_bad_ids. EMPLOYEE_IDs fail format check /^[A-Z]{2}[0-9]{7}$/));
-%else
+%end;
+%else %do;
   %AUDIT_LOG(step=BRONZE_VALIDATE_EMP_ID, status=SUCCESS,
              msg=All EMPLOYEE_IDs match the required format);
+%end;
 
 /* --- Business rule: HOURLY_RATE must be > 0 and <= statutory max ($500) */
 proc sql noprint;
@@ -75,9 +79,10 @@ proc sql noprint;
   where  HOURLY_RATE <= 0 or HOURLY_RATE > 500 or missing(HOURLY_RATE);
 quit;
 
-%if %eval(&_bad_rates. > 0) %then
+%if %eval(&_bad_rates. > 0) %then %do;
   %AUDIT_LOG(step=BRONZE_VALIDATE_RATE, status=WARN, records=&_bad_rates.,
-             msg=%str(&_bad_rates. records have HOURLY_RATE outside the range (0, 500]));
+             msg=%str(&_bad_rates. records have HOURLY_RATE outside the range 0 to 500));
+%end;
 
 /* ============================================================
    1.2  PLAN ENROLLMENT FEED  (plan_enrollments.csv)
@@ -85,8 +90,8 @@ quit;
      EMPLOYEE_ID      char    — Foreign key to hr_payroll
      PLAN_CODE        char(8) — Maps to plan master reference table
      COVERAGE_TIER    char    — EMPLOYEE | EMPLOYEE+SPOUSE | EMPLOYEE+FAMILY
-     ENROLLMENT_DT    char    — MM/DD/YYYY enrollment effective date
-     TERMINATION_DT   char    — MM/DD/YYYY (blank = still-active enrollment)
+     ENROLLMENT_DT    num     — MM/DD/YYYY enrollment effective date (a SAS date)
+     TERMINATION_DT   num     — MM/DD/YYYY, a SAS date (blank = still-active enrollment)
      SUBSIDY_ELIGIBLE char(1) — Y/N — Qualified for ACA premium tax credit
    ============================================================ */
 %AUDIT_LOG(step=BRONZE_INGEST_ENROLLMENT, status=START, msg=Reading plan_enrollments.csv into BRONZE);
@@ -113,28 +118,30 @@ proc sql noprint;
            ('EMPLOYEE', 'EMPLOYEE+SPOUSE', 'EMPLOYEE+FAMILY');
 quit;
 
-%if %eval(&_bad_tiers. > 0) %then
+%if %eval(&_bad_tiers. > 0) %then %do;
   %AUDIT_LOG(step=BRONZE_VALIDATE_TIER, status=WARN, records=&_bad_tiers.,
              msg=%str(&_bad_tiers. records have unrecognized COVERAGE_TIER values));
+%end;
 
 /* --- Temporal integrity: TERMINATION_DT must not precede ENROLLMENT_DT --- */
 proc sql noprint;
   select count(*) as inverted
   into   :_inv_dates trimmed
   from   BRONZE.plan_enrollments_raw
-  where  TERMINATION_DT ne ''
-    and  input(TERMINATION_DT, mmddyy10.) < input(ENROLLMENT_DT, mmddyy10.);
+  where  not missing(TERMINATION_DT)
+    and  TERMINATION_DT < ENROLLMENT_DT;
 quit;
 
-%if %eval(&_inv_dates. > 0) %then
+%if %eval(&_inv_dates. > 0) %then %do;
   %AUDIT_LOG(step=BRONZE_VALIDATE_DATES, status=WARN, records=&_inv_dates.,
              msg=%str(&_inv_dates. rows have TERMINATION_DT earlier than ENROLLMENT_DT));
+%end;
 
 /* ============================================================
    1.3  WELLNESS ACTIVITY FEED  (wellness_activity.csv)
    Schema:
      EMPLOYEE_ID    char    — Foreign key to hr_payroll
-     ACTIVITY_DATE  char    — MM/DD/YYYY event date
+     ACTIVITY_DATE  num     — MM/DD/YYYY event date (a SAS date)
      ACTIVITY_TYPE  char    — Wellness program event category
      POINTS_EARNED  num     — Points for this event [0, 100]
      VENDOR_CODE    char    — Third-party vendor identifier
@@ -163,9 +170,10 @@ proc sql noprint;
   where  missing(POINTS_EARNED) or POINTS_EARNED < 0 or POINTS_EARNED > 100;
 quit;
 
-%if %eval(&_bad_pts. > 0) %then
+%if %eval(&_bad_pts. > 0) %then %do;
   %AUDIT_LOG(step=BRONZE_VALIDATE_PTS, status=WARN, records=&_bad_pts.,
              msg=%str(&_bad_pts. wellness records have POINTS_EARNED outside [0, 100]));
+%end;
 
 /* ============================================================
    1.4  PIPELINE LANDING-ZONE SUMMARY

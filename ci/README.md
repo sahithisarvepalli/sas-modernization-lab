@@ -6,7 +6,7 @@ GitHub Actions in [`.github/workflows/`](../.github/workflows/) calls them, and 
 
 | Script | What it checks | Run by |
 | --- | --- | --- |
-| [`check_sas_static.py`](check_sas_static.py) | `.sas` headers, hardcoded paths, absolute libnames, shell execution, SETUP block drift | `make validate` |
+| [`check_sas_static.py`](check_sas_static.py) | `.sas` headers, hardcoded paths, absolute libnames, shell execution, code that leaves SAS waiting for more, SETUP block drift | `make validate` |
 | [`check_sas_logs.py`](check_sas_logs.py) | Saved logs in `results/logs/`: missing logs of the pipeline and SAS tests, undeclared `ERROR:`/`WARNING:`, logs made from other code or cut off, user IDs, logins | `make validate`, pre-commit |
 | [`check_sas_modules.py`](check_sas_modules.py) | Every module in `src/modules/` has a `main.sas` | `make validate` |
 | [`check_repo_guardrails.py`](check_repo_guardrails.py) | Required folders and files exist, no login is committed | `make validate` |

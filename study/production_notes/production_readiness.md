@@ -29,8 +29,9 @@ and either warns (`mode=WARN`) or stops with `%ABORT CANCEL` (`mode=ABORT`). `%A
 
 ## Pipeline-Level Findings
 
-- Open-code `%IF ... %THEN` without `%DO`/`%END` in `ingest_raw_to_bronze.sas` (several places) and `clean_bronze_to_silver.sas`
-  (`%else`). See [drill 7](../debug_drills/answers.md#7-open-code-if-without-do).
+- Fixed: open-code `%IF ... %THEN` without `%DO`/`%END` in `ingest_raw_to_bronze.sas` and
+  `clean_bronze_to_silver.sas` hung the first run through SASPy. The static check now fails on it.
+  See [drill 7](../debug_drills/answers.md#7-open-code-if-without-do).
 - `PROJECT_ROOT` and the `%include` paths in the pipeline programs come from the `PROJECT_ROOT`
   environment variable, and the static checker fails on a hardcoded root
   ([Build 1](../exercises/build_1_project_root.md)).
