@@ -3,7 +3,7 @@
 A SAS portfolio and learning lab: an ACA healthcare payer pipeline, reusable macros, SAS tests,
 and the logs from running them in SAS OnDemand for Academics as proof that they work.
 
-[![SAS](https://img.shields.io/badge/SAS-9.4%2B%20%7C%20Viya%204-0275d8?logo=sas)](https://www.sas.com)
+[![SAS](https://img.shields.io/badge/SAS-9.4-0275d8?logo=sas)](https://www.sas.com)
 [![SAS OnDemand](https://img.shields.io/badge/runs%20in-SAS%20OnDemand%20for%20Academics-0275d8)](docs/SAS_ONDEMAND.md)
 [![Dev Containers](https://img.shields.io/badge/Dev%20Container-ready-007ACC?logo=visualstudiocode)](https://containers.dev)
 
