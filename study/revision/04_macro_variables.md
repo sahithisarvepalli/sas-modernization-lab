@@ -35,8 +35,8 @@ already compiled. Use it in the next step, or use `SYMGET('x')` at execution tim
 
 - [`pipeline_config.sas`](../../src/pipeline/pipeline_config.sas): `%GLOBAL G_...` and
   `G_PIPELINE_RUN_ID` built with nested `%SYSFUNC` calls.
-- [`ingest_raw_to_bronze.sas`](../../src/pipeline/ingest_raw_to_bronze.sas): `select count(*) into :_bad_ids trimmed`.
-  What is `&_bad_ids` if the table does not exist?
+- [`validation.sas`](../../src/macros/validation.sas), `%validate_none`: `select count(*) into :bad trimmed`.
+  What is `&bad` if the table does not exist, and how does the macro notice?
 
 ## Check Yourself
 

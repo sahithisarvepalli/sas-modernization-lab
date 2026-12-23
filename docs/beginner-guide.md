@@ -141,8 +141,8 @@ If a number in Gold looks wrong, you can look back through the layers to see whe
 
 ### Step 1: Bronze
 
-[`ingest_raw_to_bronze.sas`](../src/pipeline/ingest_raw_to_bronze.sas) reads the files with `PROC IMPORT` and
-changes nothing. It then checks the number of rows, empty cells and the format of the employee IDs.
+[`ingest_raw_to_bronze.sas`](../src/pipeline/ingest_raw_to_bronze.sas) reads the files and changes no value. It
+then checks the columns, the number of rows, the employee IDs, the dates and the amounts. A bad value stops the run.
 
 The saved log shows 20, 20 and 104 rows, the same as the files.
 
@@ -151,8 +151,9 @@ The saved log shows 20, 20 and 104 rows, the same as the files.
 [`clean_bronze_to_silver.sas`](../src/pipeline/clean_bronze_to_silver.sas) cleans each table:
 
 - `ANDERSON` becomes `Anderson`, and codes become capital letters.
-- Text dates become real dates, so SAS can count days and months.
-- Missing or negative hours become 0. No month can have more than 744 hours (31 days × 24).
+- Rows that are exactly the same are kept once. Two different rows for one employee stop the run.
+- Missing or negative hours stop the run, and so do more than 744 hours in a month (31 days × 24). A guess
+  could make a full-time employee look part-time.
 - Department and plan names are added with a **hash lookup**. SAS keeps the small list in memory and finds
   each code at once, like using the index of a book.
 - Wellness activities that nobody verified are removed.

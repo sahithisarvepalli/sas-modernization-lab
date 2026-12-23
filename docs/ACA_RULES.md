@@ -7,8 +7,8 @@ README.
 
 | Area | Techniques |
 | --- | --- |
-| Bronze | `PROC IMPORT`, regex validation, row-count checks |
-| Silver | `DECLARE HASH`, arrays, `ANYDTDTE`, deduplication |
+| Bronze | `INFILE` with fixed types, header check, regex validation |
+| Silver | `DECLARE HASH`, arrays, `SELECT DISTINCT`, overlapping date ranges |
 | Gold | `INTCK`, `INTNX`, `PROC TRANSPOSE`, `SELECT/WHEN` |
 | Reports | `PROC REPORT`, `PROC TABULATE`, `ODS EXCEL`, `ODS PDF` |
 

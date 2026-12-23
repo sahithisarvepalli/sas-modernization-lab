@@ -13,7 +13,14 @@
  *                         sas src/pipeline/run_pipeline.sas
  *            To keep the log for CI, run it through ondemand/save_logs.sas:
  *                         %save_log(src/pipeline/run_pipeline)
+ * NOTES    : A failed check stops the run, so nothing is published from bad data.
+ *            wellness_activity.csv has one unverified row dated "07", so expect:
+ * EXPECT-LOG: 1 WARNING Unverified wellness rows with an unreadable date
  ******************************************************************************/
+
+/* A new run gets a new run ID; pipeline_config.sas makes it. */
+%global G_PIPELINE_RUN_ID;
+%let G_PIPELINE_RUN_ID =;
 
 /* 1. Bronze: land the raw CSV files as SAS datasets and check their structure. */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/ingest_raw_to_bronze.sas";

@@ -37,10 +37,10 @@ only for adjacent rows).
 
 ## In This Repo
 
-- [`clean_bronze_to_silver.sas`](../../src/pipeline/clean_bronze_to_silver.sas): `if last.HIRE_DATE;` keeps the
-  last record per employee and hire date.
-- Same file: `proc sort data=SILVER.plan_enrollments_clean noduprecs;`. Question for you: is
-  that meant to remove exact duplicates, or one row per key? Would `DUPOUT=` help the audit?
+- [`clean_bronze_to_silver.sas`](../../src/pipeline/clean_bronze_to_silver.sas): `select distinct *` removes
+  exact duplicates, then `%validate_key` stops the run if an employee still has two rows. Question for
+  you: why not keep the last row with `if last.HIRE_DATE;`? Think of someone who was rehired.
+- Example [e03](../examples/e03_latest_coverage_record.sas) keeps the latest row per key with `LAST.`.
 
 ## Check Yourself
 

@@ -271,9 +271,8 @@ What "expected outputs" means for each kind of program:
 | `apply_aca_rules_to_gold.sas` | `GOLD.org_monthly_fte`, `GOLD.emp_aca_status`, `GOLD.aca_1095c_determination`, `GOLD.wellness_incentive_summary` |
 | `publish_ods_reports.sas` | `results/reports/ACA_Compliance_Report_<YEAR>.xlsx` and `ACA_Regulatory_Report_<YEAR>.pdf` open and show data; the log ends with `NOTE: *** PIPELINE COMPLETE ...` |
 
-The pipeline's own checks write `NOTE: [PIPELINE][<status>]` lines through `%AUDIT_LOG`; a
-`WARN` or `ERROR` status there needs a look even when SAS itself wrote no `WARNING:`. Cleaning
-can drop rows on purpose (invalid IDs, duplicates), so Silver and Gold counts can be lower than
+The pipeline's own checks write a `NOTE:`, `WARNING:` or `ERROR:` line, and an `ERROR:` stops
+the run. Cleaning can drop rows on purpose (exact duplicates, unverified activities), so Silver and Gold counts can be lower than
 the CSVs; compare them with `BRONZE.ingestion_summary` and the audit lines rather than expecting
 the raw counts.
 

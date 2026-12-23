@@ -75,21 +75,31 @@ options nodlcreatedir;
 ;
 
 %let G_PIPELINE_RUN_DT   = %sysfunc(today(), date9.);
-%let G_PIPELINE_RUN_ID   = %sysfunc(catx(_,
+/* Every program includes this file, so make the ID once and keep it: one run, one
+   ID. run_pipeline.sas clears it at the start. TOD8. writes 05:09:14 where TIME8.
+   writes 5:09:14, so the IDs sort in time order. */
+%if %length(&G_PIPELINE_RUN_ID.) = 0 %then %do;
+  %let G_PIPELINE_RUN_ID = %sysfunc(catx(_,
                              RUN,
                              %sysfunc(today(), yymmddn8.),
-                             %sysfunc(compress(%sysfunc(time(), time8.), :))));
+                             %sysfunc(compress(%sysfunc(time(), tod8.), :))));
+%end;
 %let G_ACA_REPORTING_YR  = 2024;
 %let G_FTE_THRESHOLD_HRS = 130;   /* ACA: 30 hrs/wk × 4.333 wks/mo ≈ 130 hrs */
 %let G_WELLNESS_MAX_PTS  = 500;
 %let G_LOG_LVL           = INFO;
 
+/* Forget errors from before this program, so %validate_no_errors sees only its own. */
+%let syscc = 0;
+
 /* ==========================================================================
    SECTION 4: Audit Logging Macro — %AUDIT_LOG
    Writes a pipe-delimited record to pipeline_audit.log and echoes to SAS log.
+   WARN and ERROR are echoed as real WARNING: and ERROR: lines, so SAS and the CI log
+   check see them. echo=NO writes the record only, for a caller with its own message.
    Usage: %AUDIT_LOG(step=BRONZE_INGEST, status=SUCCESS, msg=Loaded 500 rows, records=500)
    ========================================================================== */
-%macro AUDIT_LOG(step=, status=SUCCESS, msg=, records=.);
+%macro AUDIT_LOG(step=, status=SUCCESS, msg=, records=., echo=YES);
   %local _dt _tm _log_path;
   %let _dt       = %sysfunc(today(), date9.);
   %let _tm       = %sysfunc(time(),  time8.);
@@ -100,9 +110,14 @@ options nodlcreatedir;
     put "|&_dt.|&_tm.|&G_PIPELINE_RUN_ID.|&step.|&status.|&records.|&msg.|";
   run;
 
-  /* Always print ERRORs/WARNs; print DEBUG only when G_LOG_LVL=DEBUG */
-  %if %upcase(&status.) = ERROR or %upcase(&status.) = WARN %then %do;
-    %put %str(W)ARN: [PIPELINE][&status.][&_dt. &_tm.] Step=&step. Rec=&records. &msg.;
+  %if %upcase(&echo.) = NO %then %return;
+
+  /* Always print ERRORs/WARNs; print the rest when G_LOG_LVL is DEBUG or INFO */
+  %if %upcase(&status.) = ERROR %then %do;
+    %put %str(E)RROR: [PIPELINE][&status.][&_dt. &_tm.] Step=&step. Rec=&records. &msg.;
+  %end;
+  %else %if %upcase(&status.) = WARN %then %do;
+    %put %str(W)ARNING: [PIPELINE][&status.][&_dt. &_tm.] Step=&step. Rec=&records. &msg.;
   %end;
   %else %if %upcase(&G_LOG_LVL.) = DEBUG or %upcase(&G_LOG_LVL.) = INFO %then %do;
     %put NOTE: [PIPELINE][&status.][&_dt. &_tm.] Step=&step. Rec=&records. &msg.;
@@ -123,7 +138,7 @@ options nodlcreatedir;
 
 /* ==========================================================================
    SECTION 6: Column-Level Null Check Macro — %CHECK_NULLS
-   Emits WARN to the audit log if the null % for a column exceeds threshold.
+   Emits a WARNING if the null % for a column exceeds threshold.
    Usage: %CHECK_NULLS(ds=SILVER.hr_payroll_clean, var=HIRE_DATE_SAS, threshold_pct=2)
    ========================================================================== */
 %macro CHECK_NULLS(ds=, var=, threshold_pct=5);
