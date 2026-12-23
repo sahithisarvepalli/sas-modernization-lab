@@ -29,7 +29,7 @@ This pipeline models the IRC §4980H Employer Shared Responsibility rules.
 | --- | --- |
 | `1A` | Qualifying offer |
 | `1B` | MEC offered to employee only |
-| `1C` | MEC offered to employee and spouse |
+| `1D` | MEC offered to employee and spouse, not dependents |
 | `1E` | MEC offered to employee and family |
 | `1H` | No offer of coverage |
 

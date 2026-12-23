@@ -169,7 +169,7 @@ run;
         Line 14 (Offer of Coverage) codes assigned here:
           1A — Qualifying Offer: MEC + min value + employee-only affordable
           1B — MEC to employee only (no dependent coverage offered)
-          1C — MEC to employee + spouse (no dependent children)
+          1D — MEC to employee + spouse (no dependent children)
           1E — MEC to employee + all family members
           1H — No offer of coverage
 
@@ -263,11 +263,12 @@ data GOLD.aca_1095c_determination;
       LINE_16_DESC       = 'Employee enrolled in coverage offered by employer';
     end;
 
-    /* Full-time: enrolled in Employee + Spouse only (1C) */
+    /* Full-time: enrolled in Employee + Spouse only (1D) */
+    /* REMEMBER: 1C is employee + dependents without a spouse; 1D is employee + spouse. */
     when (ACA_FULLTIME_EMPLOYEE = 'Y' and
           COVERAGE_ACTIVE_FLAG  = 'Y' and
           upcase(COVERAGE_TIER) = 'EMPLOYEE+SPOUSE') do;
-      LINE_14_OFFER_CODE = '1C';
+      LINE_14_OFFER_CODE = '1D';
       LINE_14_DESC       = 'MEC offered to employee and spouse (no dependent children)';
       LINE_16_SAFE_HBR   = '2C';
       LINE_16_DESC       = 'Employee enrolled in coverage offered by employer';

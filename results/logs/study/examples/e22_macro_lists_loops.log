@@ -1,0 +1,148 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e22_macro_lists_loops commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e22_macro_lists_loops.sas sha256=f69261bfcb51c9a3e934dc8bbc5f7a9b6f0cb4a54ca35e9ca970f899aedc7d75
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E22_CLAIMS has 8 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.E22_CLAIMS.
+      WHERE not MISSING(client_cd);
+NOTE: 4 observations with duplicate key values were deleted.
+NOTE: The data set WORK.E22_CLIENTS has 3 observations and 1 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.E22_CLIENTS.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.E22_CLAIMS.
+      WHERE client_cd='CLA';
+NOTE: The data set WORK.E22_RPT_CLA has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: >> e22 report for CLA: 3 claims.
+
+NOTE: There were 2 observations read from the data set WORK.E22_CLAIMS.
+      WHERE client_cd='CLB';
+NOTE: The data set WORK.E22_RPT_CLB has 2 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: >> e22 report for CLB: 2 claims.
+
+NOTE: There were 2 observations read from the data set WORK.E22_CLAIMS.
+      WHERE client_cd='CLC';
+NOTE: The data set WORK.E22_RPT_CLC has 2 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: >> e22 report for CLC: 2 claims.
+
+NOTE: There were 3 observations read from the data set WORK.E22_CLAIMS.
+      WHERE client_cd='CLA';
+NOTE: The data set WORK.E22_RPT_CLA has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: >> e22 report for CLA: 3 claims.
+
+NOTE: There were 2 observations read from the data set WORK.E22_CLAIMS.
+      WHERE client_cd='CLB';
+NOTE: The data set WORK.E22_RPT_CLB has 2 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: >> e22 report for CLB: 2 claims.
+
+NOTE: There were 2 observations read from the data set WORK.E22_CLAIMS.
+      WHERE client_cd='CLC';
+NOTE: The data set WORK.E22_RPT_CLC has 2 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: >> e22 report for CLC: 2 claims.
+NOTE: [EX_ASSERT_EQ] PASS e22 SQL list matches the typed list: CLA CLB CLC
+NOTE: [EX_ASSERT_EQ] PASS e22 SQL series count: 3
+NOTE: [EX_ASSERT_EQ] PASS e22 SYMPUTX series count: 3
+NOTE: [EX_ASSERT_EQ] PASS e22 second client both ways: CLB
+NOTE: [EX_ASSERT_ROWS] PASS e22 CLA report rows: 3 rows (expected 3 to 3).
+NOTE: [EX_ASSERT_ROWS] PASS e22 CLB report rows: 2 rows (expected 2 to 2).
+NOTE: [EX_ASSERT_ROWS] PASS e22 CLC report rows: 2 rows (expected 2 to 2).
+NOTE: [save_log] END study/examples/e22_macro_lists_loops
+

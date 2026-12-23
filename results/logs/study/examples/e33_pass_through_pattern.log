@@ -1,0 +1,53 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e33_pass_through_pattern commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e33_pass_through_pattern.sas sha256=62b562b4e6f8da05fc1c63ba6e60f9ac399bfa9b04ce1953f435934a43adce62
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E33_MEMBERS has 4 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.E33_CLAIMS has 7 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.E33_REF_SUMMARY created, with 3 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: >> e33 database part skipped (E33_HAVE_DB=0). The WORK reference ran.
+
+NOTE: There were 3 observations read from the data set WORK.E33_REF_SUMMARY.
+NOTE: The PROCEDURE PRINT printed page 67.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e33 reference plans: 3 rows (expected 3 to 3).
+NOTE: [save_log] END study/examples/e33_pass_through_pattern
+

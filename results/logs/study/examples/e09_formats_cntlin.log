@@ -1,0 +1,113 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e09_formats_cntlin commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e09_formats_cntlin.sas sha256=5d8a984fe87ee2cc621d6eed31f8f0460d79ecb3ac86d503e7b2bbb9a0df923f
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E09_PLAN_REF has 5 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.E09_MEMBERS has 9 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e09 plan reference: 5 rows (expected 5 to 5).
+NOTE: [EX_ASSERT_ROWS] PASS e09 members: 9 rows (expected 9 to 9).
+
+NOTE: There were 5 observations read from the data set WORK.E09_PLAN_REF.
+NOTE: 1 observations with duplicate key values were deleted.
+NOTE: The data set WORK.E09_PLAN_REF_DEDUP has 4 observations and 2 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e09 plan reference deduped: 4 rows (expected 4 to 4).
+
+NOTE: There were 4 observations read from the data set WORK.E09_PLAN_REF_DEDUP.
+NOTE: The data set WORK.E09_PLAN_CNTLIN has 5 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Format $PLANDS has been output.
+
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
+      
+NOTE: There were 5 observations read from the data set WORK.E09_PLAN_CNTLIN.
+
+NOTE: Format AGEBAND has been output.
+NOTE: Informat TIERNUM has been output.
+
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 9 observations read from the data set WORK.E09_MEMBERS.
+NOTE: The data set WORK.E09_DECODED has 9 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 9 observations read from the data set WORK.E09_DECODED.
+NOTE: The PROCEDURE PRINT printed page 23.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 9 observations read from the data set WORK.E09_MEMBERS.
+NOTE: The PROCEDURE PRINT printed page 24.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.E09_EXPECTED has 9 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 9 observations read from the data set WORK.E09_EXPECTED.
+NOTE: There were 9 observations read from the data set WORK.E09_DECODED.
+NOTE: The PROCEDURE COMPARE printed page 25.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_COMPARE_OK] PASS e09 decoded values vs hand-worked values: datasets match exactly.
+NOTE: [save_log] END study/examples/e09_formats_cntlin
+

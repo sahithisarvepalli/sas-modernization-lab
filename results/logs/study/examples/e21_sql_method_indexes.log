@@ -1,0 +1,118 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e21_sql_method_indexes commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e21_sql_method_indexes.sas sha256=6be404d36878a88df5a0fc0582ed00a2a075af6733e700614256382814c9efe9
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E21_MEMBERS has 500 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.E21_CLAIMS has 5000 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.E21_BANDS has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: SQL execution methods chosen are:
+
+      sqxcrta
+          sqxjhsh
+              sqxsrc( WORK.E21_CLAIMS(alias = C) )
+              sqxsrc( WORK.E21_MEMBERS(alias = M) )
+NOTE: Table WORK.E21_JOIN_1 created, with 4903 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Simple index member_id has been defined.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: SQL execution methods chosen are:
+
+      sqxcrta
+          sqxjhsh
+              sqxsrc( WORK.E21_CLAIMS(alias = C) )
+              sqxsrc( WORK.E21_MEMBERS(alias = M) )
+NOTE: Table WORK.E21_JOIN_2 created, with 4903 rows and 4 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+INFO: Index member_id selected for WHERE clause optimization.
+
+NOTE: There were 1 observations read from the data set WORK.E21_MEMBERS.
+      WHERE member_id='M00042';
+NOTE: The data set WORK.E21_ONE has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: The execution of this query involves performing one or more Cartesian product joins that can not be optimized.
+
+NOTE: SQL execution methods chosen are:
+
+      sqxcrta
+          sqxjsl
+              sqxsrc( WORK.E21_BANDS(alias = B) )
+              sqxsrc( WORK.E21_CLAIMS(alias = C) )
+NOTE: Table WORK.E21_BANDED created, with 5000 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e21 join without index: 4903 rows (expected 4903 to 4903).
+NOTE: [EX_ASSERT_ROWS] PASS e21 join with index: 4903 rows (expected 4903 to 4903).
+NOTE: [EX_ASSERT_ROWS] PASS e21 every claim in one band: 5000 rows (expected 5000 to 5000).
+NOTE: [EX_ASSERT_ROWS] PASS e21 indexed WHERE finds one member: 1 rows (expected 1 to 1).
+
+NOTE: >> e21 PASS index member_id exists on E21_MEMBERS
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [save_log] END study/examples/e21_sql_method_indexes
+

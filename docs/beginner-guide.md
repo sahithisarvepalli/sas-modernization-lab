@@ -99,14 +99,14 @@ month and divide by 120. Three people with 90, 80 and 100 hours are 270 ÷ 120 =
 
 | Line | Question | Codes this project gives |
 | --- | --- | --- |
-| 14 | What insurance was offered? | `1E` family, `1C` spouse, `1B` employee only, `1A` qualifying offer, `1H` none |
+| 14 | What insurance was offered? | `1E` family, `1D` spouse, `1B` employee only, `1A` qualifying offer, `1H` none |
 | 16 | Why might no penalty apply? | `2C` enrolled, `2B` not full-time, `2A` not employed, `2F` affordable by a pay-based test |
 
 The project also gives out **wellness points**, for example for a health check. More points mean a higher
 level, from Bronze to Platinum. The points and levels are made up.
 
 These are simplified rules for practice. [What It Does Not Do](#11-what-it-does-not-do) lists the
-differences from the real ones, including one code that is wrong.
+differences from the real ones.
 
 ## 4. The Data
 
@@ -311,8 +311,8 @@ make lint test validate
 ## 11. What It Does Not Do
 
 - **It is not for real tax forms.** The rules are simplified:
-  - Employee plus spouse gets `1C`. On the real form that is `1D`, and `1C` means employee plus children. See
-    the [IRS instructions](https://www.irs.gov/instructions/i109495c).
+  - `1C`, employee plus children, is not in the code, because nobody in the files has that coverage. The
+    [IRS instructions](https://www.irs.gov/instructions/i109495c) list every code.
   - The codes come from the plan that a person *chose*. The real form asks what was *offered*.
   - Each person gets one code for the year. The real form can have one for each month.
   - `1A` is in the code, but none of the 20 employees gets it, because the cases above it match first.

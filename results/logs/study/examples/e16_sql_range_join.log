@@ -1,0 +1,89 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e16_sql_range_join commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e16_sql_range_join.sas sha256=f1229ef4498a727c712177d473c8dccb02cc5a57e70103df3c34ccbd142a3129
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E16_SPANS has 5 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.E16_CLAIMS has 8 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.E16_JOINED created, with 9 rows and 6 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Table WORK.E16_MATCH_COUNTS created, with 8 rows and 2 columns.
+
+NOTE: Table WORK.E16_OVERLAPS created, with 1 rows and 6 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 9 observations read from the data set WORK.E16_JOINED.
+NOTE: The PROCEDURE PRINT printed page 43.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 8 observations read from the data set WORK.E16_MATCH_COUNTS.
+NOTE: The PROCEDURE PRINT printed page 44.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.E16_OVERLAPS.
+NOTE: The PROCEDURE PRINT printed page 45.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e16 left range join rows: 9 rows (expected 9 to 9).
+
+NOTE: There were 8 observations read from the data set WORK.E16_MATCH_COUNTS.
+NOTE: The data set WORK.E16_NO_COVER has 3 observations and 2 variables.
+NOTE: The data set WORK.E16_MULTI_COVER has 1 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e16 claims with no coverage: 3 rows (expected 3 to 3).
+NOTE: [EX_ASSERT_ROWS] PASS e16 claims matching two spans: 1 rows (expected 1 to 1).
+NOTE: [EX_ASSERT_ROWS] PASS e16 overlapping spans: 1 rows (expected 1 to 1).
+NOTE: [save_log] END study/examples/e16_sql_range_join
+

@@ -1,0 +1,53 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e29_fail_early_params commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e29_fail_early_params.sas sha256=1c8663a3839e9fc97ceee081ecb7a156b9e38b11c066b6ceb7f88dbf928a545b
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E29_CLAIMS has 8 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.E29_SUMMARY created, with 3 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.E29_SUMMARY.
+NOTE: The PROCEDURE PRINT printed page 64.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [e29_summary] in=, month= and out= are all required.
+NOTE: [e29_summary] month=202513 has month 13, which is not 01 to 12.
+NOTE: [e29_summary] column paid is not in work.e29_claims.
+NOTE: [EX_ASSERT_EQ] PASS e29 good call: 0
+NOTE: [EX_ASSERT_ROWS] PASS e29 January plans: 3 rows (expected 3 to 3).
+NOTE: [EX_ASSERT_EQ] PASS e29 blank month stopped: 1
+NOTE: [EX_ASSERT_EQ] PASS e29 month 13 stopped: 1
+NOTE: [EX_ASSERT_EQ] PASS e29 bad column stopped: 1
+NOTE: [EX_ASSERT_EQ] PASS e29 no output from a failed call: 0
+NOTE: [save_log] END study/examples/e29_fail_early_params
+

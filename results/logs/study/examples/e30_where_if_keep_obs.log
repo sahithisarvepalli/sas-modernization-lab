@@ -1,0 +1,187 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e30_where_if_keep_obs commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e30_where_if_keep_obs.sas sha256=86e4f4f69501332f136cb222edc6fe4ab6beefccc54e111cf177c2cc9d5e38cd
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E30_CLAIMS_WIDE has 200 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.E30_MEMBERS has 4 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.E30_CLAIMS has 6 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 150 observations read from the data set WORK.E30_CLAIMS_WIDE.
+      WHERE status='PAID';
+NOTE: The data set WORK.E30_PAID_WHERE has 150 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              1063.53k
+      OS Memory           18860.00k
+      Timestamp           12/23/2026 05:08:36 AM
+      Step Count                        531  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     82
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           520
+      
+
+
+NOTE: There were 200 observations read from the data set WORK.E30_CLAIMS_WIDE.
+NOTE: The data set WORK.E30_PAID_IF has 150 observations and 14 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.01 seconds
+      system cpu time     0.00 seconds
+      memory              1056.39k
+      OS Memory           18860.00k
+      Timestamp           12/23/2026 05:08:36 AM
+      Step Count                        532  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     82
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           520
+      
+
+
+NOTE: There were 150 observations read from the data set WORK.E30_CLAIMS_WIDE.
+      WHERE status='PAID';
+NOTE: The data set WORK.E30_KEEP_IN has 150 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              954.18k
+      OS Memory           18860.00k
+      Timestamp           12/23/2026 05:08:36 AM
+      Step Count                        533  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     111
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+
+NOTE: There were 150 observations read from the data set WORK.E30_CLAIMS_WIDE.
+      WHERE status='PAID';
+NOTE: The data set WORK.E30_KEEP_STMT has 150 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              957.73k
+      OS Memory           18860.00k
+      Timestamp           12/23/2026 05:08:36 AM
+      Step Count                        534  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     111
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+
+NOTE: There were 10 observations read from the data set WORK.E30_CLAIMS_WIDE.
+NOTE: The data set WORK.E30_SLICE has 10 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              942.79k
+      OS Memory           18860.00k
+      Timestamp           12/23/2026 05:08:36 AM
+      Step Count                        535  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     112
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.E30_MEMBERS.
+NOTE: There were 4 observations read from the data set WORK.E30_CLAIMS.
+      WHERE status='PAID';
+NOTE: The data set WORK.E30_MERGE_WHERE has 6 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.E30_MEMBERS.
+NOTE: There were 6 observations read from the data set WORK.E30_CLAIMS.
+NOTE: The data set WORK.E30_MERGE_IF has 4 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e30 WHERE paid rows: 150 rows (expected 150 to 150).
+NOTE: [EX_ASSERT_ROWS] PASS e30 IF paid rows: 150 rows (expected 150 to 150).
+
+NOTE: There were 150 observations read from the data set WORK.E30_KEEP_IN.
+NOTE: There were 150 observations read from the data set WORK.E30_KEEP_STMT.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_COMPARE_OK] PASS e30 KEEP= and KEEP statement give the same table: datasets match exactly.
+NOTE: [EX_ASSERT_ROWS] PASS e30 FIRSTOBS=11 OBS=20: 10 rows (expected 10 to 10).
+NOTE: [EX_ASSERT_ROWS] PASS e30 MERGE with WHERE=: 6 rows (expected 6 to 6).
+NOTE: [EX_ASSERT_ROWS] PASS e30 MERGE with IF: 4 rows (expected 4 to 4).
+
+NOTE: There were 6 observations read from the data set WORK.E30_MERGE_WHERE.
+NOTE: The PROCEDURE PRINT printed page 65.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [save_log] END study/examples/e30_where_if_keep_obs
+

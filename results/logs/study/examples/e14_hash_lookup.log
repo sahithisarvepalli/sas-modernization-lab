@@ -1,0 +1,130 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e14_hash_lookup commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e14_hash_lookup.sas sha256=909aaf7d861024f99b30582469c3125929c82ec8241c5b12d60d6f9ad5e8e5a3
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E14_PLANS has 10 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.E14_RATES has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.E14_CLAIMS has 200 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e14 claims: 200 rows (expected 200 to 200).
+
+NOTE: There were 10 observations read from the data set WORK.E14_PLANS.
+NOTE: There were 6 observations read from the data set WORK.E14_RATES.
+NOTE: There were 200 observations read from the data set WORK.E14_CLAIMS.
+NOTE: The data set WORK.E14_HASH has 200 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 10 observations read from the data set WORK.E14_PLANS.
+NOTE: The data set WORK.E14_FMT_CNTLIN has 11 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Format $E14PLAN has been output.
+
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+NOTE: There were 11 observations read from the data set WORK.E14_FMT_CNTLIN.
+
+
+NOTE: There were 200 observations read from the data set WORK.E14_CLAIMS.
+NOTE: The data set WORK.E14_FMT has 200 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.E14_SQL created, with 200 rows and 2 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 12 observations read from the data set WORK.E14_HASH.
+NOTE: The PROCEDURE PRINT printed page 36.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 18 observations read from the data set WORK.E14_HASH.
+      WHERE plan_found=0;
+NOTE: The data set WORK.E14_UNMATCHED has 18 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e14 claims with no plan: 18 rows (expected 18 to 18).
+
+NOTE: >> e14 PASS distinct claimants via REF(): expected=37
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 200 observations read from the data set WORK.E14_SQL.
+NOTE: There were 200 observations read from the data set WORK.E14_HASH.
+NOTE: The PROCEDURE COMPARE printed page 37.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_COMPARE_OK] PASS e14 hash vs SQL left join: datasets match exactly.
+
+NOTE: There were 200 observations read from the data set WORK.E14_SQL.
+NOTE: There were 200 observations read from the data set WORK.E14_FMT.
+NOTE: The PROCEDURE COMPARE printed page 38.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_COMPARE_OK] PASS e14 format vs SQL left join: datasets match exactly.
+NOTE: [save_log] END study/examples/e14_hash_lookup
+
