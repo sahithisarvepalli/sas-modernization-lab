@@ -1,0 +1,75 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e37_proc_compare_parity commit=839516cca4751ed574b1d1621c4d02b5e20ee230 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e37_proc_compare_parity.sas sha256=c78a99cd7300e55cc4c127ce604eb32b3cb36a125585a1cea6ab7cbdbb3d3763
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E37_LEGACY has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The data set WORK.E37_NEW has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.E37_LEGACY.
+NOTE: There were 4 observations read from the data set WORK.E37_NEW.
+NOTE: The data set WORK.E37_DIFF_EXACT has 2 observations and 5 variables.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.E37_LEGACY.
+NOTE: There were 4 observations read from the data set WORK.E37_NEW.
+NOTE: The data set WORK.E37_DIFF_TOL has 1 observations and 5 variables.
+NOTE: The PROCEDURE COMPARE printed page 16.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.E37_SYSINFO_BITS has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.E37_SYSINFO_BITS.
+NOTE: The PROCEDURE PRINT printed page 17.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e37 exact differences: 2 rows (expected 2 to 2).
+NOTE: [EX_ASSERT_ROWS] PASS e37 differences above tolerance: 1 rows (expected 1 to 1).
+NOTE: [EX_ASSERT_EQ] PASS e37 SYSINFO exact: 4320
+NOTE: [EX_ASSERT_EQ] PASS e37 SYSINFO with tolerance: 4320
+NOTE: [EX_ASSERT_ROWS] PASS e37 four flags decoded: 4 rows (expected 4 to 4).
+NOTE: [save_log] END study/examples/e37_proc_compare_parity
+
