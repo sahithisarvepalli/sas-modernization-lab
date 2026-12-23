@@ -138,9 +138,12 @@ What each kind of input does in %validate_ds:
   %_validation_mode(check=validate_key, mode=&mode.)
   %if %length(&label.) = 0 %then %let label = &ds.;
   %let key_sql = %sysfunc(translate(%sysfunc(compbl(&key.)), %str(,), %str( )));
+  /* REMEMBER: in PROC SQL, CMISS with one argument writes a WARNING, because it
+     looks like a summary function. The constant 1 is never missing; it is only
+     there as a second argument. */
   proc sql noprint;
     select count(*) format=20. into :missing_n trimmed
-      from &ds. where cmiss(&key_sql.) > 0;
+      from &ds. where cmiss(&key_sql., 1) > 0;
     select count(*) format=20. into :repeated_n trimmed
       from (select &key_sql., count(*) as key_rows from &ds. group by &key_sql.)
       where key_rows > 1;
