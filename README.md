@@ -59,9 +59,9 @@ Raw CSVs become Bronze, Silver and Gold datasets and then Excel and PDF reports.
 | `src/macros/` logging and validation helpers | Built (`%validate_ds`, [Build 3](study/exercises/build_3_validation_macro.md)) |
 | Modules A, B, C | Stubs ([Build 4 to 6](docs/ROADMAP.md)) |
 | SAS tests | [`tests/test_validate_ds.sas`](tests/test_validate_ds.sas) |
-| Saved SAS OnDemand logs | Checked in CI; none saved yet |
+| Saved SAS OnDemand logs | Pipeline and `test_validate_ds` saved and checked in CI; none yet for the study examples |
 | SASPy and Viya REST helpers | Built, not tested against a live SAS server |
-| `make sas-run`: SASPy runs programs in SAS OnDemand and saves their logs | Built, not run against SAS OnDemand yet |
+| `make sas-run`: SASPy runs programs in SAS OnDemand and saves their logs | Built and used for the saved logs |
 | Execution notebook | Planned, not in the repo yet |
 
 ## Study Guide
@@ -86,6 +86,7 @@ On Windows, or to set up without the container, see
 
 ## Docs
 
+- [`docs/beginner-guide.md`](docs/beginner-guide.md): new here? The whole project from the basics
 - [`docs/SAS_ONDEMAND.md`](docs/SAS_ONDEMAND.md): the SAS OnDemand workflow, end to end
 - [`docs/DEV_ENVIRONMENT.md`](docs/DEV_ENVIRONMENT.md): dev container, Windows and WSL, local setup
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): how the pieces connect

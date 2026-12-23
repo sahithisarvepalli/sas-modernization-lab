@@ -16,7 +16,7 @@ proves that it ran. This page is the source of truth for that workflow; the
 
 `make sas-run` is the normal way to run code and save its logs. The SAS Studio steps from
 [One-Time Setup](#one-time-setup) on are for exploring a program, or for when the command
-cannot connect. Neither has been run against SAS OnDemand from this repo yet.
+cannot connect. The logs in `results/logs/` come from `make sas-run`.
 
 ## Run From Your Computer
 
