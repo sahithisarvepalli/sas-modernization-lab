@@ -17,9 +17,10 @@ options set=PROJECT_ROOT="&LAB_DIR.";
 %macro check_setup;
   %local paths i path missing;
   %let paths = src/pipeline/pipeline_config.sas src/pipeline/run_pipeline.sas
-               src/macros/validation.sas src/macros/logging.sas tests/test_validate_ds.sas
+               src/macros/validation.sas src/macros/logging.sas
+               src/macros/aca_rules.sas tests/test_validate_ds.sas
                data/raw/hr_payroll.csv data/raw/plan_enrollments.csv
-               data/raw/wellness_activity.csv data/processed/bronze data/processed/silver
+               data/raw/plan_offers.csv data/raw/wellness_activity.csv data/processed/bronze data/processed/silver
                data/processed/gold results/logs results/reports;
   %let missing = 0;
   %do i = 1 %to %sysfunc(countw(&paths., %str( )));

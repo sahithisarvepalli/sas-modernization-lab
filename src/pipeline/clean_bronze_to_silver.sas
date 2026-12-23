@@ -12,10 +12,10 @@
  *   • SELECT DISTINCT *  — exact-duplicate elimination
  *   • Self-join on date ranges  — find overlapping enrollments
  *
- * INPUTS  : BRONZE.hr_payroll_raw, BRONZE.plan_enrollments_raw,
+ * INPUTS  : BRONZE.hr_payroll_raw, BRONZE.plan_enrollments_raw, BRONZE.plan_offers_raw,
  *            BRONZE.wellness_activity_raw, work.dept_master, work.plan_master
  * OUTPUTS : SILVER.hr_payroll_clean, SILVER.plan_enrollments_clean,
- *            SILVER.wellness_activity_clean
+ *            SILVER.plan_offers_clean, SILVER.wellness_activity_clean
  * LAYER   : Silver (cleansed)
  * DEPENDS : ingest_raw_to_bronze.sas must have run first.
  ******************************************************************************/
@@ -84,7 +84,7 @@ data work.payroll_clean (drop=_i _dept_rc HIRE_DATE HIRE_DATE_TXT);
   /* -------------------------------------------------------------------- */
   /* String standardization                                                */
   /* -------------------------------------------------------------------- */
-  /* The same ID must look the same in all three feeds, or the joins miss it. */
+  /* The same ID must look the same in every feed, or the joins miss it. */
   EMPLOYEE_ID = strip(upcase(EMPLOYEE_ID));
   LAST_NAME  = propcase(strip(LAST_NAME));
   FIRST_NAME = propcase(strip(FIRST_NAME));
@@ -179,12 +179,6 @@ data work.enrollments_clean (drop=_plan_rc);
   ENROLLMENT_DT_SAS  = ENROLLMENT_DT;
   TERMINATION_DT_SAS = TERMINATION_DT;
 
-  /* --- Derived: is this enrollment currently active? ------------------- */
-  length COVERAGE_ACTIVE_FLAG $1;
-  if missing(TERMINATION_DT_SAS) or TERMINATION_DT_SAS >= today()
-    then COVERAGE_ACTIVE_FLAG = 'Y';
-  else      COVERAGE_ACTIVE_FLAG = 'N';
-
   /* --- Hash lookup: enrich with plan metadata -------------------------- */
   _plan_rc = h_plan.find();
 
@@ -221,7 +215,42 @@ quit;
   label=Enrollments whose PLAN_CODE is not in plan_master)
 
 /* ============================================================
-   2.3  CLEAN WELLNESS ACTIVITY  →  SILVER.wellness_activity_clean
+   2.3  CLEAN PLAN OFFERS  →  SILVER.plan_offers_clean
+   ============================================================ */
+%AUDIT_LOG(step=SILVER_CLEAN_OFFERS, status=START, msg=Cleaning plan_offers_raw);
+
+data work.offers_clean;
+  set BRONZE.plan_offers_raw;
+  EMPLOYEE_ID    = strip(upcase(EMPLOYEE_ID));
+  OFFERED_TIER   = strip(upcase(OFFERED_TIER));
+  MIN_VALUE_FLAG = upcase(MIN_VALUE_FLAG);
+  format OFFER_START_SAS OFFER_END_SAS date9.;
+  OFFER_START_SAS = OFFER_START_DT;
+  OFFER_END_SAS   = OFFER_END_DT;
+  drop OFFER_START_DT OFFER_END_DT OFFER_START_DT_TXT OFFER_END_DT_TXT;
+run;
+
+proc sql;
+  create table SILVER.plan_offers_clean as
+  select distinct * from work.offers_clean
+  order by EMPLOYEE_ID, OFFER_START_SAS;
+
+  create table work.overlapping_offers as
+  select distinct a.EMPLOYEE_ID
+  from SILVER.plan_offers_clean a
+  inner join SILVER.plan_offers_clean b
+    on  a.EMPLOYEE_ID = b.EMPLOYEE_ID
+    and a.OFFER_START_SAS < b.OFFER_START_SAS
+    and coalesce(a.OFFER_END_SAS, '31DEC9999'd) >= b.OFFER_START_SAS;
+quit;
+
+%ASSERT_ROWCOUNT(ds=SILVER.plan_offers_clean, min=1, label=Silver Offers Clean);
+%validate_key(ds=SILVER.plan_offers_clean, key=EMPLOYEE_ID OFFER_START_SAS, label=Silver Offers Clean)
+%validate_none(ds=work.overlapping_offers, where=not missing(EMPLOYEE_ID),
+  label=Employees with two offers at once)
+
+/* ============================================================
+   2.4  CLEAN WELLNESS ACTIVITY  →  SILVER.wellness_activity_clean
    ============================================================ */
 %AUDIT_LOG(step=SILVER_CLEAN_WELLNESS, status=START, msg=Cleaning wellness_activity_raw);
 
@@ -251,8 +280,8 @@ run;
 %ASSERT_ROWCOUNT(ds=SILVER.wellness_activity_clean, min=1, label=Silver Wellness Clean);
 
 /* ============================================================
-   2.4  CROSS-DATASET REFERENTIAL INTEGRITY CHECK
-        Ensure every employee in plan enrollment and wellness
+   2.5  CROSS-DATASET REFERENTIAL INTEGRITY CHECK
+        Ensure every employee in plan enrollment, offer and wellness
         records exists in the payroll master.
    ============================================================ */
 proc sql;
@@ -262,6 +291,12 @@ proc sql;
   from   SILVER.plan_enrollments_clean e
   where  e.EMPLOYEE_ID not in (select EMPLOYEE_ID from SILVER.hr_payroll_clean);
 
+  /* Employees with an offer but not in payroll */
+  insert into work.orphan_enrollments
+  select o.EMPLOYEE_ID, 'OFFER'
+  from   SILVER.plan_offers_clean o
+  where  o.EMPLOYEE_ID not in (select EMPLOYEE_ID from SILVER.hr_payroll_clean);
+
   /* Employees in wellness but not in payroll */
   insert into work.orphan_enrollments
   select w.EMPLOYEE_ID, 'WELLNESS'
@@ -270,8 +305,8 @@ proc sql;
 quit;
 
 %validate_none(ds=work.orphan_enrollments, where=not missing(SOURCE),
-  label=Enrollment or wellness rows whose employee is not in payroll)
+  label=Enrollment or offer or wellness rows whose employee is not in payroll)
 
 %validate_no_errors(label=Silver stage)
 %AUDIT_LOG(step=SILVER_STAGE_COMPLETE, status=SUCCESS,
-           msg=%str(All 3 Silver datasets created and validated));
+           msg=%str(All 4 Silver datasets created and validated));

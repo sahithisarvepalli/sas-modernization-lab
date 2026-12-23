@@ -28,7 +28,7 @@
 /* 2. Silver: clean, standardize, deduplicate and check reference integrity. */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/clean_bronze_to_silver.sas";
 
-/* 3. Gold: apply the ACA rules (FTE, ALE status, 1095-C offer codes). */
+/* 3. Gold: apply the ACA rules (FTE, employer size, 1095-C codes per month). */
 %include "%sysget(PROJECT_ROOT)/src/pipeline/apply_aca_rules_to_gold.sas";
 
 /* 4. Reports: publish the ODS Excel and PDF reports. */

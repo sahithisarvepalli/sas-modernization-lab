@@ -31,6 +31,12 @@
 %AUDIT_LOG(step=REPORT_STAGE_START, status=START,
            msg=%str(Reporting stage started — generating Excel and PDF outputs));
 
+/* The yearly answer, for the titles below. */
+proc sql noprint;
+  select put(AVG_FTE_UNITS, 8.2), IS_ALE into :_avg_fte trimmed, :_is_ale trimmed
+    from GOLD.ale_determination;
+quit;
+
 /* ===========================================================================
    4.1  ODS EXCEL — MULTI-SHEET COMPLIANCE WORKBOOK
    =========================================================================== */
@@ -49,8 +55,8 @@ ods excel file    = "&EXCEL_FILE."
 
 /* ---------------------------------------------------------------------------
    Sheet 1: Monthly FTE Dashboard
-   Shows org-level FTE by month and highlights months where the org
-   is an Applicable Large Employer (ALE) under IRC §4980H(a).
+   Shows org-level FTE by month. Whether the org is an Applicable Large
+   Employer (ALE) under IRC §4980H depends on the yearly average.
    --------------------------------------------------------------------------- */
 ods excel options(sheet_name='Monthly FTE Dashboard' tab_color='cx003087');
 
@@ -59,12 +65,12 @@ title1 j=c height=14pt
 title2 j=c height=11pt
   "Reporting Year: &G_ACA_REPORTING_YR. | Generated: &REPORT_DATE_LABEL.";
 footnote1 j=l height=8pt
-  "Source: HR Payroll Feed | Rule: ≥50 FTE/month average → Applicable Large Employer";
+  "Source: HR Payroll Feed | Average FTE: &_avg_fte. | Large employer (average of 50 or more): &_is_ale.";
 footnote2 j=l height=8pt
   "ACA Reference: IRC §4980H | FTE Threshold: &G_FTE_THRESHOLD_HRS. hrs/month";
 
 proc report data=GOLD.org_monthly_fte nowd style(report)=[cellpadding=4];
-  columns MONTH_LABEL EMPLOYEE_COUNT FULLTIME_HEADCOUNT TOTAL_FTE_UNITS IS_ALE_MONTH;
+  columns MONTH_LABEL EMPLOYEE_COUNT FULLTIME_HEADCOUNT TOTAL_FTE_UNITS;
 
   define MONTH_LABEL        / display 'Month'
     style(column) = [width=10 just=left];
@@ -74,18 +80,6 @@ proc report data=GOLD.org_monthly_fte nowd style(report)=[cellpadding=4];
     style(column) = [just=right];
   define TOTAL_FTE_UNITS    / display 'Total FTE Units'
     format=8.2 style(column) = [just=right];
-  define IS_ALE_MONTH       / display 'ALE Threshold Met?'
-    style(column) = [just=center width=18];
-
-  /* Conditional cell shading on the ALE flag column */
-  compute IS_ALE_MONTH;
-    if IS_ALE_MONTH = 1 then
-      call define(_col_, 'style',
-        'style=[background=cxD4EDDA color=cx155724 font_weight=bold]');
-    else
-      call define(_col_, 'style',
-        'style=[background=cxF8D7DA color=cx721C24]');
-  endcomp;
 
   /* Grand-total row */
   rbreak after / summarize style=[fontweight=bold background=cxE2EFDA];
@@ -244,27 +238,21 @@ ods proclabel "Section 1: ALE Determination";
 
 title1 height=14pt "Section 1: Applicable Large Employer (ALE) Determination";
 title2 height=10pt
-  "Rule: Monthly FTE average ≥ 50 over the prior calendar year → ALE status";
+  "Average FTE of the 12 months: &_avg_fte. | ALE (average of 50 or more): &_is_ale.";
 
 proc report data=GOLD.org_monthly_fte nowd
   style(report) = [rules=all frame=box]
   style(header) = [background=cx003087 color=white fontweight=bold just=center];
 
-  columns MONTH_LABEL EMPLOYEE_COUNT FULLTIME_HEADCOUNT TOTAL_FTE_UNITS IS_ALE_MONTH;
+  columns MONTH_LABEL EMPLOYEE_COUNT FULLTIME_HEADCOUNT TOTAL_FTE_UNITS;
 
   define MONTH_LABEL        / display 'Reporting Month';
   define EMPLOYEE_COUNT     / display 'Total Employees';
   define FULLTIME_HEADCOUNT / display 'Full-Time Headcount';
   define TOTAL_FTE_UNITS    / display 'FTE Units (IRC §4980H)' format=8.2;
-  define IS_ALE_MONTH       / display 'ALE Threshold Met (≥50)';
 
   rbreak after / summarize
     style=[fontweight=bold background=cxE2EFDA];
-
-  compute IS_ALE_MONTH;
-    if IS_ALE_MONTH = 1 then
-      call define(_col_, 'style', 'style=[background=cxD4EDDA fontweight=bold]');
-  endcomp;
 
   compute after;
     MONTH_LABEL = 'FULL YEAR TOTAL';
