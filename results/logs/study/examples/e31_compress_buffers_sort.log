@@ -1,0 +1,151 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e31_compress_buffers_sort commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e31_compress_buffers_sort.sas sha256=b12b7d9f02d5d64f7254d9dbcfb52394480621baa02c17d58398021031dff9da
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E31_PLAIN has 200 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 200 observations read from the data set WORK.E31_PLAIN.
+NOTE: The data set WORK.E31_CHAR has 200 observations and 7 variables.
+NOTE: Compressing data set WORK.E31_CHAR decreased size by 0.00 percent. 
+      Compressed is 2 pages; un-compressed would require 2 pages.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              1055.31k
+      OS Memory           18860.00k
+      Timestamp           12/23/2026 05:08:39 AM
+      Step Count                        548  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     109
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           528
+      
+
+
+NOTE: There were 200 observations read from the data set WORK.E31_PLAIN.
+NOTE: The data set WORK.E31_BIG_PAGES has 200 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              1055.82k
+      OS Memory           18860.00k
+      Timestamp           12/23/2026 05:08:39 AM
+      Step Count                        549  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     82
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           520
+      
+
+
+NOTE: There were 200 observations read from the data set WORK.E31_PLAIN.
+NOTE: The data set WORK.E31_SORT_STD has 200 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              1723.28k
+      OS Memory           19640.00k
+      Timestamp           12/23/2026 05:08:39 AM
+      Step Count                        550  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     130
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           528
+      
+
+
+NOTE: Tagsort reads each observation of the input data set twice.
+NOTE: The data set WORK.E31_SORT_TAG has 200 observations and 7 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              1210.31k
+      OS Memory           19120.00k
+      Timestamp           12/23/2026 05:08:39 AM
+      Step Count                        551  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     117
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           528
+      
+
+NOTE: Table WORK.E31_SIZES created, with 3 rows and 8 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.E31_SIZES.
+NOTE: The PROCEDURE PRINT printed page 66.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [EX_ASSERT_EQ] PASS e31 E31_CHAR is stored compressed: CHAR
+NOTE: [EX_ASSERT_EQ] PASS e31 page size is 128K: 131072
+
+NOTE: There were 200 observations read from the data set WORK.E31_PLAIN.
+NOTE: There were 200 observations read from the data set WORK.E31_CHAR.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_COMPARE_OK] PASS e31 compressed copy has the same data: datasets match exactly.
+
+NOTE: There were 200 observations read from the data set WORK.E31_SORT_STD.
+NOTE: There were 200 observations read from the data set WORK.E31_SORT_TAG.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [EX_COMPARE_OK] PASS e31 TAGSORT gives the same order: datasets match exactly.
+NOTE: [save_log] END study/examples/e31_compress_buffers_sort
+

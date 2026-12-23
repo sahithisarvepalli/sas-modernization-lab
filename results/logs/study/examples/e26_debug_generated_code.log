@@ -1,0 +1,184 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e26_debug_generated_code commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e26_debug_generated_code.sas sha256=9cbff52839cd73e51c0cc4ca82dcefed68630132c0f7ed87b53f301f405b1fb0
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E26_CLAIMS has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+MPRINT(SAVE_LOG):   symbolgen;
+MLOGIC(E26_BUILD):  Beginning execution.
+MLOGIC(E26_BUILD):  Parameter PLANS has value PPO HMO
+MLOGIC(E26_BUILD):  Parameter MIN_AMT has value 100
+MLOGIC(E26_BUILD):  %LOCAL  I N PLAN
+MLOGIC(E26_BUILD):  %LET (variable name is N)
+SYMBOLGEN:  Macro variable PLANS resolves to PPO HMO
+SYMBOLGEN:  Macro variable N resolves to 2
+MLOGIC(E26_BUILD):  %DO loop beginning; index variable I; start value is 1; stop value is 2; by value is 1.  
+MLOGIC(E26_BUILD):  %LET (variable name is PLAN)
+SYMBOLGEN:  Macro variable PLANS resolves to PPO HMO
+SYMBOLGEN:  Macro variable I resolves to 1
+SYMBOLGEN:  Macro variable PLAN resolves to PPO
+MPRINT(E26_BUILD):   data work.e26_PPO;
+MPRINT(E26_BUILD):   set work.e26_claims;
+SYMBOLGEN:  Macro variable PLAN resolves to PPO
+SYMBOLGEN:  Macro variable MIN_AMT resolves to 100
+MLOGIC(E26_BUILD):  %IF condition %length(&min_amt.) > 0 is TRUE
+SYMBOLGEN:  Macro variable MIN_AMT resolves to 100
+MPRINT(E26_BUILD):   where plan_cd = "PPO" and paid_amt >= 100 ;
+MPRINT(E26_BUILD):   run;
+
+NOTE: There were 2 observations read from the data set WORK.E26_CLAIMS.
+      WHERE (plan_cd='PPO') and (paid_amt>=100);
+NOTE: The data set WORK.E26_PPO has 2 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+MLOGIC(E26_BUILD):  %DO loop index variable I is now 2; loop will iterate again.
+MLOGIC(E26_BUILD):  %LET (variable name is PLAN)
+SYMBOLGEN:  Macro variable PLANS resolves to PPO HMO
+SYMBOLGEN:  Macro variable I resolves to 2
+SYMBOLGEN:  Macro variable PLAN resolves to HMO
+MPRINT(E26_BUILD):   data work.e26_HMO;
+MPRINT(E26_BUILD):   set work.e26_claims;
+SYMBOLGEN:  Macro variable PLAN resolves to HMO
+SYMBOLGEN:  Macro variable MIN_AMT resolves to 100
+MLOGIC(E26_BUILD):  %IF condition %length(&min_amt.) > 0 is TRUE
+SYMBOLGEN:  Macro variable MIN_AMT resolves to 100
+MPRINT(E26_BUILD):   where plan_cd = "HMO" and paid_amt >= 100 ;
+MPRINT(E26_BUILD):   run;
+
+NOTE: There were 1 observations read from the data set WORK.E26_CLAIMS.
+      WHERE (plan_cd='HMO') and (paid_amt>=100);
+NOTE: The data set WORK.E26_HMO has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+MLOGIC(E26_BUILD):  %DO loop index variable I is now 3; loop will not iterate again.
+MLOGIC(E26_BUILD):  Ending execution.
+MPRINT(SAVE_LOG):   options nomlogic nosymbolgen;
+MPRINT(SAVE_LOG):   data _null_;
+MPRINT(SAVE_LOG):   rc = filename('e26f', "~/e26_generated.sas");
+MPRINT(SAVE_LOG):   if fexist('e26f') then rc = fdelete('e26f');
+MPRINT(SAVE_LOG):   rc = filename('e26f');
+MPRINT(SAVE_LOG):   run;
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+MPRINT(SAVE_LOG):   filename mprint "~/e26_generated.sas";
+MPRINT(SAVE_LOG):   options mprint mfile;
+MPRINT(E26_BUILD):   data work.e26_PPO;
+NOTE: The macro generated output from MPRINT will also be written to external file ~/e26_generated.sas while OPTIONS 
+      MPRINT and MFILE are set.
+MPRINT(E26_BUILD):   set work.e26_claims;
+MPRINT(E26_BUILD):   where plan_cd = "PPO" and paid_amt >= 100 ;
+MPRINT(E26_BUILD):   run;
+
+NOTE: There were 2 observations read from the data set WORK.E26_CLAIMS.
+      WHERE (plan_cd='PPO') and (paid_amt>=100);
+NOTE: The data set WORK.E26_PPO has 2 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.00 seconds
+      
+
+MPRINT(E26_BUILD):   data work.e26_HMO;
+MPRINT(E26_BUILD):   set work.e26_claims;
+MPRINT(E26_BUILD):   where plan_cd = "HMO" and paid_amt >= 100 ;
+MPRINT(E26_BUILD):   run;
+
+NOTE: There were 1 observations read from the data set WORK.E26_CLAIMS.
+      WHERE (plan_cd='HMO') and (paid_amt>=100);
+NOTE: The data set WORK.E26_HMO has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+MPRINT(SAVE_LOG):   options nomfile nomprint;
+NOTE: Fileref MPRINT has been deassigned.
+
+NOTE: The infile "~/e26_generated.sas" is:
+      Filename=~/e26_generated.sas,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=23Dec2026:05:08:23,
+      File Size (bytes)=178
+
+NOTE: 8 records were read from the infile "~/e26_generated.sas".
+      The minimum record length was 4.
+      The maximum record length was 43.
+NOTE: The data set WORK.E26_GEN_LINES has 8 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 8 observations read from the data set WORK.E26_GEN_LINES.
+NOTE: The PROCEDURE PRINT printed page 62.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: %INCLUDE (level 2) file ~/e26_generated.sas is file ~/e26_generated.sas.
+16474     +data work.e26_PPO;
+16475     +set work.e26_claims;
+16476     +where plan_cd = "PPO" and paid_amt >= 100 ;
+16477     +run;
+
+NOTE: There were 2 observations read from the data set WORK.E26_CLAIMS.
+      WHERE (plan_cd='PPO') and (paid_amt>=100);
+NOTE: The data set WORK.E26_PPO has 2 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16478     +data work.e26_HMO;
+16479     +set work.e26_claims;
+16480     +where plan_cd = "HMO" and paid_amt >= 100 ;
+16481     +run;
+
+NOTE: There were 1 observations read from the data set WORK.E26_CLAIMS.
+      WHERE (plan_cd='HMO') and (paid_amt>=100);
+NOTE: The data set WORK.E26_HMO has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: %INCLUDE (level 2) ending.
+NOTE: %INCLUDE (level 1) resuming.
+NOTE: [EX_ASSERT_ROWS] PASS e26 generated code was saved: 8 rows (expected 1 to no limit).
+NOTE: [EX_ASSERT_ROWS] PASS e26 PPO extract: 2 rows (expected 2 to 2).
+NOTE: [EX_ASSERT_ROWS] PASS e26 HMO extract: 1 rows (expected 1 to 1).
+NOTE: [save_log] END study/examples/e26_debug_generated_code
+

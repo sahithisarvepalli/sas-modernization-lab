@@ -1,0 +1,67 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e27_validate_ds_mode commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e27_validate_ds_mode.sas sha256=1430858ad2b7fde7c1e098389a0d0e2f601de75333866d333992ea8ac2b3d5a7
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E27_CLAIMS has 12 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: DATA STEP view saved on file WORK.E27_CLAIMS_V.
+NOTE: A stored DATA STEP view cannot run under a different operating system.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [e27_validate_ds] PASS e27 claims stage 1: 12 rows.
+NOTE: View WORK.E27_CLAIMS_V.VIEW used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+NOTE: There were 12 observations read from the data set WORK.E27_CLAIMS.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [e27_validate_ds] PASS e27 claims view: 12 rows.
+NOTE: >> e27 expected: the next WARNING says 16.7% of member_id is missing (limit 10%).
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+WARNING: [e27_validate_ds] e27 claims strict nulls: member_id is missing in 16.7% of rows (limit 10%).
+NOTE: >> e27 expected: the next WARNING says the table does not exist.
+WARNING: [e27_validate_ds] e27 missing table: work.e27_no_such_table does not exist.
+NOTE: [EX_ASSERT_EQ] PASS e27 stage 1 passes: PASS
+NOTE: [EX_ASSERT_EQ] PASS e27 view counted: PASS
+NOTE: [EX_ASSERT_EQ] PASS e27 strict null check warns: WARN
+NOTE: [EX_ASSERT_EQ] PASS e27 missing table warns: WARN
+NOTE: [save_log] END study/examples/e27_validate_ds_mode
+

@@ -1,0 +1,88 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e07_text_dates_intck_intnx commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e07_text_dates_intck_intnx.sas sha256=aab78777fbbccaf2939a710d3a08adeffda72935d631d6a2267d6c1b298f127f
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E07_DATES_RAW has 10 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e07 raw feed: 10 rows (expected 10 to 10).
+
+>> demo 31JAN2025 to 01FEB2025: disc=1 cont=0
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 10 observations read from the data set WORK.E07_DATES_RAW.
+NOTE: The data set WORK.E07_DATES has 10 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 10 observations read from the data set WORK.E07_DATES.
+NOTE: The data set WORK.E07_REJECTS has 2 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 10 observations read from the data set WORK.E07_DATES.
+NOTE: The PROCEDURE PRINT printed page 18.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 2 observations read from the data set WORK.E07_REJECTS.
+NOTE: The PROCEDURE PRINT printed page 19.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e07 unparseable dates: 2 rows (expected 2 to 2).
+
+NOTE: The data set WORK.E07_EXPECTED has 3 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.E07_EXPECTED.
+NOTE: There were 3 observations read from the data set WORK.E07_DATES.
+      WHERE member_id in ('M03', 'M04', 'M09');
+NOTE: The PROCEDURE COMPARE printed page 20.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_COMPARE_OK] PASS e07 edge cases vs hand-worked values: datasets match exactly.
+NOTE: [save_log] END study/examples/e07_text_dates_intck_intnx
+

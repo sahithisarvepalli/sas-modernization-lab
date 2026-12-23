@@ -1,0 +1,130 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e15_hash_dedup_hiter commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e15_hash_dedup_hiter.sas sha256=22adbacab316085cad7488d8865be97a518890e9cfcdad95edd420583b2d9f91
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E15_FEED has 12 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e15 raw feed: 12 rows (expected 12 to 12).
+
+NOTE: There were 11 observations read from the data set WORK.E15_FEED.
+      WHERE not MISSING(claim_id);
+NOTE: The data set WORK.E15_FIRST has 6 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.E15_LAST has 6 observations and 4 variables.
+NOTE: There were 11 observations read from the data set WORK.E15_FEED.
+      WHERE not MISSING(claim_id);
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 6 observations read from the data set WORK.E15_LAST.
+NOTE: The data set WORK.E15_OPEN_LAST has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 6 observations read from the data set WORK.E15_FIRST.
+NOTE: The PROCEDURE PRINT printed page 39.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 6 observations read from the data set WORK.E15_LAST.
+NOTE: The PROCEDURE PRINT printed page 40.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e15 first version per claim: 6 rows (expected 6 to 6).
+NOTE: [EX_ASSERT_ROWS] PASS e15 latest version per claim: 6 rows (expected 6 to 6).
+NOTE: [EX_ASSERT_ROWS] PASS e15 claims whose latest status is OPEN: 3 rows (expected 3 to 3).
+
+NOTE: There were 11 observations read from the data set WORK.E15_FEED.
+      WHERE not MISSING(claim_id);
+NOTE: 5 observations with duplicate key values were deleted.
+NOTE: The data set WORK.E15_SORT_FIRST has 6 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 6 observations read from the data set WORK.E15_FIRST.
+NOTE: The data set WORK.E15_FIRST_BY_KEY has 6 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 6 observations read from the data set WORK.E15_SORT_FIRST.
+NOTE: There were 6 observations read from the data set WORK.E15_FIRST_BY_KEY.
+NOTE: The PROCEDURE COMPARE printed page 41.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_COMPARE_OK] PASS e15 hash first vs NODUPKEY: datasets match exactly.
+
+NOTE: There were 11 observations read from the data set WORK.E15_FEED.
+      WHERE not MISSING(claim_id);
+NOTE: The data set WORK.E15_SORTED has 11 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 11 observations read from the data set WORK.E15_SORTED.
+NOTE: The data set WORK.E15_SORT_LAST has 6 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 6 observations read from the data set WORK.E15_SORT_LAST.
+NOTE: There were 6 observations read from the data set WORK.E15_LAST.
+NOTE: The PROCEDURE COMPARE printed page 42.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [EX_COMPARE_OK] PASS e15 hash last vs sort + LAST.: datasets match exactly.
+NOTE: [save_log] END study/examples/e15_hash_dedup_hiter
+

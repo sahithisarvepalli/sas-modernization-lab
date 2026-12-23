@@ -1,0 +1,224 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e34_rerun_safe_control_table commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e34_rerun_safe_control_table.sas sha256=464ba96fcf61122474900b2605082b90d1e0e96f75b382b8db4e40094b49aca2
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E34_FEED_20250102 has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: The data set WORK.E34_FEED_20250103 has 2 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Variable claim_id is uninitialized.
+NOTE: Variable paid_amt is uninitialized.
+NOTE: Variable load_dt is uninitialized.
+NOTE: The data set WORK.E34_HISTORY has 0 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: Variable run_id is uninitialized.
+NOTE: Variable load_dt is uninitialized.
+NOTE: Variable step is uninitialized.
+NOTE: Variable status is uninitialized.
+NOTE: Variable n_rows is uninitialized.
+NOTE: Variable started is uninitialized.
+NOTE: Variable ended is uninitialized.
+NOTE: Variable message is uninitialized.
+NOTE: The data set WORK.E34_CONTROL has 0 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: No rows were deleted from WORK.E34_HISTORY.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Appending WORK.E34_FEED_20250102 to WORK.E34_HISTORY.
+NOTE: There were 3 observations read from the data set WORK.E34_FEED_20250102.
+NOTE: 3 observations added.
+NOTE: The data set WORK.E34_HISTORY has 3 observations and 3 variables.
+NOTE: PROCEDURE APPEND used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: 1 row was inserted into WORK.E34_CONTROL.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: >> e34 run 1: LOAD_HIST for 20250102 loaded 3 rows.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: No rows were deleted from WORK.E34_HISTORY.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Appending WORK.E34_FEED_20250103 to WORK.E34_HISTORY.
+NOTE: There were 2 observations read from the data set WORK.E34_FEED_20250103.
+NOTE: 2 observations added.
+NOTE: The data set WORK.E34_HISTORY has 5 observations and 3 variables.
+NOTE: PROCEDURE APPEND used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: 1 row was inserted into WORK.E34_CONTROL.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: >> e34 run 2: LOAD_HIST for 20250103 loaded 2 rows.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: >> e34 run 3: LOAD_HIST for 20250102 already succeeded, skipped.
+NOTE: 1 row was inserted into WORK.E34_CONTROL.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.E34_FEED_20250102.
+NOTE: The data set WORK.E34_FEED_20250102 has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: 3 rows were deleted from WORK.E34_HISTORY.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Appending WORK.E34_FEED_20250102 to WORK.E34_HISTORY.
+NOTE: There were 3 observations read from the data set WORK.E34_FEED_20250102.
+NOTE: 3 observations added.
+NOTE: The data set WORK.E34_HISTORY has 5 observations and 3 variables.
+NOTE: PROCEDURE APPEND used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: 1 row was inserted into WORK.E34_CONTROL.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: >> e34 run 4: LOAD_HIST for 20250102 loaded 3 rows.
+
+NOTE: There were 4 observations read from the data set WORK.E34_CONTROL.
+NOTE: The PROCEDURE PRINT printed page 68.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e34 history has each claim once: 5 rows (expected 5 to 5).
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_EQ] PASS e34 history total: 480
+NOTE: [EX_ASSERT_EQ] PASS e34 one skipped rerun: 1
+NOTE: [EX_ASSERT_ROWS] PASS e34 control rows: 4 rows (expected 4 to 4).
+NOTE: [save_log] END study/examples/e34_rerun_safe_control_table
+

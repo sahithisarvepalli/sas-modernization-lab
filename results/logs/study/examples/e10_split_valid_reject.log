@@ -1,0 +1,72 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e10_split_valid_reject commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e10_split_valid_reject.sas sha256=f17fc44d2ed7c6b3b3e606951c28fb6a34648b57a63c11fc2c01ec4d345f4e2d
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E10_FEED has 11 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e10 raw feed: 11 rows (expected 11 to 11).
+
+NOTE: There were 11 observations read from the data set WORK.E10_FEED.
+NOTE: The data set WORK.E10_FEED_SORTED has 11 observations and 6 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 11 observations read from the data set WORK.E10_FEED_SORTED.
+NOTE: The data set WORK.E10_VALID has 3 observations and 7 variables.
+NOTE: The data set WORK.E10_REJECT has 8 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 8 observations read from the data set WORK.E10_REJECT.
+NOTE: The PROCEDURE PRINT printed page 26.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.E10_VALID.
+NOTE: The PROCEDURE PRINT printed page 27.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e10 valid rows: 3 rows (expected 3 to 3).
+NOTE: [EX_ASSERT_ROWS] PASS e10 reject rows: 8 rows (expected 8 to 8).
+
+NOTE: >> reconcile PASS e10: n_in=11 n_valid=3 n_reject=8
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [save_log] END study/examples/e10_split_valid_reject
+

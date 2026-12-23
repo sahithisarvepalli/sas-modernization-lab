@@ -1,0 +1,48 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e39_ods_excel_report commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e39_ods_excel_report.sas sha256=d36f7332675e15b963b90c3c18bddeea3d3cc5b650b3297724dc5f76c18c5453
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E39_CLAIMS has 60 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 60 observations read from the data set WORK.E39_CLAIMS.
+NOTE: The data set WORK.E39_REPORT_OUT has 13 observations and 6 variables.
+NOTE: The PROCEDURE REPORT printed page 78.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+NOTE: Writing EXCEL file: ~/e39_claims_report.xlsx
+NOTE: [EX_ASSERT_ROWS] PASS e39 report rows: 13 rows (expected 13 to 13).
+NOTE: [EX_ASSERT_EQ] PASS e39 workbook written: 1
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_EQ] PASS e39 grand total claims: 60
+NOTE: [EX_ASSERT_EQ] PASS e39 grand total paid: 28511.60
+NOTE: [save_log] END study/examples/e39_ods_excel_report
+

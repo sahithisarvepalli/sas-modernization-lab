@@ -1,0 +1,166 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e40_import_csv_xlsx commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e40_import_csv_xlsx.sas sha256=17a1d4ec4fb33df463c270c87cf67f5a4a506087f543217cdfa8af15c5f4bfef
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The file "~/e40_members.csv" is:
+      Filename=~/e40_members.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=23Dec2026:05:09:07
+
+NOTE: 31 records were written to the file "~/e40_members.csv".
+      The minimum record length was 24.
+      The maximum record length was 35.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: Unable to open parameter catalog: SASUSER.PARMS.PARMS.SLIST in update mode. Temporary parameter values will be saved to 
+WORK.PARMS.PARMS.SLIST.
+23456       /**********************************************************************
+23457       *   PRODUCT:   SAS
+23458       *   VERSION:   9.4
+23459       *   CREATOR:   External File Interface
+23460       *   DATE:      23DEC26
+23461       *   DESC:      Generated SAS Datastep Code
+23462       *   TEMPLATE SOURCE:  (None Specified.)
+23463       ***********************************************************************/
+23464          data WORK.E40_CSV_IMP    ;
+23465          %let _EFIERR_ = 0; /* set the ERROR detection macro variable */
+23466          infile '~/e40_members.csv' delimiter = ',' MISSOVER DSD lrecl=32767 firstobs=2 ;
+23467             informat member_code $5. ;
+23468             informat plan_cd $4. ;
+23469             informat premium best32. ;
+23470             informat join_dt yymmdd10. ;
+23471             format member_code $5. ;
+23472             format plan_cd $4. ;
+23473             format premium best12. ;
+23474             format join_dt yymmdd10. ;
+23475          input
+23476                      member_code  $
+23477                      plan_cd  $
+23478                      premium
+23479                      join_dt
+23480          ;
+23481          if _ERROR_ then call symputx('_EFIERR_',1);  /* set ERROR detection macro variable */
+23482          run;
+
+NOTE: The infile '~/e40_members.csv' is:
+      Filename=~/e40_members.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=23Dec2026:05:09:07,
+      File Size (bytes)=826
+
+NOTE: 30 records were read from the infile '~/e40_members.csv'.
+      The minimum record length was 24.
+      The maximum record length was 27.
+NOTE: The data set WORK.E40_CSV_IMP has 30 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+30 rows created in WORK.E40_CSV_IMP from ~/e40_members.csv.
+  
+  
+  
+NOTE: WORK.E40_CSV_IMP data set was successfully created.
+NOTE: The data set WORK.E40_CSV_IMP has 30 observations and 4 variables.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.03 seconds
+      
+
+
+NOTE: The infile "~/e40_members.csv" is:
+      Filename=~/e40_members.csv,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=23Dec2026:05:09:07,
+      File Size (bytes)=826
+
+NOTE: 30 records were read from the infile "~/e40_members.csv".
+      The minimum record length was 24.
+      The maximum record length was 27.
+NOTE: The data set WORK.E40_CSV_STEP has 30 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The export data set has 30 observations and 4 variables.
+NOTE: "~/e40_members.xlsx" file was successfully created.
+NOTE: PROCEDURE EXPORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: One or more variables were converted because the data type is not supported by the V9 engine. For more details, run with 
+      options MSGLEVEL=I.
+NOTE: The import data set has 30 observations and 4 variables.
+NOTE: WORK.E40_XLSX_IMP data set was successfully created.
+NOTE: PROCEDURE IMPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Libref E40X was successfully assigned as follows: 
+      Engine:        XLSX 
+      Physical Name: ~/e40_members.xlsx
+
+NOTE: The import data set has 30 observations and 4 variables.
+NOTE: There were 30 observations read from the data set E40X.Members.
+NOTE: The data set WORK.E40_XLSX_LIB has 30 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: Libref E40X has been deassigned.
+NOTE: [EX_ASSERT_EQ] PASS e40 GUESSINGROWS=MAX reads member_code as text: C
+
+NOTE: There were 0 observations read from the data set WORK.E40_CSV_IMP.
+      WHERE MISSING(member_code);
+NOTE: The data set WORK.E40_BLANK_CODE has 0 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e40 no blank member codes: 0 rows (expected 0 to 0).
+NOTE: [EX_ASSERT_ROWS] PASS e40 DATA step rows: 30 rows (expected 30 to 30).
+NOTE: [EX_ASSERT_ROWS] PASS e40 PROC IMPORT XLSX rows: 30 rows (expected 30 to 30).
+NOTE: [EX_ASSERT_ROWS] PASS e40 LIBNAME XLSX rows: 30 rows (expected 30 to 30).
+
+NOTE: There were 30 observations read from the data set WORK.E40_XLSX_IMP.
+NOTE: There were 30 observations read from the data set WORK.E40_XLSX_LIB.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_COMPARE_OK] PASS e40 PROC IMPORT and LIBNAME XLSX agree: datasets match exactly.
+NOTE: [save_log] END study/examples/e40_import_csv_xlsx
+

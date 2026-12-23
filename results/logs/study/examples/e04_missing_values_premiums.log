@@ -1,0 +1,66 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e04_missing_values_premiums commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e04_missing_values_premiums.sas sha256=67ff569c141d6f0e2609fe7647cfd548b513b160ddfecd928f22a2d057cca33f
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E04_PREM_RAW has 7 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e04 raw feed: 7 rows (expected 7 to 7).
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      4 at 5668:26   1 at 5668:36   2 at 5671:17   2 at 5704:27   2 at 5704:56   
+NOTE: There were 7 observations read from the data set WORK.E04_PREM_RAW.
+NOTE: The data set WORK.E04_PREM has 7 observations and 18 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.E04_PREM.
+NOTE: The PROCEDURE PRINT printed page 11.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.E04_EXPECTED has 7 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.E04_EXPECTED.
+NOTE: There were 7 observations read from the data set WORK.E04_PREM.
+NOTE: The PROCEDURE COMPARE printed page 12.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_COMPARE_OK] PASS e04 totals and flags vs hand-worked values: datasets match exactly.
+NOTE: [save_log] END study/examples/e04_missing_values_premiums
+

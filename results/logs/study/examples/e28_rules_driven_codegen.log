@@ -1,0 +1,135 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e28_rules_driven_codegen commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e28_rules_driven_codegen.sas sha256=6d3da84729e3d742263935b2cbf56638f0a99ac14af1a0fe6cd96c9b0098b5de
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E28_RULES has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.E28_CLAIMS has 10 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.E28_RULES.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: CALL EXECUTE generated line.
+1         + data work.e28_fails_ce;
+2         +   set work.e28_claims;
+3         +   length rule_id $3 message $60;
+4         +   if missing(member_id) then do; rule_id="R01"; message="member id is missing"; output; end;
+5         +   if paid_amt < 0 then do; rule_id="R02"; message="negative paid amount"; output; end;
+6         +   if plan_cd not in ('PPO','HMO','HDHP') then do; rule_id="R03"; message="unknown plan code"; output; end;
+7         +   if service_dt > paid_dt then do; rule_id="R04"; message="service date after paid date"; output; end;
+8         +   keep claim_id rule_id message;
+9         + run;
+
+NOTE: There were 10 observations read from the data set WORK.E28_CLAIMS.
+NOTE: The data set WORK.E28_FAILS_CE has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+MPRINT(E28_APPLY_RULES):   data work.e28_fails_sql;
+MPRINT(E28_APPLY_RULES):   set work.e28_claims;
+MPRINT(E28_APPLY_RULES):   length rule_id $3 message $60;
+MPRINT(E28_APPLY_RULES):   if missing(member_id) then do;
+MPRINT(E28_APPLY_RULES):   rule_id = "R01";
+MPRINT(E28_APPLY_RULES):   message = "member id is missing";
+MPRINT(E28_APPLY_RULES):   output;
+MPRINT(E28_APPLY_RULES):   end;
+MPRINT(E28_APPLY_RULES):   if paid_amt < 0 then do;
+MPRINT(E28_APPLY_RULES):   rule_id = "R02";
+MPRINT(E28_APPLY_RULES):   message = "negative paid amount";
+MPRINT(E28_APPLY_RULES):   output;
+MPRINT(E28_APPLY_RULES):   end;
+MPRINT(E28_APPLY_RULES):   if plan_cd not in ('PPO','HMO','HDHP') then do;
+MPRINT(E28_APPLY_RULES):   rule_id = "R03";
+MPRINT(E28_APPLY_RULES):   message = "unknown plan code";
+MPRINT(E28_APPLY_RULES):   output;
+MPRINT(E28_APPLY_RULES):   end;
+MPRINT(E28_APPLY_RULES):   if service_dt > paid_dt then do;
+MPRINT(E28_APPLY_RULES):   rule_id = "R04";
+MPRINT(E28_APPLY_RULES):   message = "service date after paid date";
+MPRINT(E28_APPLY_RULES):   output;
+MPRINT(E28_APPLY_RULES):   end;
+MPRINT(E28_APPLY_RULES):   keep claim_id rule_id message;
+MPRINT(E28_APPLY_RULES):   run;
+
+NOTE: There were 10 observations read from the data set WORK.E28_CLAIMS.
+NOTE: The data set WORK.E28_FAILS_SQL has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+MPRINT(SAVE_LOG):   options nomprint;
+
+NOTE: There were 5 observations read from the data set WORK.E28_FAILS_CE.
+NOTE: The PROCEDURE PRINT printed page 63.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e28 CALL EXECUTE fails: 5 rows (expected 5 to 5).
+NOTE: [EX_ASSERT_EQ] PASS e28 rules read: 4
+
+NOTE: There were 5 observations read from the data set WORK.E28_FAILS_CE.
+NOTE: The data set WORK.E28_FAILS_CE has 5 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 5 observations read from the data set WORK.E28_FAILS_SQL.
+NOTE: The data set WORK.E28_FAILS_SQL has 5 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 5 observations read from the data set WORK.E28_FAILS_CE.
+NOTE: There were 5 observations read from the data set WORK.E28_FAILS_SQL.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_COMPARE_OK] PASS e28 both methods agree: datasets match exactly.
+NOTE: [save_log] END study/examples/e28_rules_driven_codegen
+

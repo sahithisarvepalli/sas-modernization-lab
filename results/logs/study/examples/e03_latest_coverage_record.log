@@ -1,0 +1,132 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e03_latest_coverage_record commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e03_latest_coverage_record.sas sha256=d839582a72f6e4b6239068cae2f2d5e6e4f66dafb391d40f3eed99789730fe44
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E03_COV_RAW has 10 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e03 raw feed: 10 rows (expected 10 to 10).
+
+NOTE: There were 9 observations read from the data set WORK.E03_COV_RAW.
+      WHERE not MISSING(member_id);
+NOTE: The data set WORK.E03_SORTED_A has 9 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 9 observations read from the data set WORK.E03_SORTED_A.
+NOTE: The data set WORK.E03_LATEST_A has 4 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 9 observations read from the data set WORK.E03_COV_RAW.
+      WHERE not MISSING(member_id);
+NOTE: The data set WORK.E03_SORTED_B has 9 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 9 observations read from the data set WORK.E03_SORTED_B.
+NOTE: 5 observations with duplicate key values were deleted.
+NOTE: The data set WORK.E03_LATEST_B has 4 observations and 5 variables.
+NOTE: The data set WORK.E03_DROPPED_B has 5 observations and 5 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 10 observations read from the data set WORK.E03_COV_RAW.
+NOTE: The data set WORK.E03_COV_NOREC has 10 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 10 observations read from the data set WORK.E03_COV_NOREC.
+NOTE: 1 duplicate observations were deleted.
+NOTE: The data set WORK.E03_DR_BY_KEY has 9 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 10 observations read from the data set WORK.E03_COV_NOREC.
+NOTE: 2 duplicate observations were deleted.
+NOTE: The data set WORK.E03_DR_BY_ALL has 8 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.E03_LATEST_A.
+NOTE: The PROCEDURE PRINT printed page 7.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 5 observations read from the data set WORK.E03_DROPPED_B.
+NOTE: The PROCEDURE PRINT printed page 8.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.E03_DR_BY_KEY.
+      WHERE member_id='M300';
+NOTE: The PROCEDURE PRINT printed page 9.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e03 Way A one row per member: 4 rows (expected 4 to 4).
+NOTE: [EX_ASSERT_ROWS] PASS e03 Way B one row per member: 4 rows (expected 4 to 4).
+NOTE: [EX_ASSERT_ROWS] PASS e03 Way B dropped rows: 5 rows (expected 5 to 5).
+
+NOTE: There were 4 observations read from the data set WORK.E03_LATEST_A.
+NOTE: There were 4 observations read from the data set WORK.E03_LATEST_B.
+NOTE: The PROCEDURE COMPARE printed page 10.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_COMPARE_OK] PASS e03 Way A vs Way B: datasets match exactly.
+NOTE: [EX_ASSERT_ROWS] PASS e03 NODUPRECS by member_id: 9 rows (expected 9 to 9).
+NOTE: [EX_ASSERT_ROWS] PASS e03 NODUPRECS by _ALL_: 8 rows (expected 8 to 8).
+NOTE: [save_log] END study/examples/e03_latest_coverage_record
+

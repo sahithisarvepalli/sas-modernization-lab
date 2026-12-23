@@ -1,0 +1,182 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e32_indexes_idxwhere commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e32_indexes_idxwhere.sas sha256=0c8576441e2227b68b0bf9faf9c6c803e7972027cd894a8e84c492e1a826b5aa
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E32_MEMBERS has 200 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 200 observations read from the data set WORK.E32_MEMBERS.
+NOTE: The data set WORK.E32_MEMBERS has 200 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Simple index member_id has been defined.
+NOTE: Composite index plan_state has been defined.
+
+NOTE: MODIFY was successful for WORK.E32_MEMBERS.DATA.
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+INFO: Data set option (IDXWHERE=YES)forced an index to be used rather than a sequential pass for where-clause processing.
+INFO: Index member_id selected for WHERE clause optimization.
+
+NOTE: There were 1 observations read from the data set WORK.E32_MEMBERS.
+      WHERE member_id='M0000100';
+NOTE: The data set WORK.E32_HIT_YES has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              1070.06k
+      OS Memory           18860.00k
+      Timestamp           12/23/2026 05:08:41 AM
+      Step Count                        568  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     112
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+INFO: Data set option (IDXWHERE=NO) forced a sequential pass of the data rather than use of an index for where-clause processing.
+
+NOTE: There were 1 observations read from the data set WORK.E32_MEMBERS.
+      WHERE member_id='M0000100';
+NOTE: The data set WORK.E32_HIT_NO has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.01 seconds
+      system cpu time     0.00 seconds
+      memory              1069.79k
+      OS Memory           18860.00k
+      Timestamp           12/23/2026 05:08:41 AM
+      Step Count                        569  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     112
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           272
+      
+
+INFO: Index plan_state selected for WHERE clause optimization.
+
+NOTE: There were 16 observations read from the data set WORK.E32_MEMBERS.
+      WHERE (plan_cd='PPO') and (state_cd='NJ');
+NOTE: The data set WORK.E32_PLAN_STATE has 16 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              1081.82k
+      OS Memory           18860.00k
+      Timestamp           12/23/2026 05:08:41 AM
+      Step Count                        570  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     112
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+
+INFO: Index member_id selected for BY clause processing.
+NOTE: There were 200 observations read from the data set WORK.E32_MEMBERS.
+NOTE: The data set WORK.E32_BY_INDEX has 200 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              1128.18k
+      OS Memory           18860.00k
+      Timestamp           12/23/2026 05:08:41 AM
+      Step Count                        571  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     112
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+
+NOTE: There were 200 observations read from the data set WORK.E32_MEMBERS.
+NOTE: The data set WORK.E32_SORTED has 200 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 200 observations read from the data set WORK.E32_MEMBERS.
+NOTE: The data set WORK.E32_MEMBERS has 200 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_EQ] PASS e32 two indexes created: 2
+NOTE: [EX_ASSERT_ROWS] PASS e32 lookup with the index: 1 rows (expected 1 to 1).
+NOTE: [EX_ASSERT_ROWS] PASS e32 lookup without the index: 1 rows (expected 1 to 1).
+
+NOTE: There were 1 observations read from the data set WORK.E32_HIT_YES.
+NOTE: There were 1 observations read from the data set WORK.E32_HIT_NO.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [EX_COMPARE_OK] PASS e32 same row with or without the index: datasets match exactly.
+
+NOTE: There were 200 observations read from the data set WORK.E32_SORTED.
+NOTE: There were 200 observations read from the data set WORK.E32_BY_INDEX.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_COMPARE_OK] PASS e32 BY via the index gives sorted rows: datasets match exactly.
+NOTE: [EX_ASSERT_EQ] PASS e32 rebuilt table has no index: 0
+NOTE: [save_log] END study/examples/e32_indexes_idxwhere
+

@@ -1,0 +1,47 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e24_macro_scope commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e24_macro_scope.sas sha256=4e135979f91f60cb3ce49d8e368d9150c4ad885d206308af87fa7fc5f369d6c3
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E24_CLAIMS has 9 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: >> e24 helper_bad ran for month 1
+NOTE: >> e24 helper_good ran for month 1
+NOTE: >> e24 local table of e24_helper_good:
+E24_HELPER_GOOD I 3
+E24_HELPER_GOOD MONTH 1
+NOTE: >> e24 helper_good ran for month 2
+NOTE: >> e24 local table of e24_helper_good:
+E24_HELPER_GOOD I 3
+E24_HELPER_GOOD MONTH 2
+NOTE: >> e24 helper_good ran for month 3
+NOTE: >> e24 local table of e24_helper_good:
+E24_HELPER_GOOD I 3
+E24_HELPER_GOOD MONTH 3
+NOTE: >> e24 caller sees rows_here=9 (local: 1)
+NOTE: [EX_ASSERT_EQ] PASS e24 scope leak stops the driver after one month: 1
+NOTE: [EX_ASSERT_EQ] PASS e24 with LOCAL the driver runs all months: 3
+NOTE: [EX_ASSERT_EQ] PASS e24 value returned to the caller: 9
+NOTE: [EX_ASSERT_EQ] PASS e24 caller local is gone after the caller ends: 0
+NOTE: [save_log] END study/examples/e24_macro_scope
+

@@ -1,0 +1,121 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e17_stack_monthly_files commit=538f118600e6a245fd86733661628c4ad9114259 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e17_stack_monthly_files.sas sha256=6c20a09c7ede460cbae22f91eb6c9c5e695d4bb2d71cd53d35af5ba53468d7f6
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E17_M2025_01 has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.E17_M2025_02 has 4 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.E17_M2025_03 has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 5 observations read from the data set WORK.E17_M2025_01.
+NOTE: There were 4 observations read from the data set WORK.E17_M2025_02.
+NOTE: There were 3 observations read from the data set WORK.E17_M2025_03.
+NOTE: The data set WORK.E17_STACKED has 12 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 5 observations read from the data set WORK.E17_M2025_01.
+NOTE: The data set WORK.E17_APPEND_BASE has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Appending WORK.E17_M2025_02 to WORK.E17_APPEND_BASE.
+NOTE: There were 4 observations read from the data set WORK.E17_M2025_02.
+NOTE: 4 observations added.
+NOTE: The data set WORK.E17_APPEND_BASE has 9 observations and 3 variables.
+NOTE: PROCEDURE APPEND used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: Appending WORK.E17_M2025_03 to WORK.E17_APPEND_BASE.
+WARNING: Variable adj_reason was not found on BASE file. The variable will not be added to the BASE file.
+NOTE: FORCE is specified, so dropping/truncating will occur.
+NOTE: There were 3 observations read from the data set WORK.E17_M2025_03.
+NOTE: 3 observations added.
+NOTE: The data set WORK.E17_APPEND_BASE has 12 observations and 3 variables.
+NOTE: PROCEDURE APPEND used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.E17_ROWS_BY_SOURCE created, with 3 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set WORK.E17_ROWS_BY_SOURCE.
+NOTE: The PROCEDURE PRINT printed page 46.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e17 stacked via SET: 12 rows (expected 12 to 12).
+NOTE: [EX_ASSERT_ROWS] PASS e17 stacked via APPEND: 12 rows (expected 12 to 12).
+NOTE: [EX_ASSERT_ROWS] PASS e17 three source tables: 3 rows (expected 3 to 3).
+
+NOTE: There were 12 observations read from the data set WORK.E17_STACKED.
+NOTE: There were 12 observations read from the data set WORK.E17_APPEND_BASE.
+NOTE: The PROCEDURE COMPARE printed page 47.
+NOTE: PROCEDURE COMPARE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_COMPARE_OK] PASS e17 SET stack vs APPEND stack: datasets match exactly.
+
+NOTE: There were 1 observations read from the data set WORK.E17_STACKED.
+      WHERE MISSING(member_id);
+NOTE: The data set WORK.E17_NO_MEMBER has 1 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e17 row with no member_id carried through: 1 rows (expected 1 to 1).
+NOTE: [save_log] END study/examples/e17_stack_monthly_files
+
