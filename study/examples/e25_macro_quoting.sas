@@ -177,11 +177,13 @@ run;
 /* REMEMBER: To get a macro value with special characters into a DATA
    step, use SYMGET('name'). It reads the value at execution time and the
    macro processor never rescans it. */
+/* REMEMBER: Do not name a variable SAME. In a WHERE statement SAME is an
+   operator (SAME AND adds a condition), so WHERE SAME = 0 is a syntax error. */
 data work.e25_back;
   set work.e25_clients;
   length back $40;
   back = symget(cats('E25_NAME', _n_));
-  same = (back = client_name);
+  is_same = (back = client_name);
 run;
 
 /* ==========================================================================
@@ -194,7 +196,7 @@ run;
 
 data work.e25_not_same;
   set work.e25_back;
-  where same = 0;
+  where is_same = 0;
 run;
 %EX_ASSERT_ROWS(ds=work.e25_not_same, min=0, max=0, label=e25 SYMGET returns every name unchanged)
 

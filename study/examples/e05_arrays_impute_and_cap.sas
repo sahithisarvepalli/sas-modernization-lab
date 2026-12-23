@@ -20,7 +20,9 @@
  *          Academics or any SAS 9.4) and submit it. It needs no other file:
  *          the SETUP block below holds the options and check macros.
  *
- * EXPECTED LOG: no ERROR, no WARNING; PASS lines from the checks.
+ * EXPECTED LOG: no ERROR, no WARNING; PASS lines from the checks. One NOTE
+ *          about missing values: E015 has no hours, so MEAN returns missing.
+ * EXPECT-LOG: 1 NOTE Missing values were generated
  */
 
 /* ---- SETUP BEGIN: copied from study/examples/_setup.sas; edit there, then run ci/sync_example_setup.py ---- */
@@ -234,7 +236,9 @@ data work.e05_violations;
   if bad;
   drop m;
 run;
-%EX_ASSERT_ROWS(ds=work.e05_violations, min=0, max=0, label=e05 no negatives, no over-cap, no gaps)
+/* REMEMBER: A comma in a macro call ends the argument. A label with a comma
+   needs %STR(), or the call fails and the next statements fail with it. */
+%EX_ASSERT_ROWS(ds=work.e05_violations, min=0, max=0, label=%str(e05 no negatives, no over-cap, no gaps))
 
 proc sql;
   create table work.e05_counts as

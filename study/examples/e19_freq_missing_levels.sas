@@ -148,6 +148,9 @@ run;
    and out of the percents, and only notes "Frequency Missing = n" below
    it. MISSING makes missing a real level (counted in percents). MISSPRINT
    shows it in the table but still leaves it out of the percents. */
+/* REMEMBER: OUT= keeps a row for the missing level even without MISSING.
+   Its COUNT is filled in and its PERCENT is missing. Add
+   WHERE=(PERCENT IS NOT MISSING) to OUT= to save only what the table shows. */
 title 'e19: tier, default (missing left out)';
 proc freq data=work.e19_enroll;
   tables tier / out=work.e19_tier_nomiss;
@@ -184,24 +187,26 @@ title;
 /* ==========================================================================
    3. Check it
    ========================================================================== */
-/* 4 tiers without MISSING, 5 levels with it. */
-%EX_ASSERT_ROWS(ds=work.e19_tier_nomiss, min=4, max=4, label=e19 tier levels without MISSING)
-%EX_ASSERT_ROWS(ds=work.e19_tier_miss,   min=5, max=5, label=e19 tier levels with MISSING)
+/* Both OUT= tables have 5 rows: 4 tiers and the missing level. */
+%EX_ASSERT_ROWS(ds=work.e19_tier_nomiss, min=5, max=5, label=e19 OUT rows without MISSING)
+%EX_ASSERT_ROWS(ds=work.e19_tier_miss,   min=5, max=5, label=e19 OUT rows with MISSING)
 
 /* SPARSE: 3 plans x 5 tier levels, empty HDHP-EC included. */
 %EX_ASSERT_ROWS(ds=work.e19_cross_sparse, min=15, max=15, label=e19 cross-tab cells with SPARSE)
 
-/* Counts must add back to the input only when missing is a level. */
+/* Rows with a percent add up to 35 without MISSING and to all 40 with it. */
 proc sql noprint;
-  select sum(count) into :e19_n_nomiss trimmed from work.e19_tier_nomiss;
-  select sum(count) into :e19_n_miss   trimmed from work.e19_tier_miss;
+  select sum(count) into :e19_n_nomiss trimmed from work.e19_tier_nomiss
+    where percent is not missing;
+  select sum(count) into :e19_n_miss   trimmed from work.e19_tier_miss
+    where percent is not missing;
   select max(count) into :e19_hdhp_ec  trimmed from work.e19_cross_sparse
     where plan_cd = 'HDHP' and tier = 'EC';
 quit;
 
 data _null_;
   if &e19_n_nomiss. = 35 and &e19_n_miss. = 40 and &e19_hdhp_ec. = 0 then
-    putlog 'NOTE: >> e19 PASS counts: 35 without MISSING, 40 with, HDHP-EC cell present with 0';
+    putlog 'NOTE: >> e19 PASS counts in the percents: 35 without MISSING, 40 with, HDHP-EC cell present with 0';
   else
     putlog 'ER' 'ROR: >> e19 FAIL counts ' "nomiss=&e19_n_nomiss. miss=&e19_n_miss. hdhp_ec=&e19_hdhp_ec.";
 run;

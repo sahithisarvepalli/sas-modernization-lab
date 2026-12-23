@@ -20,6 +20,7 @@
  *
  * EXPECTED LOG: one "NOTE: Invalid data for hours" with a dump of the row
  *          (member M0005, hours N/A). That NOTE is part of the lesson.
+ * EXPECT-LOG: 1 NOTE Invalid data for hours
  */
 
 /* ---- SETUP BEGIN: copied from study/examples/_setup.sas; edit there, then run ci/sync_example_setup.py ---- */
@@ -174,7 +175,13 @@ run;
 /* REMEMBER: At the top of each loop, variables from SET/MERGE keep the
    last row's values; variables created by assignment or INPUT are reset to
    missing. RETAIN on a SET variable is pointless: the next SET overwrites it. */
+/* REMEMBER: Naming a variable before the SET that supplies it makes it
+   numeric, even in a PUTLOG. If SET then brings a character column, the log
+   says "defined as both character and numeric". IF 0 THEN SET first gives
+   the compiler the right types. */
 data work.e01_trace;
+  if 0 then set work.e01_elig_raw;
+
   /* Top of the loop. Columns read by SET still hold the PREVIOUS row,
      because SAS does not reset them. ft_flag is made by an assignment, so
      SAS has already reset it to missing. */
@@ -254,11 +261,10 @@ quit;
 
 /* ==========================================================================
    4. WHAT BREAKS IT
-   The first mention of a variable fixes its type and length at compile
    REMEMBER: The first mention of a variable fixes its type and length at
    compile time. Put LENGTH before any assignment to a new character variable.
 
-   time. Below, hours_band first appears with 'FT' (2 characters), so 'PART'
+   Below, hours_band first appears with 'FT' (2 characters), so 'PART'
    is stored as 'PA'.
 
      data work.e01_broken;
