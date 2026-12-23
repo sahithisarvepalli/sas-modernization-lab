@@ -1,8 +1,8 @@
 /******************************************************************************
  * PROGRAM  : ingest_raw_to_bronze.sas
- * PURPOSE  : Bronze Layer — Land raw CSV files into SAS datasets via
- *            PROC IMPORT, then run structural integrity and format
- *            validation checks for all three healthcare payer feeds.
+ * PURPOSE  : Bronze Layer — Land raw CSV files into SAS datasets with
+ *            fixed column types, then check their structure and values. A
+ *            broken file stops the run.
  *
  * INPUTS  : data/raw/hr_payroll.csv
  *            data/raw/plan_enrollments.csv
@@ -21,15 +21,21 @@
 %AUDIT_LOG(step=BRONZE_STAGE_START, status=START,
            msg=%str(Bronze ingestion pipeline started for run &G_PIPELINE_RUN_ID.));
 
+/* REMEMBER: PROC IMPORT guesses each column's type from the data. One bad date
+   turns the whole column into text, and then a comparison such as END < START
+   compares text. A DATA step fixes the types. Each date also keeps its text
+   (_TXT), so a value that cannot be read is not lost. ?? reads a bad value as
+   missing without a note; the checks below report it. */
+
 /* ============================================================
    1.1  HR PAYROLL FEED  (hr_payroll.csv)
    Schema:
-     EMPLOYEE_ID    char(9)   — Two-letter prefix + 7 digits (e.g. EM0000001)
+     EMPLOYEE_ID    char      — Two-letter prefix + 7 digits (e.g. EM0000001)
      LAST_NAME      char      — Employee surname (raw UPPER case from source)
      FIRST_NAME     char      — Given name
-     DEPT_CODE      char(6)   — Maps to department master reference table
+     DEPT_CODE      char      — Maps to department master reference table
      JOB_CLASS      char      — Title/classification code
-     HIRE_DATE      num       — MM/DD/YYYY in the file; PROC IMPORT makes it a SAS date
+     HIRE_DATE      num       — MM/DD/YYYY in the file, a SAS date here
      HOURLY_RATE    num       — Base hourly wage (USD)
      STATE_CD       char(2)   — US state code for tax/regulatory jurisdictions
      HOURS_JAN ..
@@ -38,57 +44,43 @@
    ============================================================ */
 %AUDIT_LOG(step=BRONZE_INGEST_PAYROLL, status=START, msg=Reading hr_payroll.csv into BRONZE);
 
-proc import
-  datafile = "&DATA_ROOT./raw/hr_payroll.csv"
-  out      = BRONZE.hr_payroll_raw
-  dbms     = csv
-  replace;
-  getnames    = yes;
-  guessingrows = MAX;   /* Scan all rows to infer column types correctly */
+%validate_header(file=&DATA_ROOT./raw/hr_payroll.csv, label=hr_payroll.csv,
+  expected=EMPLOYEE_ID LAST_NAME FIRST_NAME DEPT_CODE JOB_CLASS HIRE_DATE HOURLY_RATE STATE_CD
+           HOURS_JAN HOURS_FEB HOURS_MAR HOURS_APR HOURS_MAY HOURS_JUN
+           HOURS_JUL HOURS_AUG HOURS_SEP HOURS_OCT HOURS_NOV HOURS_DEC EMP_STATUS)
+
+data BRONZE.hr_payroll_raw;
+  infile "&DATA_ROOT./raw/hr_payroll.csv" dsd truncover firstobs=2 lrecl=32767;
+  /* Codes are longer than they need to be, so a code that is too long fails its
+     check. A length of 9 would cut a 10-character ID into a valid one. */
+  length EMPLOYEE_ID $ 20 LAST_NAME FIRST_NAME $ 40 DEPT_CODE JOB_CLASS $ 20
+         HIRE_DATE_TXT $ 20 HIRE_DATE HOURLY_RATE 8 STATE_CD $ 10
+         HOURS_JAN HOURS_FEB HOURS_MAR HOURS_APR HOURS_MAY HOURS_JUN
+         HOURS_JUL HOURS_AUG HOURS_SEP HOURS_OCT HOURS_NOV HOURS_DEC 8
+         EMP_STATUS $ 20;
+  input EMPLOYEE_ID LAST_NAME FIRST_NAME DEPT_CODE JOB_CLASS HIRE_DATE_TXT HOURLY_RATE STATE_CD
+        HOURS_JAN HOURS_FEB HOURS_MAR HOURS_APR HOURS_MAY HOURS_JUN
+        HOURS_JUL HOURS_AUG HOURS_SEP HOURS_OCT HOURS_NOV HOURS_DEC EMP_STATUS;
+  HIRE_DATE = input(HIRE_DATE_TXT, ?? mmddyy10.);
+  format HIRE_DATE mmddyy10.;
 run;
 
-/* --- Structural checks ----------------------------------------------- */
+%validate_no_errors(label=Read hr_payroll.csv)
 %ASSERT_ROWCOUNT(ds=BRONZE.hr_payroll_raw, min=1, max=100000, label=HR Payroll Raw);
-%CHECK_NULLS(ds=BRONZE.hr_payroll_raw, var=EMPLOYEE_ID, threshold_pct=0);
-%CHECK_NULLS(ds=BRONZE.hr_payroll_raw, var=HIRE_DATE,   threshold_pct=1);
 
-/* REMEMBER: outside a macro, %IF and %ELSE need %DO; ... %END;. Without them SAS
-   skips code looking for an %END, and a program run through SASPy never ends. */
-/* --- Format validation: EMPLOYEE_ID must match /^[A-Z]{2}[0-9]{7}$/ --- */
-proc sql noprint;
-  select count(*) as invalid_ids
-  into   :_bad_ids trimmed
-  from   BRONZE.hr_payroll_raw
-  where  not prxmatch('/^[A-Z]{2}[0-9]{7}$/', strip(upcase(EMPLOYEE_ID)));
-quit;
-
-%if %eval(&_bad_ids. > 0) %then %do;
-  %AUDIT_LOG(step=BRONZE_VALIDATE_EMP_ID, status=WARN, records=&_bad_ids.,
-             msg=%str(&_bad_ids. EMPLOYEE_IDs fail format check /^[A-Z]{2}[0-9]{7}$/));
-%end;
-%else %do;
-  %AUDIT_LOG(step=BRONZE_VALIDATE_EMP_ID, status=SUCCESS,
-             msg=All EMPLOYEE_IDs match the required format);
-%end;
-
-/* --- Business rule: HOURLY_RATE must be > 0 and <= statutory max ($500) */
-proc sql noprint;
-  select count(*) as bad_rates
-  into   :_bad_rates trimmed
-  from   BRONZE.hr_payroll_raw
-  where  HOURLY_RATE <= 0 or HOURLY_RATE > 500 or missing(HOURLY_RATE);
-quit;
-
-%if %eval(&_bad_rates. > 0) %then %do;
-  %AUDIT_LOG(step=BRONZE_VALIDATE_RATE, status=WARN, records=&_bad_rates.,
-             msg=%str(&_bad_rates. records have HOURLY_RATE outside the range 0 to 500));
-%end;
+/* EMPLOYEE_ID must be two letters and seven digits, in either case. */
+%validate_none(ds=BRONZE.hr_payroll_raw, label=Payroll rows with a malformed EMPLOYEE_ID,
+  where=not prxmatch('/^[A-Z]{2}[0-9]{7}$/', strip(upcase(EMPLOYEE_ID))))
+%validate_none(ds=BRONZE.hr_payroll_raw, label=Payroll rows without a readable HIRE_DATE,
+  where=missing(HIRE_DATE))
+%validate_none(ds=BRONZE.hr_payroll_raw, label=Payroll rows with HOURLY_RATE not in 0 to 500,
+  where=missing(HOURLY_RATE) or HOURLY_RATE <= 0 or HOURLY_RATE > 500)
 
 /* ============================================================
    1.2  PLAN ENROLLMENT FEED  (plan_enrollments.csv)
    Schema:
      EMPLOYEE_ID      char    — Foreign key to hr_payroll
-     PLAN_CODE        char(8) — Maps to plan master reference table
+     PLAN_CODE        char    — Maps to plan master reference table
      COVERAGE_TIER    char    — EMPLOYEE | EMPLOYEE+SPOUSE | EMPLOYEE+FAMILY
      ENROLLMENT_DT    num     — MM/DD/YYYY enrollment effective date (a SAS date)
      TERMINATION_DT   num     — MM/DD/YYYY, a SAS date (blank = still-active enrollment)
@@ -96,46 +88,31 @@ quit;
    ============================================================ */
 %AUDIT_LOG(step=BRONZE_INGEST_ENROLLMENT, status=START, msg=Reading plan_enrollments.csv into BRONZE);
 
-proc import
-  datafile = "&DATA_ROOT./raw/plan_enrollments.csv"
-  out      = BRONZE.plan_enrollments_raw
-  dbms     = csv
-  replace;
-  getnames    = yes;
-  guessingrows = MAX;
+%validate_header(file=&DATA_ROOT./raw/plan_enrollments.csv, label=plan_enrollments.csv,
+  expected=EMPLOYEE_ID PLAN_CODE COVERAGE_TIER ENROLLMENT_DT TERMINATION_DT SUBSIDY_ELIGIBLE)
+
+data BRONZE.plan_enrollments_raw;
+  infile "&DATA_ROOT./raw/plan_enrollments.csv" dsd truncover firstobs=2 lrecl=32767;
+  length EMPLOYEE_ID PLAN_CODE COVERAGE_TIER ENROLLMENT_DT_TXT TERMINATION_DT_TXT $ 20
+         ENROLLMENT_DT TERMINATION_DT 8 SUBSIDY_ELIGIBLE $ 1;
+  input EMPLOYEE_ID PLAN_CODE COVERAGE_TIER ENROLLMENT_DT_TXT TERMINATION_DT_TXT SUBSIDY_ELIGIBLE;
+  ENROLLMENT_DT  = input(ENROLLMENT_DT_TXT,  ?? mmddyy10.);
+  TERMINATION_DT = input(TERMINATION_DT_TXT, ?? mmddyy10.);
+  format ENROLLMENT_DT TERMINATION_DT mmddyy10.;
 run;
 
+%validate_no_errors(label=Read plan_enrollments.csv)
 %ASSERT_ROWCOUNT(ds=BRONZE.plan_enrollments_raw, min=1, max=200000, label=Plan Enrollments Raw);
-%CHECK_NULLS(ds=BRONZE.plan_enrollments_raw, var=PLAN_CODE,     threshold_pct=0);
-%CHECK_NULLS(ds=BRONZE.plan_enrollments_raw, var=COVERAGE_TIER, threshold_pct=2);
 
-/* --- Referential integrity: all COVERAGE_TIER values must be in allowed set */
-proc sql noprint;
-  select count(*) as bad_tiers
-  into   :_bad_tiers trimmed
-  from   BRONZE.plan_enrollments_raw
-  where  upcase(strip(COVERAGE_TIER)) not in
-           ('EMPLOYEE', 'EMPLOYEE+SPOUSE', 'EMPLOYEE+FAMILY');
-quit;
-
-%if %eval(&_bad_tiers. > 0) %then %do;
-  %AUDIT_LOG(step=BRONZE_VALIDATE_TIER, status=WARN, records=&_bad_tiers.,
-             msg=%str(&_bad_tiers. records have unrecognized COVERAGE_TIER values));
-%end;
-
-/* --- Temporal integrity: TERMINATION_DT must not precede ENROLLMENT_DT --- */
-proc sql noprint;
-  select count(*) as inverted
-  into   :_inv_dates trimmed
-  from   BRONZE.plan_enrollments_raw
-  where  not missing(TERMINATION_DT)
-    and  TERMINATION_DT < ENROLLMENT_DT;
-quit;
-
-%if %eval(&_inv_dates. > 0) %then %do;
-  %AUDIT_LOG(step=BRONZE_VALIDATE_DATES, status=WARN, records=&_inv_dates.,
-             msg=%str(&_inv_dates. rows have TERMINATION_DT earlier than ENROLLMENT_DT));
-%end;
+%validate_none(ds=BRONZE.plan_enrollments_raw, label=Enrollments without a PLAN_CODE,
+  where=missing(PLAN_CODE))
+%validate_none(ds=BRONZE.plan_enrollments_raw, label=Enrollments with an unknown COVERAGE_TIER,
+  where=upcase(strip(COVERAGE_TIER)) not in ('EMPLOYEE', 'EMPLOYEE+SPOUSE', 'EMPLOYEE+FAMILY'))
+/* An unreadable end date must not look like a blank one, which means still enrolled. */
+%validate_none(ds=BRONZE.plan_enrollments_raw, label=Enrollments with an unreadable date,
+  where=missing(ENROLLMENT_DT) or (missing(TERMINATION_DT) and not missing(TERMINATION_DT_TXT)))
+%validate_none(ds=BRONZE.plan_enrollments_raw, label=Enrollments that end before they start,
+  where=not missing(TERMINATION_DT) and TERMINATION_DT < ENROLLMENT_DT)
 
 /* ============================================================
    1.3  WELLNESS ACTIVITY FEED  (wellness_activity.csv)
@@ -149,31 +126,31 @@ quit;
    ============================================================ */
 %AUDIT_LOG(step=BRONZE_INGEST_WELLNESS, status=START, msg=Reading wellness_activity.csv into BRONZE);
 
-proc import
-  datafile = "&DATA_ROOT./raw/wellness_activity.csv"
-  out      = BRONZE.wellness_activity_raw
-  dbms     = csv
-  replace;
-  getnames    = yes;
-  guessingrows = MAX;
+%validate_header(file=&DATA_ROOT./raw/wellness_activity.csv, label=wellness_activity.csv,
+  expected=EMPLOYEE_ID ACTIVITY_DATE ACTIVITY_TYPE POINTS_EARNED VENDOR_CODE VERIFIED_FLAG)
+
+data BRONZE.wellness_activity_raw;
+  infile "&DATA_ROOT./raw/wellness_activity.csv" dsd truncover firstobs=2 lrecl=32767;
+  length EMPLOYEE_ID ACTIVITY_DATE_TXT $ 20 ACTIVITY_DATE 8 ACTIVITY_TYPE $ 40
+         POINTS_EARNED 8 VENDOR_CODE $ 20 VERIFIED_FLAG $ 1;
+  input EMPLOYEE_ID ACTIVITY_DATE_TXT ACTIVITY_TYPE POINTS_EARNED VENDOR_CODE VERIFIED_FLAG;
+  ACTIVITY_DATE = input(ACTIVITY_DATE_TXT, ?? mmddyy10.);
+  format ACTIVITY_DATE mmddyy10.;
 run;
 
+%validate_no_errors(label=Read wellness_activity.csv)
 %ASSERT_ROWCOUNT(ds=BRONZE.wellness_activity_raw, min=1, max=500000, label=Wellness Activity Raw);
-%CHECK_NULLS(ds=BRONZE.wellness_activity_raw, var=EMPLOYEE_ID,   threshold_pct=0);
-%CHECK_NULLS(ds=BRONZE.wellness_activity_raw, var=POINTS_EARNED, threshold_pct=5);
 
-/* --- POINTS_EARNED must be numeric and in [0, 100] per event ----------- */
-proc sql noprint;
-  select count(*) as bad_pts
-  into   :_bad_pts trimmed
-  from   BRONZE.wellness_activity_raw
-  where  missing(POINTS_EARNED) or POINTS_EARNED < 0 or POINTS_EARNED > 100;
-quit;
-
-%if %eval(&_bad_pts. > 0) %then %do;
-  %AUDIT_LOG(step=BRONZE_VALIDATE_PTS, status=WARN, records=&_bad_pts.,
-             msg=%str(&_bad_pts. wellness records have POINTS_EARNED outside [0, 100]));
-%end;
+%validate_none(ds=BRONZE.wellness_activity_raw, label=Wellness rows without an EMPLOYEE_ID,
+  where=missing(EMPLOYEE_ID))
+/* Silver leaves unverified rows out, so a bad date there only warns. */
+%validate_none(ds=BRONZE.wellness_activity_raw, label=Verified wellness rows with an unreadable date,
+  where=upcase(VERIFIED_FLAG) = 'Y' and missing(ACTIVITY_DATE))
+%validate_none(ds=BRONZE.wellness_activity_raw, label=Unverified wellness rows with an unreadable date,
+  where=upcase(VERIFIED_FLAG) ne 'Y' and missing(ACTIVITY_DATE), mode=WARN)
+/* Silver counts missing points as 0 and holds the rest to 0 to 100. */
+%validate_none(ds=BRONZE.wellness_activity_raw, label=Wellness rows with POINTS_EARNED not in 0 to 100,
+  where=missing(POINTS_EARNED) or POINTS_EARNED < 0 or POINTS_EARNED > 100, mode=WARN)
 
 /* ============================================================
    1.4  PIPELINE LANDING-ZONE SUMMARY
@@ -206,5 +183,6 @@ run;
 
 title;
 
+%validate_no_errors(label=Bronze stage)
 %AUDIT_LOG(step=BRONZE_STAGE_COMPLETE, status=SUCCESS,
            msg=%str(All 3 feeds landed to BRONZE libref — see BRONZE.ingestion_summary));

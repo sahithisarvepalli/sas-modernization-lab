@@ -7,6 +7,7 @@ under [`../results/logs/tests/`](../results/logs/) as proof; CI then checks that
 | Test | What it checks |
 | --- | --- |
 | [`test_validate_ds.sas`](test_validate_ds.sas) | `%validate_ds` in [`src/macros/validation.sas`](../src/macros/validation.sas): table, view, missing dataset, bounds, bad `mode=` |
+| [`test_validation_checks.sas`](test_validation_checks.sas) | `%validate_none`, `%validate_key`, `%validate_header` and `%validate_no_errors`: bad hours, a rehired employee, moved CSV columns, an earlier SAS error |
 
 ## Writing a Test
 

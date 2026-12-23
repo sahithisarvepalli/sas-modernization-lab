@@ -1,17 +1,16 @@
 /******************************************************************************
  * PROGRAM  : clean_bronze_to_silver.sas
- * PURPOSE  : Silver Layer — Standardize casing, parse date strings,
- *            impute missing values, enrich via Hash Object lookups, and
- *            deduplicate all three healthcare payer feeds.
+ * PURPOSE  : Silver Layer — Standardize casing, enrich via Hash
+ *            Object lookups, drop exact duplicates, and stop on hours, keys
+ *            or plan dates that would make the ACA results wrong.
  *
  * KEY SAS TECHNIQUES DEMONSTRATED:
  *   • DECLARE HASH / defineKey / defineData / find()  — O(1) lookups
- *   • ARRAY processing with iterative DO loops        — bulk imputation
+ *   • ARRAY processing with iterative DO loops        — check 12 columns at once
  *   • PROPCASE / UPCASE / STRIP / COMPRESS            — string normalization
  *   • IF 0 THEN SET   — PDV population without reading data
- *   • VVALUE + INPUT  — read a date column whether it is text or numeric
- *   • PROC SORT NODUPRECS  — exact-duplicate elimination
- *   • BY-group LAST.variable  — keep latest record per key
+ *   • SELECT DISTINCT *  — exact-duplicate elimination
+ *   • Self-join on date ranges  — find overlapping enrollments
  *
  * INPUTS  : BRONZE.hr_payroll_raw, BRONZE.plan_enrollments_raw,
  *            BRONZE.wellness_activity_raw, work.dept_master, work.plan_master
@@ -34,7 +33,7 @@
    ============================================================ */
 data work.dept_master;
   infile datalines delimiter='|';
-  length DEPT_CODE $6  DEPT_NAME $60  DIVISION $40  COST_CENTER $8;
+  length DEPT_CODE $20 DEPT_NAME $60  DIVISION $40  COST_CENTER $8;
   input  DEPT_CODE $   DEPT_NAME $    DIVISION $     COST_CENTER $;
 datalines;
 MED001|Medical Underwriting|Health Operations|CC-4410
@@ -49,7 +48,7 @@ run;
 
 data work.plan_master;
   infile datalines delimiter='|';
-  length PLAN_CODE $8  PLAN_NAME $80  METAL_TIER $10  PREMIUM_CATEGORY $15;
+  length PLAN_CODE $20 PLAN_NAME $80  METAL_TIER $10  PREMIUM_CATEGORY $15;
   input  PLAN_CODE $   PLAN_NAME $    METAL_TIER $     PREMIUM_CATEGORY $;
 datalines;
 PPO_GOLD|Premier Gold PPO|Gold|High
@@ -61,18 +60,11 @@ EPO_PLAT|Executive Platinum EPO|Platinum|Premium
 run;
 
 /* ============================================================
-   2.1  SORT BRONZE PAYROLL FOR BY-GROUP DEDUPLICATION
-   ============================================================ */
-proc sort data=BRONZE.hr_payroll_raw out=work.payroll_sorted;
-  by EMPLOYEE_ID HIRE_DATE;
-run;
-
-/* ============================================================
-   2.2  CLEAN HR PAYROLL  →  SILVER.hr_payroll_clean
+   2.1  CLEAN HR PAYROLL  →  SILVER.hr_payroll_clean
    ============================================================ */
 %AUDIT_LOG(step=SILVER_CLEAN_PAYROLL, status=START, msg=Cleaning hr_payroll_raw);
 
-data SILVER.hr_payroll_clean (drop=_i _dept_rc);
+data work.payroll_clean (drop=_i _dept_rc HIRE_DATE HIRE_DATE_TXT);
 
   /* --- Hash Object setup (must be inside IF _N_=1 block) --------------- */
   /* "IF 0 THEN SET" puts all dept_master variables into the PDV so SAS    */
@@ -87,12 +79,13 @@ data SILVER.hr_payroll_clean (drop=_i _dept_rc);
     call missing(DEPT_NAME, DIVISION, COST_CENTER);
   end;
 
-  set work.payroll_sorted;
-  by EMPLOYEE_ID HIRE_DATE;
+  set BRONZE.hr_payroll_raw;
 
   /* -------------------------------------------------------------------- */
   /* String standardization                                                */
   /* -------------------------------------------------------------------- */
+  /* The same ID must look the same in all three feeds, or the joins miss it. */
+  EMPLOYEE_ID = strip(upcase(EMPLOYEE_ID));
   LAST_NAME  = propcase(strip(LAST_NAME));
   FIRST_NAME = propcase(strip(FIRST_NAME));
   DEPT_CODE  = strip(upcase(DEPT_CODE));
@@ -100,30 +93,21 @@ data SILVER.hr_payroll_clean (drop=_i _dept_rc);
   JOB_CLASS  = strip(upcase(JOB_CLASS));
   EMP_STATUS = strip(upcase(EMP_STATUS));
 
-  /* -------------------------------------------------------------------- */
-  /* Date conversion: MM/DD/YYYY → SAS date value                          */
-  /* REMEMBER: PROC IMPORT reads MM/DD/YYYY as a numeric SAS date, so      */
-  /* STRIP(HIRE_DATE) gives digits like 21564. VVALUE returns the text as  */
-  /* displayed, for a numeric or a character column.                       */
-  /* -------------------------------------------------------------------- */
   format HIRE_DATE_SAS date9.;
-  HIRE_DATE_SAS = input(vvalue(HIRE_DATE), mmddyy10.);
-
-  if missing(HIRE_DATE_SAS) then
-    put "WARN: Unparseable HIRE_DATE='" HIRE_DATE "' for EMPLOYEE_ID=" EMPLOYEE_ID;
+  HIRE_DATE_SAS = HIRE_DATE;
 
   /* -------------------------------------------------------------------- */
-  /* ARRAY loop: validate and impute monthly hours                         */
-  /* - Missing hours are imputed to 0 (employee was not scheduled)        */
-  /* - Negative hours are clamped to 0 (data entry error)                 */
-  /* - Hours > 744 (max hours in any month) are clamped to 744            */
+  /* ARRAY loop: count months with no usable hours. No month has more than  */
+  /* 744 hours (31 days x 24). The value is never filled in or cut: a 0 in */
+  /* place of a missing month could make a full-time employee part-time.   */
   /* -------------------------------------------------------------------- */
   array hrs{12} HOURS_JAN HOURS_FEB HOURS_MAR HOURS_APR HOURS_MAY HOURS_JUN
                 HOURS_JUL HOURS_AUG HOURS_SEP HOURS_OCT HOURS_NOV HOURS_DEC;
 
+  BAD_HOURS_MONTHS = 0;
   do _i = 1 to 12;
-    if  missing(hrs{_i}) then hrs{_i} = 0;
-    else                       hrs{_i} = max(0, min(744, hrs{_i}));
+    /* Missing sorts below every number, so it is caught by "< 0" too. */
+    if hrs{_i} < 0 or hrs{_i} > 744 then BAD_HOURS_MONTHS + 1;
   end;
 
   /* -------------------------------------------------------------------- */
@@ -141,31 +125,36 @@ data SILVER.hr_payroll_clean (drop=_i _dept_rc);
     DEPT_NAME   = 'UNKNOWN DEPARTMENT';
     DIVISION    = 'UNKNOWN';
     COST_CENTER = 'UNK';
-    put "WARN: DEPT_CODE='" DEPT_CODE "' not found in dept_master for EMP=" EMPLOYEE_ID;
   end;
 
-  /* -------------------------------------------------------------------- */
-  /* BY-group deduplication: keep the LAST record per EMPLOYEE_ID +        */
-  /* HIRE_DATE combination (last-record-wins strategy)                    */
-  /* -------------------------------------------------------------------- */
-  if last.HIRE_DATE;
-
-  drop HIRE_DATE;  /* Replaced by the SAS-date HIRE_DATE_SAS */
 run;
 
+%validate_none(ds=work.payroll_clean, where=BAD_HOURS_MONTHS > 0,
+  label=Payroll rows with hours missing or not in 0 to 744)
+
+/* REMEMBER: DISTINCT * drops rows that are the same in every column, wherever they
+   are. PROC SORT NODUPRECS compares neighbours only. Two different rows for one
+   employee are not a duplicate to drop: %validate_key stops the run. */
+proc sql;
+  create table SILVER.hr_payroll_clean (drop=BAD_HOURS_MONTHS) as
+  select distinct * from work.payroll_clean order by EMPLOYEE_ID;
+quit;
+
 %ASSERT_ROWCOUNT(ds=SILVER.hr_payroll_clean, min=1, label=Silver Payroll Clean);
-%CHECK_NULLS(ds=SILVER.hr_payroll_clean, var=HIRE_DATE_SAS, threshold_pct=2);
+%validate_key(ds=SILVER.hr_payroll_clean, key=EMPLOYEE_ID, label=Silver Payroll Clean)
+%validate_none(ds=SILVER.hr_payroll_clean, where=DIVISION = 'UNKNOWN', mode=WARN,
+  label=Employees whose DEPT_CODE is not in dept_master)
 
 proc contents data=SILVER.hr_payroll_clean varnum;
   title "SILVER.hr_payroll_clean — Variable Inventory";
 run;
 
 /* ============================================================
-   2.3  CLEAN PLAN ENROLLMENTS  →  SILVER.plan_enrollments_clean
+   2.2  CLEAN PLAN ENROLLMENTS  →  SILVER.plan_enrollments_clean
    ============================================================ */
 %AUDIT_LOG(step=SILVER_CLEAN_ENROLLMENT, status=START, msg=Cleaning plan_enrollments_raw);
 
-data SILVER.plan_enrollments_clean (drop=_plan_rc);
+data work.enrollments_clean (drop=_plan_rc);
 
   if 0 then set work.plan_master;
 
@@ -185,13 +174,10 @@ data SILVER.plan_enrollments_clean (drop=_plan_rc);
   COVERAGE_TIER    = strip(upcase(COVERAGE_TIER));
   SUBSIDY_ELIGIBLE = strip(upcase(SUBSIDY_ELIGIBLE));
 
-  /* --- Date parsing ---------------------------------------------------- */
+  /* --- Dates: a missing TERMINATION_DT means still enrolled ------------- */
   format ENROLLMENT_DT_SAS TERMINATION_DT_SAS date9.;
-  ENROLLMENT_DT_SAS  = input(vvalue(ENROLLMENT_DT), mmddyy10.);
-
-  if not missing(TERMINATION_DT)
-    then TERMINATION_DT_SAS = input(vvalue(TERMINATION_DT), mmddyy10.);
-  else      TERMINATION_DT_SAS = .;  /* NULL = still-active enrollment */
+  ENROLLMENT_DT_SAS  = ENROLLMENT_DT;
+  TERMINATION_DT_SAS = TERMINATION_DT;
 
   /* --- Derived: is this enrollment currently active? ------------------- */
   length COVERAGE_ACTIVE_FLAG $1;
@@ -206,21 +192,36 @@ data SILVER.plan_enrollments_clean (drop=_plan_rc);
     PLAN_NAME        = 'UNKNOWN PLAN';
     METAL_TIER       = 'UNK';
     PREMIUM_CATEGORY = 'UNK';
-    put "WARN: PLAN_CODE='" PLAN_CODE "' not found in plan_master";
   end;
 
-  drop ENROLLMENT_DT TERMINATION_DT;
+  drop ENROLLMENT_DT TERMINATION_DT ENROLLMENT_DT_TXT TERMINATION_DT_TXT;
 run;
 
-/* Remove exact duplicate enrollment rows */
-proc sort data=SILVER.plan_enrollments_clean noduprecs;
-  by EMPLOYEE_ID PLAN_CODE ENROLLMENT_DT_SAS;
-run;
+proc sql;
+  create table SILVER.plan_enrollments_clean as
+  select distinct * from work.enrollments_clean
+  order by EMPLOYEE_ID, ENROLLMENT_DT_SAS;
+
+  /* An employee can change plans, but cannot be in two at once. */
+  create table work.overlapping_plans as
+  select distinct a.EMPLOYEE_ID
+  from SILVER.plan_enrollments_clean a
+  inner join SILVER.plan_enrollments_clean b
+    on  a.EMPLOYEE_ID = b.EMPLOYEE_ID
+    and a.ENROLLMENT_DT_SAS < b.ENROLLMENT_DT_SAS
+    and coalesce(a.TERMINATION_DT_SAS, '31DEC9999'd) >= b.ENROLLMENT_DT_SAS;
+quit;
 
 %ASSERT_ROWCOUNT(ds=SILVER.plan_enrollments_clean, min=1, label=Silver Enrollments Clean);
+%validate_key(ds=SILVER.plan_enrollments_clean, key=EMPLOYEE_ID ENROLLMENT_DT_SAS,
+  label=Silver Enrollments Clean)
+%validate_none(ds=work.overlapping_plans, where=not missing(EMPLOYEE_ID),
+  label=Employees in two plans at once)
+%validate_none(ds=SILVER.plan_enrollments_clean, where=METAL_TIER = 'UNK', mode=WARN,
+  label=Enrollments whose PLAN_CODE is not in plan_master)
 
 /* ============================================================
-   2.4  CLEAN WELLNESS ACTIVITY  →  SILVER.wellness_activity_clean
+   2.3  CLEAN WELLNESS ACTIVITY  →  SILVER.wellness_activity_clean
    ============================================================ */
 %AUDIT_LOG(step=SILVER_CLEAN_WELLNESS, status=START, msg=Cleaning wellness_activity_raw);
 
@@ -235,12 +236,8 @@ data SILVER.wellness_activity_clean;
   ACTIVITY_TYPE = strip(upcase(ACTIVITY_TYPE));
   VENDOR_CODE   = strip(upcase(VENDOR_CODE));
 
-  /* --- Date parsing ---------------------------------------------------- */
   format ACTIVITY_DATE_SAS date9.;
-  ACTIVITY_DATE_SAS = input(vvalue(ACTIVITY_DATE), mmddyy10.);
-
-  if missing(ACTIVITY_DATE_SAS) then
-    put "WARN: Bad ACTIVITY_DATE='" ACTIVITY_DATE "' for EMPLOYEE_ID=" EMPLOYEE_ID;
+  ACTIVITY_DATE_SAS = ACTIVITY_DATE;
 
   /* --- Cap points per event to business maximum (100 pts) ------------- */
   POINTS_EARNED = max(0, min(100, coalesce(POINTS_EARNED, 0)));
@@ -248,13 +245,13 @@ data SILVER.wellness_activity_clean;
   /* --- Restrict to the ACA reporting year ----------------------------- */
   if year(ACTIVITY_DATE_SAS) = &G_ACA_REPORTING_YR.;
 
-  drop ACTIVITY_DATE VERIFIED_FLAG;
+  drop ACTIVITY_DATE ACTIVITY_DATE_TXT VERIFIED_FLAG;
 run;
 
 %ASSERT_ROWCOUNT(ds=SILVER.wellness_activity_clean, min=1, label=Silver Wellness Clean);
 
 /* ============================================================
-   2.5  CROSS-DATASET REFERENTIAL INTEGRITY CHECK
+   2.4  CROSS-DATASET REFERENTIAL INTEGRITY CHECK
         Ensure every employee in plan enrollment and wellness
         records exists in the payroll master.
    ============================================================ */
@@ -272,23 +269,9 @@ proc sql;
   where  w.EMPLOYEE_ID not in (select EMPLOYEE_ID from SILVER.hr_payroll_clean);
 quit;
 
-%let _orphan_n = 0;
-proc sql noprint;
-  select count(*) into :_orphan_n trimmed from work.orphan_enrollments;
-quit;
+%validate_none(ds=work.orphan_enrollments, where=not missing(SOURCE),
+  label=Enrollment or wellness rows whose employee is not in payroll)
 
-%if %eval(&_orphan_n. > 0) %then %do;
-  %AUDIT_LOG(step=SILVER_REF_INTEGRITY, status=WARN, records=&_orphan_n.,
-             msg=%str(&_orphan_n. enrollment/wellness records reference unknown EMPLOYEE_IDs));
-  proc print data=work.orphan_enrollments noobs;
-    title "Referential Integrity Violations — Unknown Employee IDs";
-  run;
-  title;
-%end;
-%else %do;
-  %AUDIT_LOG(step=SILVER_REF_INTEGRITY, status=SUCCESS,
-             msg=All enrollment and wellness records reference known EMPLOYEE_IDs);
-%end;
-
+%validate_no_errors(label=Silver stage)
 %AUDIT_LOG(step=SILVER_STAGE_COMPLETE, status=SUCCESS,
            msg=%str(All 3 Silver datasets created and validated));

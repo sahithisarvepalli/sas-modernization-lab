@@ -58,8 +58,8 @@ Raw CSVs become Bronze, Silver and Gold datasets and then Excel and PDF reports.
 | `pipeline_config.sas` macros: `%AUDIT_LOG`, `%ASSERT_ROWCOUNT`, `%CHECK_NULLS`, `%PROFILE_DATASET` | Built ([production readiness notes](study/production_notes/production_readiness.md)) |
 | `src/macros/` logging and validation helpers | Built (`%validate_ds`, [Build 3](study/exercises/build_3_validation_macro.md)) |
 | Modules A, B, C | Stubs ([Build 4 to 6](docs/ROADMAP.md)) |
-| SAS tests | [`tests/test_validate_ds.sas`](tests/test_validate_ds.sas) |
-| Saved SAS OnDemand logs | Pipeline and `test_validate_ds` saved and checked in CI; none yet for the study examples |
+| SAS tests | [`tests/`](tests/README.md): the data checks in `src/macros/validation.sas` |
+| Saved SAS OnDemand logs | Pipeline and SAS tests saved and checked in CI; none yet for the study examples |
 | SASPy and Viya REST helpers | Built, not tested against a live SAS server |
 | `make sas-run`: SASPy runs programs in SAS OnDemand and saves their logs | Built and used for the saved logs |
 | Execution notebook | Planned, not in the repo yet |

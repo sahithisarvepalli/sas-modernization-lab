@@ -34,8 +34,8 @@ useful. Create a new variable to carry a value forward.
 
 - [`src/pipeline/clean_bronze_to_silver.sas`](../../src/pipeline/clean_bronze_to_silver.sas), payroll step:
   `if 0 then set work.dept_master;` before the hash, and `_N_ = 1` to load the hash once.
-- Same step: the `put "WARN: ..."` lines. SAS colours only `WARNING:` in the log; `WARN:` is
-  plain text. Ask yourself whether that matters for a log scanner.
+- Same step: `BAD_HOURS_MONTHS + 1` retains its value from row to row. Ask yourself what the count
+  would be without the line that sets it to 0.
 
 ## Check Yourself
 

@@ -28,6 +28,7 @@ REQUIRED_PATHS = [
     Path("src/pipeline/publish_ods_reports.sas"),
     Path("src/pipeline/run_pipeline.sas"),
     Path("tests/test_validate_ds.sas"),
+    Path("tests/test_validation_checks.sas"),
     Path("results/logs"),
     Path("results/reports"),
     Path("ondemand/get_repo.sas"),

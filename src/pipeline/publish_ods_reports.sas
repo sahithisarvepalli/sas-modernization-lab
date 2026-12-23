@@ -347,6 +347,8 @@ title;
 footnote;
 options date number;
 
+%validate_no_errors(label=Report stage)
+
 %AUDIT_LOG(step=REPORT_ODS_PDF, status=SUCCESS,
            msg=%str(PDF report written to &PDF_FILE.));
 

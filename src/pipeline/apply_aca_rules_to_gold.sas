@@ -313,6 +313,7 @@ data GOLD.aca_1095c_determination;
 run;
 
 %ASSERT_ROWCOUNT(ds=GOLD.aca_1095c_determination, min=1, label=ACA 1095-C Gold);
+%validate_key(ds=GOLD.aca_1095c_determination, key=EMPLOYEE_ID, label=ACA 1095-C Gold)
 
 /* ============================================================
    3.5  WELLNESS INCENTIVE AGGREGATION
@@ -402,5 +403,6 @@ proc sql;
   from GOLD.aca_1095c_determination;
 quit;
 
+%validate_no_errors(label=Gold stage)
 %AUDIT_LOG(step=GOLD_STAGE_COMPLETE, status=SUCCESS,
            msg=%str(All 4 Gold datasets created: org_monthly_fte, emp_aca_status, aca_1095c_determination, wellness_incentive_summary));
