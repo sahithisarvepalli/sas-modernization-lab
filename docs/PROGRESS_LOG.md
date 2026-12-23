@@ -5,6 +5,7 @@ or fixes something real. Entries describe this repo only.
 
 | Date | Change | What it shows | Lesson |
 | --- | --- | --- | --- |
+| 2026-12 | 1095-C codes per employee and month, from what was offered; employer size from the yearly average; new made-up `plan_offers.csv` | Rules in macros, with a SAS test whose answers were worked out by hand first | One code per year hid that a person who left in August was full-time and covered until then. Dates compared with `today()` made old results change |
 | 2026-12 | Bad data now stops the pipeline: fixed CSV column types, unique-key, overlap and hours checks, real `WARNING:` lines, one run ID per run | Five check macros with a SAS test for each kind of bad data | A check that only prints `WARN:` is read by nobody. Replacing a missing value with 0 hides the problem and can change the result |
 | 2026-12 | Study examples e01, e05, e19, e25, e36 and e37 fixed after their first run in SAS OnDemand | Each failure traced to one cause and marked `REMEMBER` in its example | Code that has only been read is not tested. Five were mistakes in the code; e19 expected the wrong result from `PROC FREQ` |
 | 2026-12 | Employee plus spouse now gets 1095-C code `1D`, not `1C` | Offer codes match the IRS instructions | `1C` is employee plus dependents. Tests cannot catch a rule that was misread, so check it against the official source |

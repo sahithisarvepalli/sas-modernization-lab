@@ -16,6 +16,7 @@ REQUIRED_PATHS = [
     Path("docs/ROADMAP.md"),
     Path("docs/BRANCHING_STRATEGY.md"),
     # SAS source, tests and results; Python is CI tooling in ci/ only
+    Path("src/macros/aca_rules.sas"),
     Path("src/macros/logging.sas"),
     Path("src/macros/validation.sas"),
     Path("src/modules/module_a_advanced_core"),
@@ -27,6 +28,7 @@ REQUIRED_PATHS = [
     Path("src/pipeline/apply_aca_rules_to_gold.sas"),
     Path("src/pipeline/publish_ods_reports.sas"),
     Path("src/pipeline/run_pipeline.sas"),
+    Path("tests/test_aca_rules.sas"),
     Path("tests/test_validate_ds.sas"),
     Path("tests/test_validation_checks.sas"),
     Path("results/logs"),

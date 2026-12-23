@@ -91,16 +91,20 @@ its full-time employees or may have to pay a penalty. Four ideas are enough to f
 
 **Full-time equivalent (FTE)** turns part-time hours into full-time people. Add the part-time hours in a
 month and divide by 120. Three people with 90, 80 and 100 hours are 270 ÷ 120 = 2.25 FTE.
+One person counts for at most 120 hours.
 
-**Large employer** means an average of 50 or more full-time employees and equivalents. The official name is
-*applicable large employer* (ALE).
+**Large employer** means an average of 50 or more full-time employees and equivalents over a year. The
+official name is *applicable large employer* (ALE).
 
-**Form 1095-C** is the yearly form about each full-time employee. Two lines hold short codes:
+**Form 1095-C** is the yearly form about each full-time employee. Two lines hold short codes for
+each month:
 
-| Line | Question | Codes this project gives |
+| Line | Question | Codes the sample employees get |
 | --- | --- | --- |
-| 14 | What insurance was offered? | `1E` family, `1D` spouse, `1B` employee only, `1A` qualifying offer, `1H` none |
-| 16 | Why might no penalty apply? | `2C` enrolled, `2B` not full-time, `2A` not employed, `2F` affordable by a pay-based test |
+| 14 | What insurance was offered? | `1E` family, `1A` family at a low price, `1B` employee only, `1H` none |
+| 16 | Why might no penalty apply? | `2C` enrolled, `2A` not employed |
+
+[ACA_RULES.md](ACA_RULES.md) lists the other codes.
 
 The project also gives out **wellness points**, for example for a health check. More points mean a higher
 level, from Bronze to Platinum. The points and levels are made up.
@@ -110,12 +114,13 @@ differences from the real ones.
 
 ## 4. The Data
 
-Three small files in [`data/raw/`](../data/raw/). All people in them are made up.
+Four small files in [`data/raw/`](../data/raw/). All people in them are made up.
 
 | File | Rows | One row is |
 | --- | ---: | --- |
 | `hr_payroll.csv` | 20 | One employee, with hours for each month of 2024 |
 | `plan_enrollments.csv` | 20 | One employee's insurance plan |
+| `plan_offers.csv` | 20 | The insurance the employer offered one employee, and its price |
 | `wellness_activity.csv` | 104 | One activity that earned points |
 
 `EMPLOYEE_ID` links them.
@@ -126,6 +131,7 @@ Three small files in [`data/raw/`](../data/raw/). All people in them are made up
 | --- | --- | --- | --- |
 | January hours | 168 | 90 | 168 |
 | Status | Active | Active | Terminated, no hours from September |
+| Offered | Family | Employee only | Family, until 31 August |
 | Plan | Gold, family | Bronze, employee only | Gold, family, ended 30 September |
 
 The tables are built in three layers, named like medals. Each layer is more useful than the one before:
@@ -144,7 +150,7 @@ If a number in Gold looks wrong, you can look back through the layers to see whe
 [`ingest_raw_to_bronze.sas`](../src/pipeline/ingest_raw_to_bronze.sas) reads the files and changes no value. It
 then checks the columns, the number of rows, the employee IDs, the dates and the amounts. A bad value stops the run.
 
-The saved log shows 20, 20 and 104 rows, the same as the files.
+The saved log shows 20, 20, 20 and 104 rows, the same as the files.
 
 ### Step 2: Silver
 
@@ -158,7 +164,7 @@ The saved log shows 20, 20 and 104 rows, the same as the files.
   each code at once, like using the index of a book.
 - Wellness activities that nobody verified are removed.
 
-The log shows 20, 20 and **103** rows. One activity was not verified. When a count changes, you should
+The log shows 20, 20, 20 and **103** rows. One activity was not verified. When a count changes, you should
 always be able to say why.
 
 ### Step 3: Gold
@@ -166,7 +172,7 @@ always be able to say why.
 [`apply_aca_rules_to_gold.sas`](../src/pipeline/apply_aca_rules_to_gold.sas) applies the rules.
 
 **First, it turns the hours on their side.** The file has 12 month columns. Adding up per month is easier
-with one row per month, so `PROC TRANSPOSE` turns 20 rows with 12 columns into 240 rows:
+with one row per month, so a loop writes 12 rows for each employee, 240 in all:
 
 ```text
 EMPLOYEE_ID  HOURS_JAN  HOURS_FEB        EMPLOYEE_ID  MONTH_NUM  HOURS_WORKED
@@ -184,20 +190,23 @@ EM0000005           90         80        EM0000001            2           152
 | Fewer hours: 90 + 80 + 100 = 270, ÷ 120 | 3 | 2.25 |
 | **Total** | **20** | **19.25** |
 
-19.25 is below 50, so this made-up company is not a large employer. Under the real law it would owe no
-penalty.
+The average of the 12 months is 18.80. That is below 50, so this made-up company is not a large employer and
+owes no penalty.
 
-**Then it gives each employee their codes.** The program goes down a list of cases and takes the first one
-that fits:
+**Then it gives each employee two codes for each month.** For each line, the program goes down a list of
+cases and takes the first one that fits:
 
-| Employee | Why | Line 14 | Line 16 |
-| --- | --- | --- | --- |
-| `EM0000001` | Full-time, enrolled with family | `1E` | `2C` |
-| `EM0000005` | Never reaches 130 hours | `1H` | `2B` |
-| `EM0000012` | Terminated. This case is tested first, so earlier hours and plan do not matter | `1H` | `2A` |
+| Employee | Months | Why | Line 14 | Line 16 |
+| --- | --- | --- | --- | --- |
+| `EM0000001` | All 12 | Offered family coverage, and enrolled | `1E` | `2C` |
+| `EM0000005` | All 12 | Part-time, but offered employee-only coverage, and enrolled | `1B` | `2C` |
+| `EM0000012` | January to August | Offered family coverage, and enrolled | `1E` | `2C` |
+| `EM0000012` | September to December | No longer employed | `1H` | `2A` |
 
-The order matters. A full-time employee with a family plan at Bronze level fits both `1E` and `1A`, and gets
-`1E` because it comes first.
+The order matters. Family coverage at a low price fits both `1A` and `1E`. `1A` says more, so the program tests
+it first. `EM0000006` gets `1A`.
+
+The yearly table has one row per employee. It says `VARIES` when the code changes, as for `EM0000012`.
 
 **Last, it adds up the wellness points.** `EM0000001` has 50 + 5 + 5 + 25 + 25 + 20 = 130. Silver starts at
 150, so the level is Bronze.
@@ -312,13 +321,9 @@ make lint test validate
 ## 11. What It Does Not Do
 
 - **It is not for real tax forms.** The rules are simplified:
-  - `1C`, employee plus children, is not in the code, because nobody in the files has that coverage. The
-    [IRS instructions](https://www.irs.gov/instructions/i109495c) list every code.
-  - The codes come from the plan that a person *chose*. The real form asks what was *offered*.
-  - Each person gets one code for the year. The real form can have one for each month.
-  - `1A` is in the code, but none of the 20 employees gets it, because the cases above it match first.
-- **It uses today's date in places**, for example to decide whether a plan is still active. The same files
-  could give another result later.
+  - Employer size should come from the year before. The files have only 2024, so the project uses that.
+  - Payroll has no leaving date. The project takes the last month with hours.
+  - Some codes are left out. [ACA_RULES.md](ACA_RULES.md#limits) lists them.
 - **Modules A, B and C are empty frames** for future exercises.
 - **The study examples have no saved logs yet**, so GitHub has not seen proof that they run.
 
@@ -326,7 +331,7 @@ make lint test validate
 
 1. Four part-time employees work 60 hours each in a month. How many FTE is that?
 2. Why does Silver have 103 wellness rows and Bronze 104?
-3. An employee works 129 hours every month. Which code goes on line 14?
+3. An employee works 129 hours every month. How many FTE is that per month?
 4. Why keep Bronze, when Silver is cleaner?
 5. You change the limit of 130 hours and push. The check turns red. Why?
 
@@ -334,6 +339,6 @@ Answers:
 
 1. 240 ÷ 120 = 2.
 2. One activity was not verified, and Silver leaves it out.
-3. `1H`. They never reach 130 hours, so the project does not count them as full-time.
+3. 1. They are not full-time, and one person counts for at most 120 hours: 120 ÷ 120.
 4. To see what arrived. Without it, you could not tell a cleaning mistake from bad source data.
 5. The saved log belongs to the old code. Run `make sas-run`.

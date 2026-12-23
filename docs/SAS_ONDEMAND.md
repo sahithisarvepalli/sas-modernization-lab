@@ -266,9 +266,9 @@ What "expected outputs" means for each kind of program:
 | --- | --- |
 | Study example | `NOTE: [EX_ASSERT_ROWS] PASS ...`, `[EX_COMPARE_OK] PASS` and `[EX_ASSERT_EQ] PASS` lines; the log matches the header's `EXPECTED LOG:` line |
 | `tests/test_*.sas` | One `NOTE: [test_<name>] PASS <case>` line per case; no `FAIL` |
-| `ingest_raw_to_bronze.sas` | `BRONZE.hr_payroll_raw` (20 rows in the CSV), `BRONZE.plan_enrollments_raw` (20), `BRONZE.wellness_activity_raw` (104), `BRONZE.ingestion_summary` |
-| `clean_bronze_to_silver.sas` | `SILVER.hr_payroll_clean`, `SILVER.plan_enrollments_clean`, `SILVER.wellness_activity_clean` |
-| `apply_aca_rules_to_gold.sas` | `GOLD.org_monthly_fte`, `GOLD.emp_aca_status`, `GOLD.aca_1095c_determination`, `GOLD.wellness_incentive_summary` |
+| `ingest_raw_to_bronze.sas` | `BRONZE.hr_payroll_raw` (20 rows in the CSV), `BRONZE.plan_enrollments_raw` (20), `BRONZE.plan_offers_raw` (20), `BRONZE.wellness_activity_raw` (104), `BRONZE.ingestion_summary` |
+| `clean_bronze_to_silver.sas` | `SILVER.hr_payroll_clean`, `SILVER.plan_enrollments_clean`, `SILVER.plan_offers_clean`, `SILVER.wellness_activity_clean` |
+| `apply_aca_rules_to_gold.sas` | `GOLD.aca_1095c_monthly` (240 rows), `GOLD.org_monthly_fte` (12), `GOLD.ale_determination` (1), `GOLD.emp_aca_status`, `GOLD.aca_1095c_determination`, `GOLD.wellness_incentive_summary` |
 | `publish_ods_reports.sas` | `results/reports/ACA_Compliance_Report_<YEAR>.xlsx` and `ACA_Regulatory_Report_<YEAR>.pdf` open and show data; the log ends with `NOTE: *** PIPELINE COMPLETE ...` |
 
 The pipeline's own checks write a `NOTE:`, `WARNING:` or `ERROR:` line, and an `ERROR:` stops

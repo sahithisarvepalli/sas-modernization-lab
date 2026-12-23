@@ -1,32 +1,29 @@
 /******************************************************************************
  * PROGRAM  : apply_aca_rules_to_gold.sas
- * PURPOSE  : Gold Layer — Apply federal ACA Employer Mandate rules to
- *            determine full-time employee status, 1095-C offer codes,
- *            and wellness incentive program tiers.
+ * PURPOSE  : Gold Layer — Apply the ACA Employer Mandate rules: full-time
+ *            status, Form 1095-C codes per month, employer size and penalty
+ *            exposure; and the wellness incentive tiers.
+ *
+ * The ACA rules themselves are in src/macros/aca_rules.sas, tested by
+ * tests/test_aca_rules.sas. docs/ACA_RULES.md explains them.
  *
  * KEY SAS TECHNIQUES DEMONSTRATED:
- *   • INTCK()  — count intervals between two SAS dates (months of employment)
+ *   • INTCK()  — count complete years between two SAS dates
  *   • INTNX()  — shift a date by N intervals (next anniversary date)
- *   • PROC TRANSPOSE  — reshape wide monthly-hours to long format
- *   • PROC SQL CASE/WHEN  — multi-branch conditional aggregation
+ *   • MERGE with BY  — add yearly results to the employee record
+ *   • PROC FORMAT  — code descriptions in one place
  *   • SELECT/WHEN  — SAS data step branching (equivalent to switch)
- *   • IFC() / CALCULATED — inline derived columns in PROC SQL
  *
  * FEDERAL REFERENCES:
  *   • IRC §4980H — Employer Shared Responsibility (Play-or-Pay)
- *   • IRS Publication 5196 — ACA for Employers
  *   • IRS Instructions for Forms 1094-C and 1095-C
- *     https://www.irs.gov/pub/irs-pdf/i109495c.pdf
- *
- * ACA KEY THRESHOLDS (2024):
- *   Full-Time Employee:  ≥ 130 hours/month (average 30 hrs/week × 4.333)
- *   Applicable Large Employer (ALE):  ≥ 50 FTE equivalents on average
- *   Wellness Incentive Cap:  30% of total annual premium (50% for tobacco)
+ *     https://www.irs.gov/instructions/i109495c
  *
  * INPUTS  : SILVER.hr_payroll_clean, SILVER.plan_enrollments_clean,
- *            SILVER.wellness_activity_clean
- * OUTPUTS : GOLD.org_monthly_fte, GOLD.emp_aca_status,
- *            GOLD.aca_1095c_determination, GOLD.wellness_incentive_summary
+ *            SILVER.plan_offers_clean, SILVER.wellness_activity_clean
+ * OUTPUTS : GOLD.aca_1095c_monthly, GOLD.org_monthly_fte, GOLD.ale_determination,
+ *            GOLD.emp_aca_status, GOLD.aca_1095c_determination,
+ *            GOLD.wellness_incentive_summary
  * LAYER   : Gold (domain business logic)
  * DEPENDS : clean_bronze_to_silver.sas must have run first.
  ******************************************************************************/
@@ -38,279 +35,105 @@
            msg=%str(Gold ACA business logic pipeline started));
 
 /* ============================================================
-   3.1  TRANSPOSE MONTHLY HOURS: Wide → Long
-        PROC TRANSPOSE reshapes the 12 HOURS_XXX columns into a
-        single (EMPLOYEE_ID, MONTH_NUM, HOURS_WORKED) structure
-        so we can compute FTE per employee per month with PROC SQL.
+   3.1  FORM 1095-C CODES PER EMPLOYEE AND MONTH
    ============================================================ */
-%AUDIT_LOG(step=GOLD_TRANSPOSE_HOURS, status=START,
-           msg=Transposing monthly hours to long format for FTE analysis);
+%aca_monthly(payroll=SILVER.hr_payroll_clean, offers=SILVER.plan_offers_clean,
+             enrollments=SILVER.plan_enrollments_clean, out=GOLD.aca_1095c_monthly,
+             year=&G_ACA_REPORTING_YR., ft_hours=&G_FTE_THRESHOLD_HRS.,
+             fpl_max=&G_FPL_COST_MAX., pay_pct=&G_AFFORDABLE_PCT.)
 
-proc transpose
-  data   = SILVER.hr_payroll_clean
-  out    = work.hours_long
-  name   = MONTH_VAR;    /* MONTH_VAR will hold the original column name */
-  var    HOURS_JAN HOURS_FEB HOURS_MAR HOURS_APR HOURS_MAY HOURS_JUN
-         HOURS_JUL HOURS_AUG HOURS_SEP HOURS_OCT HOURS_NOV HOURS_DEC;
-  by     EMPLOYEE_ID;
-run;
-
-data work.hours_long (rename=(COL1=HOURS_WORKED) drop=MONTH_VAR);
-  set work.hours_long;
-
-  /* Extract 3-char month abbreviation from variable name:
-     "HOURS_JAN" → position 7, length 3 → "JAN"              */
-  length MONTH_ABBR $3;
-  MONTH_ABBR = substr(MONTH_VAR, 7, 3);
-
-  /* WHICHC returns the 1-based position of the first match  */
-  MONTH_NUM = whichc(MONTH_ABBR,
-                'JAN','FEB','MAR','APR','MAY','JUN',
-                'JUL','AUG','SEP','OCT','NOV','DEC');
-run;
+%validate_key(ds=GOLD.aca_1095c_monthly, key=EMPLOYEE_ID MONTH_NUM, label=ACA 1095-C Monthly Gold)
+/* The feeds contradict each other in these cases, so no code would be right. */
+%validate_none(ds=GOLD.aca_1095c_monthly, label=Months with hours before the hire date,
+  where=not EMPLOYED and HOURS_WORKED > 0)
+%validate_none(ds=GOLD.aca_1095c_monthly, label=Months enrolled without an offer,
+  where=EMPLOYED and ENROLLED and not OFFERED)
+%validate_none(ds=GOLD.aca_1095c_monthly, label=Months without a line 14 code,
+  where=missing(LINE_14_OFFER_CODE))
 
 /* ============================================================
-   3.2  ORGANIZATION-LEVEL MONTHLY FTE
-        The ACA treats all controlled-group entities together.
-        ALE determination: does the org average ≥ 50 FTEs per
-        month across the prior calendar year?
-
-        FTE formula (IRC §4980H):
-          Full-time employee (≥130 hrs/mo) = 1.0 FTE unit
-          Part-time employee (<130 hrs/mo) = total_hrs / 120 FTE units
+   3.2  EMPLOYER SIZE: FTE PER MONTH, THEN THE YEARLY AVERAGE
    ============================================================ */
-%AUDIT_LOG(step=GOLD_ORG_FTE, status=START,
-           msg=Computing organization-level monthly FTE totals);
+%aca_fte(monthly=GOLD.aca_1095c_monthly, out=GOLD.org_monthly_fte)
+%aca_ale(fte=GOLD.org_monthly_fte, out=GOLD.ale_determination, year=&G_ACA_REPORTING_YR.)
 
-proc sql;
-  create table GOLD.org_monthly_fte as
-  select
-    MONTH_NUM,
-    MONTH_ABBR                                                          as MONTH_LABEL,
-    count(distinct EMPLOYEE_ID)                                         as EMPLOYEE_COUNT,
-    sum(case when HOURS_WORKED >= &G_FTE_THRESHOLD_HRS. then 1 else 0 end)
-                                                                        as FULLTIME_HEADCOUNT,
-    /* ACA FTE calculation per employee aggregated to org level          */
-    sum(case
-          when HOURS_WORKED >= &G_FTE_THRESHOLD_HRS. then 1.0
-          when HOURS_WORKED > 0                      then HOURS_WORKED / 120.0
-          else 0
-        end)                                                            as TOTAL_FTE_UNITS
-                                                                           format=8.2,
-    /* ALE flag: TRUE if this month's FTE count is at or above 50       */
-    calculated TOTAL_FTE_UNITS >= 50                                    as IS_ALE_MONTH
-  from work.hours_long
-  group by MONTH_NUM, MONTH_ABBR
-  order by MONTH_NUM;
+proc sql noprint;
+  select put(AVG_FTE_UNITS, 8.2), IS_ALE into :_avg_fte trimmed, :_is_ale trimmed
+    from GOLD.ale_determination;
 quit;
 
 /* ============================================================
-   3.3  EMPLOYEE-LEVEL ACA FULL-TIME STATUS
-        Combines payroll hours with INTCK/INTNX date calculations:
-          - INTCK('month', start, end)  → months between two dates
-          - INTNX('year',  date, n, 'same')  → nth anniversary
-        An employee is ACA full-time for the year if they meet the
-        ≥ 130-hour threshold for at least 6 of the 12 months.
+   3.3  EMPLOYEE-LEVEL ACA STATUS FOR THE YEAR
    ============================================================ */
-%AUDIT_LOG(step=GOLD_EMP_ACA_STATUS, status=START,
-           msg=Computing employee-level ACA full-time classification);
+%aca_yearly(monthly=GOLD.aca_1095c_monthly, out=work.aca_yearly)
 
 data GOLD.emp_aca_status;
-  set SILVER.hr_payroll_clean;
+  merge SILVER.hr_payroll_clean work.aca_yearly;
+  by EMPLOYEE_ID;
 
-  /* --- INTCK: count full months employed within the reporting year ---- */
-  /* max() / min() guard against employees hired or terminated mid-year   */
-  YEAR_START_DT   = mdy(1,  1,  &G_ACA_REPORTING_YR.);
-  YEAR_END_DT     = mdy(12, 31, &G_ACA_REPORTING_YR.);
-  EFFECTIVE_START = max(HIRE_DATE_SAS, YEAR_START_DT);
-  EFFECTIVE_END   = min(today(),       YEAR_END_DT);
-
-  /* INTCK with 'C' (complete intervals) gives months fully elapsed       */
-  MONTHS_IN_YEAR = max(0,
-                    intck('month', EFFECTIVE_START, EFFECTIVE_END, 'C') + 1);
-
-  /* --- INTNX: compute the employee's next service anniversary date ---- */
-  /* INTNX('year', base, n, 'same') advances exactly n years from base   */
-  _years_served     = year(today()) - year(HIRE_DATE_SAS);
-  _next_ann_offset  = _years_served +
-                      (intnx('year', HIRE_DATE_SAS, _years_served, 'same') < today());
-  NEXT_ANNIVERSARY  = intnx('year', HIRE_DATE_SAS, _next_ann_offset, 'same');
-  format YEAR_START_DT YEAR_END_DT EFFECTIVE_START EFFECTIVE_END
-         NEXT_ANNIVERSARY date9.;
-
-  /* --- Count months at or above the ACA 130-hour threshold ------------ */
-  MONTHS_FULLTIME =
-    (HOURS_JAN  >= &G_FTE_THRESHOLD_HRS.) + (HOURS_FEB  >= &G_FTE_THRESHOLD_HRS.) +
-    (HOURS_MAR  >= &G_FTE_THRESHOLD_HRS.) + (HOURS_APR  >= &G_FTE_THRESHOLD_HRS.) +
-    (HOURS_MAY  >= &G_FTE_THRESHOLD_HRS.) + (HOURS_JUN  >= &G_FTE_THRESHOLD_HRS.) +
-    (HOURS_JUL  >= &G_FTE_THRESHOLD_HRS.) + (HOURS_AUG  >= &G_FTE_THRESHOLD_HRS.) +
-    (HOURS_SEP  >= &G_FTE_THRESHOLD_HRS.) + (HOURS_OCT  >= &G_FTE_THRESHOLD_HRS.) +
-    (HOURS_NOV  >= &G_FTE_THRESHOLD_HRS.) + (HOURS_DEC  >= &G_FTE_THRESHOLD_HRS.);
-
-  /* --- Average monthly hours across the full year --------------------- */
   AVG_MONTHLY_HOURS = TOTAL_ANNUAL_HOURS / 12;
-  format AVG_MONTHLY_HOURS 8.1;
 
-  /* --- ACA full-time classification: ≥ 6 of 12 months at threshold --- */
-  length ACA_FULLTIME_EMPLOYEE $1;
-  ACA_FULLTIME_EMPLOYEE = ifc(MONTHS_FULLTIME >= 6 and EMP_STATUS ne 'TERMINATED',
-                              'Y', 'N');
-
-  drop _years_served _next_ann_offset YEAR_START_DT YEAR_END_DT;
+  /* First service anniversary after the reporting year. INTCK with 'C' counts
+     complete years; INTNX with 'same' keeps the day and month. */
+  YEAR_END_DT      = mdy(12, 31, &G_ACA_REPORTING_YR.);
+  NEXT_ANNIVERSARY = intnx('year', HIRE_DATE_SAS,
+                           intck('year', HIRE_DATE_SAS, YEAR_END_DT, 'C') + 1, 'same');
+  format AVG_MONTHLY_HOURS 8.1 NEXT_ANNIVERSARY date9.;
+  drop YEAR_END_DT;
 run;
 
 %ASSERT_ROWCOUNT(ds=GOLD.emp_aca_status, min=1, label=Employee ACA Status Gold);
 
 /* ============================================================
-   3.4  ACA 1095-C OFFER CODE DETERMINATION
-        Form 1095-C — Employer-Provided Health Insurance Offer and
-        Coverage — is filed for each ACA full-time employee.
-
-        Line 14 (Offer of Coverage) codes assigned here:
-          1A — Qualifying Offer: MEC + min value + employee-only affordable
-          1B — MEC to employee only (no dependent coverage offered)
-          1D — MEC to employee + spouse (no dependent children)
-          1E — MEC to employee + all family members
-          1H — No offer of coverage
-
-        Line 16 (Section 4980H Safe Harbor):
-          2A — Employee not employed during that month
-          2B — Employee not ACA full-time (part-time safe harbor)
-          2C — Employee enrolled in coverage offered
-          2F — W-2 affordability safe harbor
+   3.4  FORM 1095-C SUMMARY, ONE ROW PER EMPLOYEE
+        VARIES means the code changes during the year; the months are in
+        GOLD.aca_1095c_monthly.
    ============================================================ */
-%AUDIT_LOG(step=03_1095C_CODES, status=START,
-           msg=Determining Form 1095-C Line 14 and Line 16 codes per employee);
+proc format;
+  value $line14d
+    '1A' = 'Qualifying offer: family coverage at or below the poverty line limit'
+    '1B' = 'Offer to employee only'
+    '1C' = 'Offer to employee and dependents'
+    '1D' = 'Offer to employee and spouse'
+    '1E' = 'Offer to employee, spouse and dependents'
+    '1F' = 'Offer below minimum value'
+    '1H' = 'No offer of coverage'
+    'VARIES' = 'Changes during the year';
+  value $line16d
+    '2A' = 'Not employed'
+    '2B' = 'Not full-time'
+    '2C' = 'Enrolled in the coverage offered'
+    '2D' = 'Waiting period of a new employee'
+    '2G' = 'Affordable: federal poverty line'
+    '2H' = 'Affordable: rate of pay'
+    ' '  = 'No safe harbor'
+    'VARIES' = 'Changes during the year';
+run;
 
-/* Join employee status with their most recent active plan enrollment */
 proc sql;
-  create table work.emp_with_coverage as
-  select
-    e.EMPLOYEE_ID,
-    e.LAST_NAME,
-    e.FIRST_NAME,
-    e.JOB_CLASS,
-    e.EMP_STATUS,
-    e.STATE_CD,
-    e.DEPT_CODE,
-    e.DEPT_NAME,
-    e.HIRE_DATE_SAS,
-    e.MONTHS_FULLTIME,
-    e.AVG_MONTHLY_HOURS,
-    e.ACA_FULLTIME_EMPLOYEE,
-    e.NEXT_ANNIVERSARY,
-    p.PLAN_CODE,
-    p.PLAN_NAME,
-    p.METAL_TIER,
-    p.COVERAGE_TIER,
-    p.COVERAGE_ACTIVE_FLAG,
-    p.ENROLLMENT_DT_SAS,
-    p.TERMINATION_DT_SAS
-  from GOLD.emp_aca_status   e
-  left join SILVER.plan_enrollments_clean p
-    on  e.EMPLOYEE_ID        = p.EMPLOYEE_ID
-    and p.COVERAGE_ACTIVE_FLAG = 'Y'
+  /* The plan of the last month enrolled in the reporting year. */
+  create table work.last_plan as
+  select m.EMPLOYEE_ID, m.PLAN_CODE, m.COVERAGE_TIER
+  from GOLD.aca_1095c_monthly m
+  inner join (select EMPLOYEE_ID, max(MONTH_NUM) as LAST_MONTH
+              from GOLD.aca_1095c_monthly where ENROLLED group by EMPLOYEE_ID) x
+    on m.EMPLOYEE_ID = x.EMPLOYEE_ID and m.MONTH_NUM = x.LAST_MONTH;
+
+  create table GOLD.aca_1095c_determination as
+  select e.EMPLOYEE_ID, e.LAST_NAME, e.FIRST_NAME, e.JOB_CLASS, e.EMP_STATUS, e.STATE_CD,
+         e.DEPT_CODE, e.DEPT_NAME, e.HIRE_DATE_SAS, e.NEXT_ANNIVERSARY,
+         e.MONTHS_EMPLOYED, e.MONTHS_FULLTIME, e.AVG_MONTHLY_HOURS, e.ACA_FULLTIME_EMPLOYEE,
+         p.PLAN_CODE, p.COVERAGE_TIER,
+         e.LINE_14_OFFER_CODE, put(e.LINE_14_OFFER_CODE, $line14d.) as LINE_14_DESC length=80,
+         e.LINE_16_SAFE_HBR,   put(e.LINE_16_SAFE_HBR,   $line16d.) as LINE_16_DESC length=60,
+         e.MONTHS_EXPOSED,
+         /* Only a large employer can owe a penalty (IRC 4980H). */
+         case when "&_is_ale." = 'Y' and e.MONTHS_EXPOSED > 0 then 'Y' else 'N' end
+           as PENALTY_RISK_FLAG length=1
+  from GOLD.emp_aca_status e
+  left join work.last_plan p on e.EMPLOYEE_ID = p.EMPLOYEE_ID
   order by e.EMPLOYEE_ID;
 quit;
-
-data GOLD.aca_1095c_determination;
-  set work.emp_with_coverage;
-
-  length
-    LINE_14_OFFER_CODE $2
-    LINE_14_DESC       $80
-    LINE_16_SAFE_HBR   $2
-    LINE_16_DESC       $60;
-
-  /* ------------------------------------------------------------------
-     Determine Line 14 Offer Code and Line 16 Safe Harbor code
-     using a SELECT/WHEN block (SAS equivalent of switch-case).
-     Conditions are evaluated top-to-bottom; first match wins.
-  ------------------------------------------------------------------ */
-  select;
-
-    /* Employee not employed at all (terminated with no hours) */
-    when (EMP_STATUS = 'TERMINATED' and missing(PLAN_CODE)) do;
-      LINE_14_OFFER_CODE = '1H';
-      LINE_14_DESC       = 'No offer of coverage (employment gap or termination)';
-      LINE_16_SAFE_HBR   = '2A';
-      LINE_16_DESC       = 'Employee not employed during this reporting period';
-    end;
-
-    /* Terminated but had active enrollment during the year */
-    when (EMP_STATUS = 'TERMINATED' and not missing(PLAN_CODE)) do;
-      LINE_14_OFFER_CODE = '1H';
-      LINE_14_DESC       = 'No offer — terminated employee (COBRA-eligible period)';
-      LINE_16_SAFE_HBR   = '2A';
-      LINE_16_DESC       = 'Employee not employed during this reporting period';
-    end;
-
-    /* Part-time employee — safe harbor: employer not liable */
-    when (ACA_FULLTIME_EMPLOYEE = 'N' and EMP_STATUS ne 'TERMINATED') do;
-      LINE_14_OFFER_CODE = '1H';
-      LINE_14_DESC       = 'No offer required — employee did not meet FT threshold';
-      LINE_16_SAFE_HBR   = '2B';
-      LINE_16_DESC       = 'Employee is not a full-time employee (part-time SH)';
-    end;
-
-    /* Full-time: enrolled in Employee + Family (1E) */
-    when (ACA_FULLTIME_EMPLOYEE = 'Y' and
-          COVERAGE_ACTIVE_FLAG  = 'Y' and
-          upcase(COVERAGE_TIER) = 'EMPLOYEE+FAMILY') do;
-      LINE_14_OFFER_CODE = '1E';
-      LINE_14_DESC       = 'MEC offered to employee, spouse & all dependents — affordable';
-      LINE_16_SAFE_HBR   = '2C';
-      LINE_16_DESC       = 'Employee enrolled in coverage offered by employer';
-    end;
-
-    /* Full-time: enrolled in Employee + Spouse only (1D) */
-    /* REMEMBER: 1C is employee + dependents without a spouse; 1D is employee + spouse. */
-    when (ACA_FULLTIME_EMPLOYEE = 'Y' and
-          COVERAGE_ACTIVE_FLAG  = 'Y' and
-          upcase(COVERAGE_TIER) = 'EMPLOYEE+SPOUSE') do;
-      LINE_14_OFFER_CODE = '1D';
-      LINE_14_DESC       = 'MEC offered to employee and spouse (no dependent children)';
-      LINE_16_SAFE_HBR   = '2C';
-      LINE_16_DESC       = 'Employee enrolled in coverage offered by employer';
-    end;
-
-    /* Full-time: enrolled in Employee-only coverage (1B) */
-    when (ACA_FULLTIME_EMPLOYEE = 'Y' and
-          COVERAGE_ACTIVE_FLAG  = 'Y' and
-          upcase(COVERAGE_TIER) = 'EMPLOYEE') do;
-      LINE_14_OFFER_CODE = '1B';
-      LINE_14_DESC       = 'MEC offered to employee only (self-only coverage elected)';
-      LINE_16_SAFE_HBR   = '2C';
-      LINE_16_DESC       = 'Employee enrolled in coverage offered by employer';
-    end;
-
-    /* Full-time: Qualifying Offer on lowest-cost plan (1A) */
-    when (ACA_FULLTIME_EMPLOYEE = 'Y' and
-          COVERAGE_ACTIVE_FLAG  = 'Y' and
-          upcase(METAL_TIER) in ('BRONZE', 'LOW')) do;
-      LINE_14_OFFER_CODE = '1A';
-      LINE_14_DESC       = 'Qualifying Offer: MEC, minimum value, employee-only affordable';
-      LINE_16_SAFE_HBR   = '2C';
-      LINE_16_DESC       = 'Employee enrolled in coverage offered by employer';
-    end;
-
-    /* Full-time: no active enrollment on record */
-    otherwise do;
-      LINE_14_OFFER_CODE = '1H';
-      LINE_14_DESC       = 'No offer of coverage on record — potential penalty exposure';
-      LINE_16_SAFE_HBR   = '2F';
-      LINE_16_DESC       = 'W-2 affordability safe harbor asserted';
-    end;
-
-  end;  /* select */
-
-  /* Flag employees who may generate an IRC §4980H(b) Employer Penalty   */
-  length PENALTY_RISK_FLAG $1;
-  PENALTY_RISK_FLAG = ifc(
-    LINE_14_OFFER_CODE = '1H' and ACA_FULLTIME_EMPLOYEE = 'Y',
-    'Y', 'N');
-
-run;
 
 %ASSERT_ROWCOUNT(ds=GOLD.aca_1095c_determination, min=1, label=ACA 1095-C Gold);
 %validate_key(ds=GOLD.aca_1095c_determination, key=EMPLOYEE_ID, label=ACA 1095-C Gold)
@@ -391,18 +214,25 @@ run;
 %ASSERT_ROWCOUNT(ds=GOLD.wellness_incentive_summary, min=1, label=Wellness Gold);
 
 /* ============================================================
-   3.6  GOLD LAYER SUMMARY STATS  (printed to SAS log)
+   3.6  GOLD LAYER SUMMARY  (written to the SAS log)
    ============================================================ */
-proc sql;
-  select
-    sum(ACA_FULLTIME_EMPLOYEE = 'Y')  as FT_Employees,
-    sum(ACA_FULLTIME_EMPLOYEE = 'N')  as PT_Employees,
-    sum(PENALTY_RISK_FLAG     = 'Y')  as Penalty_Risk_Count,
-    sum(LINE_14_OFFER_CODE    = '1E') as Code_1E_Count,
-    sum(LINE_14_OFFER_CODE    = '1H') as Code_1H_Count
-  from GOLD.aca_1095c_determination;
+proc sql noprint;
+  select sum(ACA_FULLTIME_EMPLOYEE = 'Y'), sum(MONTHS_EXPOSED > 0), sum(PENALTY_RISK_FLAG = 'Y')
+    into :_forms trimmed, :_exposed trimmed, :_penalty trimmed
+    from GOLD.aca_1095c_determination;
 quit;
+
+/* Codes and employee-months, such as 1A 72. */
+proc sql noprint;
+  select catx(' ', LINE_14_OFFER_CODE, N_MONTHS) into :_codes separated by ' / '
+    from (select LINE_14_OFFER_CODE, count(*) as N_MONTHS
+          from GOLD.aca_1095c_monthly group by LINE_14_OFFER_CODE)
+    order by 1;
+quit;
+
+%AUDIT_LOG(step=GOLD_SUMMARY, status=SUCCESS,
+           msg=%str(Average FTE &_avg_fte., large employer &_is_ale., forms due &_forms., employees exposed &_exposed., at penalty risk &_penalty., line 14 months: &_codes.));
 
 %validate_no_errors(label=Gold stage)
 %AUDIT_LOG(step=GOLD_STAGE_COMPLETE, status=SUCCESS,
-           msg=%str(All 4 Gold datasets created: org_monthly_fte, emp_aca_status, aca_1095c_determination, wellness_incentive_summary));
+           msg=%str(All 6 Gold datasets created));

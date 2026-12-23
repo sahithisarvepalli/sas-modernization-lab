@@ -37,4 +37,5 @@ and either warns (`mode=WARN`) or stops with `%ABORT CANCEL` (`mode=ABORT`). `%A
   ([topic 02](../revision/02_by_group_processing.md)).
 - Fixed: data problems were logged as `WARN:`, which CI does not read, and the run carried on. They now
   stop the run or write a `WARNING:`.
-- SAS tests cover the check macros, not the ACA rules.
+- Fixed: the ACA rules had no SAS test. [`test_aca_rules.sas`](../../tests/test_aca_rules.sas) checks
+  them on answers worked out by hand. The wellness tiers and the reports still have none.

@@ -70,6 +70,8 @@ options nodlcreatedir;
   G_PIPELINE_RUN_ID    /* Unique run identifier for audit trail               */
   G_ACA_REPORTING_YR   /* Calendar year for ACA 1095-C reporting              */
   G_FTE_THRESHOLD_HRS  /* ACA full-time threshold: 130 hours/month            */
+  G_FPL_COST_MAX       /* Highest monthly cost, federal poverty line safe harbor */
+  G_AFFORDABLE_PCT     /* Highest share of pay, rate of pay safe harbor        */
   G_WELLNESS_MAX_PTS   /* Annual cap on wellness incentive points              */
   G_LOG_LVL            /* Logging verbosity: DEBUG | INFO | WARN | ERROR      */
 ;
@@ -86,6 +88,10 @@ options nodlcreatedir;
 %end;
 %let G_ACA_REPORTING_YR  = 2024;
 %let G_FTE_THRESHOLD_HRS = 130;   /* ACA: 30 hrs/wk × 4.333 wks/mo ≈ 130 hrs */
+/* Affordability limits of plan year 2024. Change them together with the year:
+   8.39% of pay, and 8.39% of the 2023 poverty line of $14,580, per month. */
+%let G_AFFORDABLE_PCT    = 0.0839;
+%let G_FPL_COST_MAX      = 101.94;
 %let G_WELLNESS_MAX_PTS  = 500;
 %let G_LOG_LVL           = INFO;
 
@@ -131,6 +137,7 @@ options nodlcreatedir;
    Usage: %ASSERT_ROWCOUNT(ds=SILVER.hr_payroll_clean, min=1, label=Payroll)
    ========================================================================== */
 %include "&PROJECT_ROOT./src/macros/validation.sas";
+%include "&PROJECT_ROOT./src/macros/aca_rules.sas";
 
 %macro ASSERT_ROWCOUNT(ds=, min=0, max=, label=);
   %validate_ds(ds=&ds., min=&min., max=&max., mode=ABORT, label=&label.)

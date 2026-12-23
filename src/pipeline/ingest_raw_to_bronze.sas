@@ -6,9 +6,11 @@
  *
  * INPUTS  : data/raw/hr_payroll.csv
  *            data/raw/plan_enrollments.csv
+ *            data/raw/plan_offers.csv
  *            data/raw/wellness_activity.csv
  * OUTPUTS : BRONZE.hr_payroll_raw
  *            BRONZE.plan_enrollments_raw
+ *            BRONZE.plan_offers_raw
  *            BRONZE.wellness_activity_raw
  *            BRONZE.ingestion_summary
  * LAYER   : Bronze (raw ingestion)
@@ -75,6 +77,8 @@ run;
   where=missing(HIRE_DATE))
 %validate_none(ds=BRONZE.hr_payroll_raw, label=Payroll rows with HOURLY_RATE not in 0 to 500,
   where=missing(HOURLY_RATE) or HOURLY_RATE <= 0 or HOURLY_RATE > 500)
+%validate_none(ds=BRONZE.hr_payroll_raw, label=Payroll rows with an unknown EMP_STATUS,
+  where=upcase(strip(EMP_STATUS)) not in ('ACTIVE', 'TERMINATED', 'LEAVE'))
 
 /* ============================================================
    1.2  PLAN ENROLLMENT FEED  (plan_enrollments.csv)
@@ -115,7 +119,50 @@ run;
   where=not missing(TERMINATION_DT) and TERMINATION_DT < ENROLLMENT_DT)
 
 /* ============================================================
-   1.3  WELLNESS ACTIVITY FEED  (wellness_activity.csv)
+   1.3  PLAN OFFER FEED  (plan_offers.csv)
+   What the employer offered, whether or not the employee enrolled. Form 1095-C
+   line 14 asks for the offer. The values are made up, like all data here.
+   Schema:
+     EMPLOYEE_ID      char    — Foreign key to hr_payroll
+     OFFER_START_DT   num     — MM/DD/YYYY first day the offered coverage applies
+     OFFER_END_DT     num     — MM/DD/YYYY last day (blank = still offered)
+     OFFERED_TIER     char    — EMPLOYEE | EMPLOYEE+SPOUSE | EMPLOYEE+DEPENDENTS | EMPLOYEE+FAMILY
+     MIN_VALUE_FLAG   char(1) — Y = the plan provides minimum value
+     EMPLOYEE_COST_MO num     — Employee share per month of the cheapest
+                                employee-only plan with minimum value (USD)
+   ============================================================ */
+%AUDIT_LOG(step=BRONZE_INGEST_OFFERS, status=START, msg=Reading plan_offers.csv into BRONZE);
+
+%validate_header(file=&DATA_ROOT./raw/plan_offers.csv, label=plan_offers.csv,
+  expected=EMPLOYEE_ID OFFER_START_DT OFFER_END_DT OFFERED_TIER MIN_VALUE_FLAG EMPLOYEE_COST_MO)
+
+data BRONZE.plan_offers_raw;
+  infile "&DATA_ROOT./raw/plan_offers.csv" dsd truncover firstobs=2 lrecl=32767;
+  length EMPLOYEE_ID OFFER_START_DT_TXT OFFER_END_DT_TXT $ 20 OFFER_START_DT OFFER_END_DT 8
+         OFFERED_TIER $ 20 MIN_VALUE_FLAG $ 1 EMPLOYEE_COST_MO 8;
+  input EMPLOYEE_ID OFFER_START_DT_TXT OFFER_END_DT_TXT OFFERED_TIER MIN_VALUE_FLAG EMPLOYEE_COST_MO;
+  OFFER_START_DT = input(OFFER_START_DT_TXT, ?? mmddyy10.);
+  OFFER_END_DT   = input(OFFER_END_DT_TXT,   ?? mmddyy10.);
+  format OFFER_START_DT OFFER_END_DT mmddyy10.;
+run;
+
+%validate_no_errors(label=Read plan_offers.csv)
+%ASSERT_ROWCOUNT(ds=BRONZE.plan_offers_raw, min=1, max=200000, label=Plan Offers Raw);
+
+%validate_none(ds=BRONZE.plan_offers_raw, label=Offers with an unknown OFFERED_TIER,
+  where=upcase(strip(OFFERED_TIER)) not in
+        ('EMPLOYEE', 'EMPLOYEE+SPOUSE', 'EMPLOYEE+DEPENDENTS', 'EMPLOYEE+FAMILY'))
+%validate_none(ds=BRONZE.plan_offers_raw, label=Offers with an unreadable date,
+  where=missing(OFFER_START_DT) or (missing(OFFER_END_DT) and not missing(OFFER_END_DT_TXT)))
+%validate_none(ds=BRONZE.plan_offers_raw, label=Offers that end before they start,
+  where=not missing(OFFER_END_DT) and OFFER_END_DT < OFFER_START_DT)
+%validate_none(ds=BRONZE.plan_offers_raw, label=Offers without a MIN_VALUE_FLAG of Y or N,
+  where=upcase(MIN_VALUE_FLAG) not in ('Y', 'N'))
+%validate_none(ds=BRONZE.plan_offers_raw, label=Offers without a cost of 0 or more,
+  where=missing(EMPLOYEE_COST_MO) or EMPLOYEE_COST_MO < 0)
+
+/* ============================================================
+   1.4  WELLNESS ACTIVITY FEED  (wellness_activity.csv)
    Schema:
      EMPLOYEE_ID    char    — Foreign key to hr_payroll
      ACTIVITY_DATE  num     — MM/DD/YYYY event date (a SAS date)
@@ -153,7 +200,7 @@ run;
   where=missing(POINTS_EARNED) or POINTS_EARNED < 0 or POINTS_EARNED > 100, mode=WARN)
 
 /* ============================================================
-   1.4  PIPELINE LANDING-ZONE SUMMARY
+   1.5  PIPELINE LANDING-ZONE SUMMARY
         Creates a metadata dataset recording record counts and
         run details — the start of the data lineage trail.
    ============================================================ */
@@ -171,6 +218,10 @@ proc sql;
   from BRONZE.plan_enrollments_raw
 
   union all
+  select "&G_PIPELINE_RUN_ID.", today(), 'plan_offers_raw',       count(*)
+  from BRONZE.plan_offers_raw
+
+  union all
   select "&G_PIPELINE_RUN_ID.", today(), 'wellness_activity_raw', count(*)
   from BRONZE.wellness_activity_raw;
 quit;
@@ -185,4 +236,4 @@ title;
 
 %validate_no_errors(label=Bronze stage)
 %AUDIT_LOG(step=BRONZE_STAGE_COMPLETE, status=SUCCESS,
-           msg=%str(All 3 feeds landed to BRONZE libref — see BRONZE.ingestion_summary));
+           msg=%str(All 4 feeds landed to BRONZE libref — see BRONZE.ingestion_summary));
