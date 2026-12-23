@@ -192,10 +192,13 @@ filename e36in clear;
    error), is the status 200, does the body parse as JSON. Only then read
    it. A 404 or 500 often comes back with an HTML page: parsing that
    gives a confusing JSON error far from the real cause. */
-/* REMEMBER: SYS_PROCHTTP_STATUS_CODE is set by PROC HTTP when it gets a
-   reply. Delete it before the call, so a value from an earlier call
-   cannot make a failed call look like a success. */
+/* REMEMBER: PROC HTTP sets SYS_PROCHTTP_STATUS_CODE when it gets a reply.
+   It is an automatic macro variable, so %SYMDEL cannot delete it, and a
+   value from an earlier call could make a failed call look like a success.
+   Check SYSERR first: it is reset at every step, so it is always about
+   this call. 0 is clean and 4 is a warning. */
 %macro e36_call_api;
+  %local _http_err;
   %global E36_API_STATUS;
   %let E36_API_STATUS = NOT_RUN;
 
@@ -204,7 +207,6 @@ filename e36in clear;
     %return;
   %end;
 
-  %symdel SYS_PROCHTTP_STATUS_CODE / nowarn;
   filename e36resp temp;
 
   proc http
@@ -213,8 +215,10 @@ filename e36in clear;
     timeout=&E36_TIMEOUT.
     out=e36resp;
   run;
+  %let _http_err = &syserr.;
 
-  %if not %symexist(SYS_PROCHTTP_STATUS_CODE) %then %do;
+  %if (&_http_err. ne 0 and &_http_err. ne 4)
+      or not %symexist(SYS_PROCHTTP_STATUS_CODE) %then %do;
     %let E36_API_STATUS = NO_REPLY;
     %put %str(E)RROR: >> e36 no reply from &E36_API_URL. (timeout or network error).;
     %return;

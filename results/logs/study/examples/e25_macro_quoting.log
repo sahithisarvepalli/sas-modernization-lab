@@ -1,0 +1,63 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e25_macro_quoting commit=839516cca4751ed574b1d1621c4d02b5e20ee230 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e25_macro_quoting.sas sha256=fc63ae4db267645d3326b8d00e2237a147c3047f34bc2e527aff83ceb27702e9
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E25_CLIENTS has 4 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 4 observations read from the data set WORK.E25_CLIENTS.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: >> e25 [Smith, Jones Benefits] length=21
+NOTE: >> e25 typed with NRSTR: AT&T Retiree Plan
+NOTE: >> e25 from data with SUPERQ: R&D Health 20%OFF
+NOTE: >> e25 [Smith, Jones Benefits] length=21
+NOTE: >> e25 BQUOTE masked the apostrophe in: O'Brien Group
+
+NOTE: There were 4 observations read from the data set WORK.E25_CLIENTS.
+NOTE: The data set WORK.E25_BACK has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_EQ] PASS e25 comma name length: 21
+NOTE: [EX_ASSERT_EQ] PASS e25 NRSTR name length: 17
+NOTE: [EX_ASSERT_EQ] PASS e25 SUPERQ name length: 17
+NOTE: [EX_ASSERT_EQ] PASS e25 apostrophe name length: 13
+
+NOTE: There were 0 observations read from the data set WORK.E25_BACK.
+      WHERE is_same=0;
+NOTE: The data set WORK.E25_NOT_SAME has 0 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e25 SYMGET returns every name unchanged: 0 rows (expected 0 to 0).
+NOTE: [save_log] END study/examples/e25_macro_quoting
+

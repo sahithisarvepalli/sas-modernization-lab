@@ -162,10 +162,10 @@ run;
    It is a sum of bits. 1-32 are attribute differences (labels, formats,
    lengths). 64 = rows only in BASE, 128 = rows only in COMPARE, 4096 =
    unequal values, 1024/2048 = variables only in one side. */
-title 'e37: exact compare by plan_id';
+/* REMEMBER: LISTALL only adds to the printed report, so with NOPRINT it is
+   ignored and logs a WARNING. Use one or the other. */
 proc compare base=work.e37_legacy compare=work.e37_new
-             out=work.e37_diff_exact outnoequal outdif noprint
-             listall;
+             out=work.e37_diff_exact outnoequal outdif noprint;
   id plan_id;
 run;
 %let E37_RC_EXACT = &sysinfo.;

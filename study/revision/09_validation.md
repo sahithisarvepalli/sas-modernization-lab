@@ -12,7 +12,7 @@ double programming, and `PROC COMPARE` are the standard tools.
   - `CRITERION=` with `METHOD=ABSOLUTE` or `RELATIVE` for numeric tolerance.
   - `OUT=` with `OUTNOEQUAL OUTBASE OUTCOMP OUTDIF` keeps only differing rows.
   - `&SYSINFO` right after the step is a bit code; 0 means identical.
-  - `LISTALL` lists rows and variables found in only one dataset.
+  - `LISTALL` lists rows and variables found in only one dataset. Not with `NOPRINT`: it is ignored.
 - **Double programming:** a second person (or a second method, for example SQL vs. DATA step)
   builds the same output independently; `PROC COMPARE` must show no differences.
 - **Plausibility checks:** ranges, cross-field rules (end date after start date), and

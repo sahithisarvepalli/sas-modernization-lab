@@ -1,0 +1,96 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e19_freq_missing_levels commit=839516cca4751ed574b1d1621c4d02b5e20ee230 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e19_freq_missing_levels.sas sha256=625b36ad3d9d861d73ef25cbc8a43b2f7058cc303bf2cd7e0e1b1df1b10ba187
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The data set WORK.E19_ENROLL has 40 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e19 enrollments: 40 rows (expected 40 to 40).
+
+NOTE: There were 40 observations read from the data set WORK.E19_ENROLL.
+NOTE: The data set WORK.E19_TIER_NOMISS has 5 observations and 3 variables.
+NOTE: The PROCEDURE FREQ printed page 7.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 40 observations read from the data set WORK.E19_ENROLL.
+NOTE: The data set WORK.E19_TIER_MISS has 5 observations and 3 variables.
+NOTE: The PROCEDURE FREQ printed page 8.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 40 observations read from the data set WORK.E19_ENROLL.
+NOTE: The PROCEDURE FREQ printed page 9.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 40 observations read from the data set WORK.E19_ENROLL.
+NOTE: The data set WORK.E19_CROSS has 14 observations and 4 variables.
+NOTE: The PROCEDURE FREQ printed page 10.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 40 observations read from the data set WORK.E19_ENROLL.
+NOTE: The data set WORK.E19_CROSS_SPARSE has 15 observations and 4 variables.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 40 observations read from the data set WORK.E19_ENROLL.
+NOTE: The PROCEDURE FREQ printed page 11.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e19 OUT rows without MISSING: 5 rows (expected 5 to 5).
+NOTE: [EX_ASSERT_ROWS] PASS e19 OUT rows with MISSING: 5 rows (expected 5 to 5).
+NOTE: [EX_ASSERT_ROWS] PASS e19 cross-tab cells with SPARSE: 15 rows (expected 15 to 15).
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: >> e19 PASS counts in the percents: 35 without MISSING, 40 with, HDHP-EC cell present with 0
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [save_log] END study/examples/e19_freq_missing_levels
+

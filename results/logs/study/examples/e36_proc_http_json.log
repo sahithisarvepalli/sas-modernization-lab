@@ -1,0 +1,110 @@
+NOTE: PROCEDURE PRINTTO used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: [save_log] START study/examples/e36_proc_http_json commit=839516cca4751ed574b1d1621c4d02b5e20ee230 sas=9.04.01M9P060525
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: [save_log] SOURCE study/examples/e36_proc_http_json.sas sha256=cc260483863e8895c713de90611f71257462e829c3ece43e1877f4837de7850c
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: study/examples setup loaded.
+
+NOTE: The file "~/e36_claims.json" is:
+      Filename=~/e36_claims.json,
+      Owner Name=sas-user,Group Name=oda,
+      Access Permission=-rw-r--r--,
+      Last Modified=23Dec2026:05:26:10
+
+NOTE: 5 records were written to the file "~/e36_claims.json".
+      The minimum record length was 1.
+      The maximum record length was 53.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: JSON data is only read once.  To read the JSON again, reassign the JSON LIBNAME.
+NOTE: Libref E36IN was successfully assigned as follows: 
+      Engine:        JSON 
+      Physical Name: ~/e36_claims.json
+
+NOTE: The PROCEDURE DATASETS printed pages 12-14.
+NOTE: PROCEDURE DATASETS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 3 observations read from the data set E36IN.ROOT.
+NOTE: The data set WORK.E36_CLAIMS has 3 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Libref E36IN has been deassigned.
+NOTE: Fileref E36IN has been deassigned.
+
+NOTE: 200 OK
+NOTE: PROCEDURE HTTP used (Total process time):
+      real time           0.37 seconds
+      cpu time            0.07 seconds
+      
+
+NOTE: JSON data is only read once.  To read the JSON again, reassign the JSON LIBNAME.
+NOTE: Libref E36API was successfully assigned as follows: 
+      Engine:        JSON 
+      Physical Name: /saswork/SAS_workBB8800006A71_odaws02-apse1-2.oda.sas.com/#LN00067
+
+NOTE: There were 1 observations read from the data set E36API.ARGS.
+NOTE: The data set WORK.E36_ECHO has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Libref E36API has been deassigned.
+NOTE: Fileref E36RESP has been deassigned.
+NOTE: >> e36 API call OK.
+
+NOTE: There were 3 observations read from the data set WORK.E36_CLAIMS.
+NOTE: The PROCEDURE PRINT printed page 15.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e36 three claims from JSON: 3 rows (expected 3 to 3).
+
+NOTE: There were 1 observations read from the data set WORK.E36_CLAIMS.
+      WHERE (claim_id='C3') and MISSING(paid);
+NOTE: The data set WORK.E36_NULL_PAID has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e36 JSON null became missing: 1 rows (expected 1 to 1).
+NOTE: [EX_ASSERT_EQ] PASS e36 API call status: OK
+
+NOTE: There were 1 observations read from the data set WORK.E36_ECHO.
+      WHERE plan='PPO';
+NOTE: The data set WORK.E36_ECHO_PPO has 1 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: [EX_ASSERT_ROWS] PASS e36 echo returned plan=PPO: 1 rows (expected 1 to 1).
+NOTE: [save_log] END study/examples/e36_proc_http_json
+
