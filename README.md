@@ -88,6 +88,7 @@ On Windows, or to set up without the container, see
 
 - [`docs/beginner-guide.md`](docs/beginner-guide.md): new here? The whole project from the basics
 - [`docs/SAS_ONDEMAND.md`](docs/SAS_ONDEMAND.md): the SAS OnDemand workflow, end to end
+- [`docs/DEBUG_LOGGING.md`](docs/DEBUG_LOGGING.md): turn on macro tracing to find a bug
 - [`docs/DEV_ENVIRONMENT.md`](docs/DEV_ENVIRONMENT.md): dev container, Windows and WSL, local setup
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): how the pieces connect
 - [`docs/ACA_RULES.md`](docs/ACA_RULES.md): ACA rules, 1095-C codes, SAS techniques
