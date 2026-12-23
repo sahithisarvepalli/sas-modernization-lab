@@ -140,10 +140,10 @@ quit;
 
 /* ============================================================
    3.5  WELLNESS INCENTIVE AGGREGATION
-        The ACA limits employer wellness incentives to 30% of the
-        total cost of coverage (50% for tobacco-cessation programs).
-        Here we aggregate points per employee, apply the annual cap,
-        derive incentive tiers, and flag ACA compliance.
+        Points per employee, capped per year, and a tier. Tiers and
+        dollar values are made up. The legal limit on incentives is a
+        share of the cost of coverage; the files hold no premiums, so
+        it is not tested.
    ============================================================ */
 %AUDIT_LOG(step=GOLD_WELLNESS_AGG, status=START,
            msg=%str(Aggregating wellness points for year &G_ACA_REPORTING_YR.));
@@ -190,14 +190,6 @@ data GOLD.wellness_incentive_summary;
       TIER_DESCRIPTION = 'Entry-level participation in wellness program';
     end;
   end;
-
-  /* --- ACA tobacco-incentive compliance check ------------------------- */
-  /* Tobacco-cessation incentives must not exceed 50% of cost of coverage */
-  /* Using &G_WELLNESS_MAX_PTS. as proxy for annual premium cost           */
-  length ACA_TOBACCO_COMPLIANT $1;
-  ACA_TOBACCO_COMPLIANT = ifc(
-    TOBACCO_CESSATION_PTS <= 0.50 * &G_WELLNESS_MAX_PTS.,
-    'Y', 'N');
 
   /* --- Monetary incentive value (illustrative mapping) ---------------- */
   /* Platinum = $300 premium reduction, Gold = $150 HRA, Silver = $75 GC */

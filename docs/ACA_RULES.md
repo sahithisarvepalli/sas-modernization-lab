@@ -65,6 +65,8 @@ The first code that fits is used:
   plans (`2E`) and the W-2 safe harbor (`2F`) are not covered.
 - Hours are compared per month. The look-back method, which uses a past period, is not covered.
 - Line 15, the monthly cost, is not reported.
+- The legal limits on wellness incentives (30% of the cost of coverage, 50% with a tobacco program) are not
+  tested, because the files hold no premiums. The tiers and dollar values are made up.
 
 ## References
 

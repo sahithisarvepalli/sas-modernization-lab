@@ -1,21 +1,21 @@
 /******************************************************************************
  * PROGRAM  : publish_ods_reports.sas
- * PURPOSE  : Automated executive-dashboard and regulatory report
- *            generation using PROC REPORT, PROC TABULATE, ODS EXCEL, and
- *            ODS PDF.
+ * PURPOSE  : Practice reports on made-up employees, as an Excel workbook and
+ *            a PDF, using PROC REPORT, PROC TABULATE, ODS EXCEL and ODS PDF.
+ *            They are not for tax filing.
  *
  * KEY SAS TECHNIQUES DEMONSTRATED:
  *   • ODS EXCEL       — multi-sheet workbook with autofilter, frozen headers,
  *                       and conditional cell shading
- *   • ODS PDF         — styled regulatory report with PDF bookmarks/TOC
+ *   • ODS PDF         — styled report with PDF bookmarks/TOC
  *   • PROC REPORT     — columnar report with COMPUTE blocks for dynamic
  *                       row/cell highlighting and summary rows
  *   • PROC TABULATE   — cross-tabulation with nested CLASS variables
  *   • CALL DEFINE()   — runtime cell-level style overrides in PROC REPORT
- *   • RBREAK / BREAK  — report section totals and grand totals
+ *   • RBREAK / BREAK  — report summary rows
  *
- * OUTPUTS : results/reports/ACA_Compliance_Report_<YEAR>.xlsx
- *            results/reports/ACA_Regulatory_Report_<YEAR>.pdf
+ * OUTPUTS : results/reports/ACA_Practice_Report_<YEAR>.xlsx
+ *            results/reports/ACA_Practice_Report_<YEAR>.pdf
  *            results/reports/pipeline_audit.log
  * LAYER   : Reporting (output artifacts)
  * DEPENDS : apply_aca_rules_to_gold.sas must have run first.
@@ -25,11 +25,15 @@
 %include "%sysget(PROJECT_ROOT)/src/pipeline/pipeline_config.sas";
 
 %let REPORT_DATE_LABEL = %sysfunc(today(), worddate.);
-%let EXCEL_FILE = &PROJECT_ROOT./results/reports/ACA_Compliance_Report_&G_ACA_REPORTING_YR..xlsx;
-%let PDF_FILE   = &PROJECT_ROOT./results/reports/ACA_Regulatory_Report_&G_ACA_REPORTING_YR..pdf;
+%let EXCEL_FILE = &PROJECT_ROOT./results/reports/ACA_Practice_Report_&G_ACA_REPORTING_YR..xlsx;
+%let PDF_FILE   = &PROJECT_ROOT./results/reports/ACA_Practice_Report_&G_ACA_REPORTING_YR..pdf;
 
 %AUDIT_LOG(step=REPORT_STAGE_START, status=START,
            msg=%str(Reporting stage started — generating Excel and PDF outputs));
+
+/* Printed under every table. */
+%let PRACTICE_NOTE = Practice data: all employees are made up. Not for tax filing.;
+%let WELLNESS_NOTE = Tiers and dollar values are made up. Legal limits on incentives are not tested: the files hold no premiums.;
 
 /* The yearly answer, for the titles below. */
 proc sql noprint;
@@ -38,9 +42,9 @@ proc sql noprint;
 quit;
 
 /* ===========================================================================
-   4.1  ODS EXCEL — MULTI-SHEET COMPLIANCE WORKBOOK
+   4.1  ODS EXCEL — MULTI-SHEET WORKBOOK
    =========================================================================== */
-%AUDIT_LOG(step=REPORT_ODS_EXCEL, status=START, msg=Generating Excel compliance workbook);
+%AUDIT_LOG(step=REPORT_ODS_EXCEL, status=START, msg=Generating Excel workbook);
 
 ods excel file    = "&EXCEL_FILE."
   options(
@@ -61,28 +65,35 @@ ods excel file    = "&EXCEL_FILE."
 ods excel options(sheet_name='Monthly FTE Dashboard' tab_color='cx003087');
 
 title1 j=c height=14pt
-  "Healthcare Payer Analytics — ACA Compliance Dashboard";
+  "ACA Employer Mandate — Full-Time Equivalents (FTE) by Month";
 title2 j=c height=11pt
   "Reporting Year: &G_ACA_REPORTING_YR. | Generated: &REPORT_DATE_LABEL.";
-footnote1 j=l height=8pt
-  "Source: HR Payroll Feed | Average FTE: &_avg_fte. | Large employer (average of 50 or more): &_is_ale.";
+footnote1 j=l height=8pt "&PRACTICE_NOTE.";
 footnote2 j=l height=8pt
+  "Average FTE: &_avg_fte. | Large employer (average of 50 or more): &_is_ale.";
+footnote3 j=l height=8pt
   "ACA Reference: IRC §4980H | FTE Threshold: &G_FTE_THRESHOLD_HRS. hrs/month";
 
 proc report data=GOLD.org_monthly_fte nowd style(report)=[cellpadding=4];
   columns MONTH_LABEL EMPLOYEE_COUNT FULLTIME_HEADCOUNT TOTAL_FTE_UNITS;
 
-  define MONTH_LABEL        / display 'Month'
+  /* REMEMBER: a summary row is empty under a DISPLAY column. Numbers need an
+     ANALYSIS statistic. MEAN, because adding up 12 monthly headcounts counts
+     the same people 12 times. */
+  define MONTH_LABEL        / order order=data 'Month'
     style(column) = [width=10 just=left];
-  define EMPLOYEE_COUNT     / display 'Total Employees'
+  define EMPLOYEE_COUNT     / analysis mean 'Total Employees' format=best5.
     style(column) = [just=right];
-  define FULLTIME_HEADCOUNT / display 'FT Headcount (≥130 hrs)'
+  define FULLTIME_HEADCOUNT / analysis mean "FT Headcount (≥&G_FTE_THRESHOLD_HRS. hrs)" format=best5.
     style(column) = [just=right];
-  define TOTAL_FTE_UNITS    / display 'Total FTE Units'
+  define TOTAL_FTE_UNITS    / analysis mean 'Total FTE Units'
     format=8.2 style(column) = [just=right];
 
-  /* Grand-total row */
   rbreak after / summarize style=[fontweight=bold background=cxE2EFDA];
+  /* MONTH_LABEL holds 3 characters, so a longer label would be cut. */
+  compute after;
+    MONTH_LABEL = 'AVG';
+  endcomp;
 run;
 
 /* ---------------------------------------------------------------------------
@@ -92,8 +103,9 @@ run;
 ods excel options(sheet_name='1095-C Offer Code Summary' tab_color='cx28A745');
 
 title1 "ACA Form 1095-C — Line 14 Offer Code Distribution";
-title2 "Reporting Year: &G_ACA_REPORTING_YR.";
-footnote1 j=l height=8pt
+title2 "Reporting Year: &G_ACA_REPORTING_YR. | All employees | VARIES: the code changes during the year";
+footnote1 j=l height=8pt "&PRACTICE_NOTE.";
+footnote2 j=l height=8pt
   "Line 14 Reference: IRS Instructions for Forms 1094-C and 1095-C";
 
 proc tabulate data=GOLD.aca_1095c_determination format=comma8.0;
@@ -110,21 +122,22 @@ proc tabulate data=GOLD.aca_1095c_determination format=comma8.0;
 
   /* Penalty-risk sub-table */
   table
-    PENALTY_RISK_FLAG=' ',
-    N='Employees at §4980H(b) Penalty Risk'
+    PENALTY_RISK_FLAG='At Penalty Risk?',
+    N='Employee Count'
     / box = 'Penalty Risk Summary';
 run;
 
 /* ---------------------------------------------------------------------------
    Sheet 3: Employee-Level 1095-C Detail
-   Full employee roster with all 1095-C fields for filing review.
+   Employees who are full-time in at least one month: those a form is due for.
    --------------------------------------------------------------------------- */
 ods excel options(sheet_name='Employee 1095-C Detail' tab_color='cxFFC107');
 
-title1 "Employee-Level Form 1095-C Filing Detail";
-title2 "Reporting Year: &G_ACA_REPORTING_YR. | All ACA Full-Time Employees";
+title1 "Employee-Level Form 1095-C Detail";
+title2 "Reporting Year: &G_ACA_REPORTING_YR. | Full-time in at least one month";
+footnote1 j=l height=8pt "&PRACTICE_NOTE.";
 
-proc report data=GOLD.aca_1095c_determination nowd;
+proc report data=GOLD.aca_1095c_determination (where=(ACA_FULLTIME_EMPLOYEE = 'Y')) nowd;
   columns EMPLOYEE_ID LAST_NAME FIRST_NAME STATE_CD JOB_CLASS EMP_STATUS
           ACA_FULLTIME_EMPLOYEE MONTHS_FULLTIME AVG_MONTHLY_HOURS
           LINE_14_OFFER_CODE LINE_16_SAFE_HBR
@@ -158,23 +171,21 @@ run;
 
 /* ---------------------------------------------------------------------------
    Sheet 4: Wellness Incentive Summary
-   Tier distribution with ACA tobacco-program compliance flags.
+   Points and made-up incentive values per tier.
    --------------------------------------------------------------------------- */
 ods excel options(sheet_name='Wellness Incentive Summary' tab_color='cx6F42C1');
 
-title1 "Employee Wellness Incentive Program — Tier Summary";
+title1 "Employee Wellness Program — Tier Summary";
 title2 "Reporting Year: &G_ACA_REPORTING_YR. | Max Annual Points: &G_WELLNESS_MAX_PTS.";
-footnote1 j=l height=8pt
-  "ACA Incentive Limit: 30% of annual premium (50% for tobacco-cessation programs)";
+footnote1 j=l height=8pt "&PRACTICE_NOTE.";
+footnote2 j=l height=8pt "&WELLNESS_NOTE.";
 
 proc report data=GOLD.wellness_incentive_summary nowd;
-  columns INCENTIVE_TIER ACA_TOBACCO_COMPLIANT N
+  columns INCENTIVE_TIER N
           TOTAL_RAW_PTS TOTAL_CAPPED_PTS INCENTIVE_VALUE_USD TOTAL_EVENTS;
 
   define INCENTIVE_TIER        / group 'Incentive Tier'
     style(column)=[font_weight=bold];
-  define ACA_TOBACCO_COMPLIANT / group 'Tobacco Compliant?'
-    style(column)=[just=center];
   define N                     / 'Employee Count' format=comma8.0;
   define TOTAL_RAW_PTS         / analysis mean 'Avg Raw Points' format=8.1;
   define TOTAL_CAPPED_PTS      / analysis mean 'Avg Capped Points' format=8.1;
@@ -183,7 +194,8 @@ proc report data=GOLD.wellness_incentive_summary nowd;
 
   /* Color-code tiers */
   compute INCENTIVE_TIER;
-    select (INCENTIVE_TIER);
+    /* _BREAK_ is blank on ordinary rows, so the summary row keeps its own color. */
+    if missing(_break_) then select (INCENTIVE_TIER);
       when ('PLATINUM') call define(_col_, 'style', 'style=[background=cxE0E0E0]');
       when ('GOLD')     call define(_col_, 'style', 'style=[background=cxFFF3CD]');
       when ('SILVER')   call define(_col_, 'style', 'style=[background=cxF8F9FA]');
@@ -192,6 +204,9 @@ proc report data=GOLD.wellness_incentive_summary nowd;
   endcomp;
 
   rbreak after / summarize style=[fontweight=bold background=cxE2EFDA];
+  compute after;
+    INCENTIVE_TIER = 'ALL';
+  endcomp;
 run;
 
 ods excel close;
@@ -200,10 +215,9 @@ ods excel close;
            msg=%str(Excel workbook written to &EXCEL_FILE.));
 
 /* ===========================================================================
-   4.2  ODS PDF — REGULATORY COMPLIANCE REPORT
-        A formal, bookmarked PDF for regulatory audit submission.
+   4.2  ODS PDF — PRACTICE REPORT WITH BOOKMARKS
    =========================================================================== */
-%AUDIT_LOG(step=REPORT_ODS_PDF, status=START, msg=Generating PDF regulatory report);
+%AUDIT_LOG(step=REPORT_ODS_PDF, status=START, msg=Generating PDF report);
 
 options nodate nonumber;
 
@@ -218,24 +232,23 @@ ods escapechar='^';
 ods pdf text =
   "^{style[fontsize=20pt fontweight=bold just=c]ACA Employer Shared Responsibility}";
 ods pdf text =
-  "^{style[fontsize=20pt fontweight=bold just=c]Compliance Report}";
+  "^{style[fontsize=20pt fontweight=bold just=c]Practice Report}";
 ods pdf text = " ";
-ods pdf text =
-  "^{style[fontsize=14pt just=c]Healthcare Payer Analytics Organization}";
 ods pdf text =
   "^{style[fontsize=12pt just=c]Reporting Year: &G_ACA_REPORTING_YR.}";
 ods pdf text =
   "^{style[fontsize=10pt just=c color=gray]Generated: &REPORT_DATE_LABEL.}";
 ods pdf text = " ";
 ods pdf text =
-  "^{style[fontsize=9pt just=c color=darkred fontweight=bold]CONFIDENTIAL — For Regulatory Filing Purposes Only}";
+  "^{style[fontsize=9pt just=c color=darkred fontweight=bold]&PRACTICE_NOTE.}";
 ods pdf text = " ";
 ods pdf text =
-  "^{style[fontsize=8pt just=c color=gray]Prepared pursuant to IRC §4980H | IRS Publication 5196}";
+  "^{style[fontsize=8pt just=c color=gray]Simplified rules of IRC §4980H. docs/ACA_RULES.md lists the limits.}";
 
 /* -------- Section 1: ALE Determination ---------------------------------- */
 ods proclabel "Section 1: ALE Determination";
 
+footnote1 j=l height=8pt "&PRACTICE_NOTE.";
 title1 height=14pt "Section 1: Applicable Large Employer (ALE) Determination";
 title2 height=10pt
   "Average FTE of the 12 months: &_avg_fte. | ALE (average of 50 or more): &_is_ale.";
@@ -246,16 +259,17 @@ proc report data=GOLD.org_monthly_fte nowd
 
   columns MONTH_LABEL EMPLOYEE_COUNT FULLTIME_HEADCOUNT TOTAL_FTE_UNITS;
 
-  define MONTH_LABEL        / display 'Reporting Month';
-  define EMPLOYEE_COUNT     / display 'Total Employees';
-  define FULLTIME_HEADCOUNT / display 'Full-Time Headcount';
-  define TOTAL_FTE_UNITS    / display 'FTE Units (IRC §4980H)' format=8.2;
+  define MONTH_LABEL        / order order=data 'Reporting Month';
+  define EMPLOYEE_COUNT     / analysis mean 'Total Employees' format=best5.;
+  define FULLTIME_HEADCOUNT / analysis mean 'Full-Time Headcount' format=best5.;
+  define TOTAL_FTE_UNITS    / analysis mean 'FTE Units (IRC §4980H)' format=8.2;
 
   rbreak after / summarize
     style=[fontweight=bold background=cxE2EFDA];
 
+  /* MONTH_LABEL holds 3 characters, so a longer label would be cut. */
   compute after;
-    MONTH_LABEL = 'FULL YEAR TOTAL';
+    MONTH_LABEL = 'AVG';
   endcomp;
 run;
 
@@ -264,9 +278,9 @@ ods proclabel "Section 2: Form 1095-C Statistics";
 
 title1 height=14pt "Section 2: Form 1095-C — Offer of Coverage Statistics";
 title2 height=10pt
-  "Employer is required to furnish 1095-C to each ACA full-time employee";
+  "Employees who are full-time in at least one month. VARIES: the code changes during the year.";
 
-proc report data=GOLD.aca_1095c_determination nowd
+proc report data=GOLD.aca_1095c_determination (where=(ACA_FULLTIME_EMPLOYEE = 'Y')) nowd
   style(report) = [rules=all frame=box]
   style(header) = [background=cx003087 color=white fontweight=bold just=center];
 
@@ -287,7 +301,27 @@ ods proclabel "Section 3: IRC §4980H Penalty Risk";
 
 title1 height=14pt "Section 3: §4980H(b) Employer Penalty Risk Assessment";
 title2 height=10pt
-  "Employees with offer code 1H who are ACA full-time represent potential penalty exposure";
+  "Exposed: full-time in a month and no line 16 code. At risk: exposed, and a large employer.";
+
+/* The list below prints nothing when nobody is at risk, so show the counts first. */
+proc sql;
+  create table work.penalty_summary as
+  select "&_is_ale." as IS_ALE length=1,
+         sum(MONTHS_EXPOSED > 0)      as N_EXPOSED,
+         sum(PENALTY_RISK_FLAG = 'Y') as N_AT_RISK
+  from GOLD.aca_1095c_determination;
+quit;
+
+proc report data=work.penalty_summary nowd
+  style(report) = [rules=all frame=box]
+  style(header) = [background=cx003087 color=white fontweight=bold just=center];
+
+  columns IS_ALE N_EXPOSED N_AT_RISK;
+
+  define IS_ALE    / display 'Large Employer?' style(column)=[just=center];
+  define N_EXPOSED / display 'Employees Exposed';
+  define N_AT_RISK / display 'Employees at Penalty Risk';
+run;
 
 proc report data=GOLD.aca_1095c_determination (where=(PENALTY_RISK_FLAG='Y')) nowd
   style(report) = [rules=all frame=box]
@@ -307,26 +341,28 @@ proc report data=GOLD.aca_1095c_determination (where=(PENALTY_RISK_FLAG='Y')) no
   define LINE_16_SAFE_HBR    / display 'Line 16' style(column)=[just=center];
 run;
 
-/* -------- Section 4: Wellness Program Compliance Summary ---------------- */
-ods proclabel "Section 4: Wellness Program Compliance";
+/* -------- Section 4: Wellness Program ----------------------------------- */
+ods proclabel "Section 4: Wellness Program";
 
-title1 height=14pt "Section 4: Wellness Incentive Program — ACA Compliance Summary";
-title2 height=10pt
-  "ACA limit: incentives ≤ 30% of total plan premium (50% for tobacco-cessation)";
+title1 height=14pt "Section 4: Wellness Program — Tier Summary";
+title2;
+footnote2 j=l height=8pt "&WELLNESS_NOTE.";
 
 proc report data=GOLD.wellness_incentive_summary nowd
   style(report) = [rules=all frame=box]
   style(header) = [background=cx003087 color=white fontweight=bold just=center];
 
-  columns INCENTIVE_TIER N TOTAL_CAPPED_PTS INCENTIVE_VALUE_USD ACA_TOBACCO_COMPLIANT;
+  columns INCENTIVE_TIER N TOTAL_CAPPED_PTS INCENTIVE_VALUE_USD;
 
   define INCENTIVE_TIER       / group 'Incentive Tier' style(column)=[font_weight=bold];
   define N                    / 'Employees' format=comma8.0;
   define TOTAL_CAPPED_PTS     / analysis mean 'Avg Points (Capped)' format=8.1;
   define INCENTIVE_VALUE_USD  / analysis sum  'Total Incentive Value ($)' format=dollar10.0;
-  define ACA_TOBACCO_COMPLIANT/ group 'Tobacco Compliant?' style(column)=[just=center];
 
   rbreak after / summarize style=[fontweight=bold background=cxE2EFDA];
+  compute after;
+    INCENTIVE_TIER = 'ALL';
+  endcomp;
 run;
 
 ods pdf close;
