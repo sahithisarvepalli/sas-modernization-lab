@@ -5,6 +5,7 @@ or fixes something real. Entries describe this repo only.
 
 | Date | Change | What it shows | Lesson |
 | --- | --- | --- | --- |
+| 2026-12 | Reports say what they show: practice data, average rows, only employees a form is due for, no wellness compliance claim | `PROC REPORT` summary rows with `ANALYSIS MEAN`; a count shown even when it is 0 | A report can be wrong while every number in it is right. The compliance flag compared points with points, but the rule is about dollars |
 | 2026-12 | 1095-C codes per employee and month, from what was offered; employer size from the yearly average; new made-up `plan_offers.csv` | Rules in macros, with a SAS test whose answers were worked out by hand first | One code per year hid that a person who left in August was full-time and covered until then. Dates compared with `today()` made old results change |
 | 2026-12 | Bad data now stops the pipeline: fixed CSV column types, unique-key, overlap and hours checks, real `WARNING:` lines, one run ID per run | Five check macros with a SAS test for each kind of bad data | A check that only prints `WARN:` is read by nobody. Replacing a missing value with 0 hides the problem and can change the result |
 | 2026-12 | Study examples e01, e05, e19, e25, e36 and e37 fixed after their first run in SAS OnDemand | Each failure traced to one cause and marked `REMEMBER` in its example | Code that has only been read is not tested. Five were mistakes in the code; e19 expected the wrong result from `PROC FREQ` |
