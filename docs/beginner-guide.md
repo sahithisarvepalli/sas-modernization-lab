@@ -2,8 +2,16 @@
 
 What this project does and why, for someone who has never seen SAS or US health insurance rules.
 
-Read [Start here](https://github.com/sahithisarvepalli/sahithisarvepalli/blob/main/docs/start-here.md)
-first. It explains joins, data checks, Git and CI, which this guide uses without explaining them again.
+## Words to Know First
+
+| Word | Meaning |
+| --- | --- |
+| Pipeline | Steps that turn raw files into results, the same way every time |
+| Key | The column that identifies a row, such as a claim number |
+| Join | Looking up a row of one table in another, such as a claim's member to find the region |
+| Branch, pull request, merge | A separate copy of the code to work on, a request to add it to `main`, and adding it |
+| CI | GitHub checks every change by itself |
+| Dev container | A ready-made setup that opens in VS Code, with every tool installed |
 
 On this page:
 
