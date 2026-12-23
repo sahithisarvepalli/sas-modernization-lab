@@ -42,7 +42,8 @@ returns most rows, SAS will (correctly) ignore it.
 ## In This Repo
 
 - [`pipeline_config.sas`](../../src/pipeline/pipeline_config.sas) sets `fullstimer` and
-  `compress=binary` globally. Is binary compression right for every dataset here?
+  `compress=no`. It used to compress every dataset, which made these small ones larger. When would
+  you turn it on?
 - [`clean_bronze_to_silver.sas`](../../src/pipeline/clean_bronze_to_silver.sas): hash lookup instead of sort-merge.
 - The indexed vs. unindexed `_METHOD` comparison is part of
   [Build 4](../exercises/build_4_module_a.md).

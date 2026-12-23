@@ -59,7 +59,7 @@ Raw CSVs become Bronze, Silver and Gold datasets and then Excel and PDF reports.
 | `src/macros/` logging and validation helpers | Built (`%validate_ds`, [Build 3](study/exercises/build_3_validation_macro.md)) |
 | Modules A, B, C | Stubs ([Build 4 to 6](docs/ROADMAP.md)) |
 | SAS tests | [`tests/`](tests/README.md): the data checks and the ACA rules in `src/macros/` |
-| Saved SAS OnDemand logs | Pipeline and SAS tests saved and checked in CI; none yet for the study examples |
+| Saved SAS OnDemand logs | Pipeline, SAS tests and all 41 study examples, checked in CI |
 | SASPy and Viya REST helpers | Built, not tested against a live SAS server |
 | `make sas-run`: SASPy runs programs in SAS OnDemand and saves their logs | Built and used for the saved logs |
 | Execution notebook | Planned, not in the repo yet |
