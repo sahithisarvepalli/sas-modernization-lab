@@ -236,7 +236,7 @@ Each log records a fingerprint (SHA-256) of every file that was used. If someone
 running it again, the fingerprints no longer match and the check on GitHub fails. This catches forgotten
 runs. It would not catch someone who edits a log on purpose.
 
-You can read the two saved logs in [`results/logs/`](../results/logs/). In the
+You can read the saved logs in [`results/logs/`](../results/logs/). In the
 [test log](../results/logs/tests/test_validate_ds.log), search for `PASS`:
 
 ```text
@@ -324,8 +324,7 @@ make lint test validate
   - Employer size should come from the year before. The files have only 2024, so the project uses that.
   - Payroll has no leaving date. The project takes the last month with hours.
   - Some codes are left out. [ACA_RULES.md](ACA_RULES.md#limits) lists them.
-- **Modules A, B and C are empty frames** for future exercises.
-- **The study examples have no saved logs yet**, so GitHub has not seen proof that they run.
+- **Modules A, B and C are empty frames** for future exercises. They have no saved logs.
 
 ## 12. Check Yourself
 

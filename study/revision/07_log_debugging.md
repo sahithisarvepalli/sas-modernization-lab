@@ -27,9 +27,9 @@ can still produce wrong numbers.
 
 ## In This Repo
 
-- [`pipeline_config.sas`](../../src/pipeline/pipeline_config.sas) turns on `MPRINT`,
-  `MLOGIC`, `SYMBOLGEN`, `FULLSTIMER` for every run. Fine for learning; in production you would
-  switch them on per job or per macro. How would you make that a parameter?
+- [`pipeline_config.sas`](../../src/pipeline/pipeline_config.sas) turns on `MPRINT`, `MLOGIC` and
+  `SYMBOLGEN` only when `G_LOG_LVL` is `DEBUG`. `FULLSTIMER` is on for every run.
+  [DEBUG_LOGGING.md](../../docs/DEBUG_LOGGING.md) has the steps.
 - [Debug drills](../debug_drills/drills.md), including drill 7 from this repo's own `ingest_raw_to_bronze.sas`.
 
 ## Check Yourself

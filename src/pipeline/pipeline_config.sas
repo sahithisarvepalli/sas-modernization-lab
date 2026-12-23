@@ -19,11 +19,9 @@
    SECTION 1: Global Options
    ========================================================================== */
 options
-  mprint              /* Echo resolved macro code to the SAS log            */
-  mlogic              /* Trace macro logic (do/end, if/then) in log         */
-  symbolgen           /* Display macro variable substitution values in log  */
+  nomprint nomlogic nosymbolgen  /* Macro tracing; G_LOG_LVL = DEBUG turns it on */
   fullstimer          /* Report full CPU/memory performance metrics          */
-  compress    = binary /* Apply binary compression to all output datasets   */
+  compress    = no     /* Compression makes datasets this small larger      */
   obs         = MAX    /* Always process all records                        */
   errors      = 20     /* Print the first 20 errors only                   */
   fmtsearch   = (work library)
@@ -94,6 +92,12 @@ options nodlcreatedir;
 %let G_FPL_COST_MAX      = 101.94;
 %let G_WELLNESS_MAX_PTS  = 500;
 %let G_LOG_LVL           = INFO;
+/* REMEMBER: MPRINT shows the code a macro wrote, MLOGIC its decisions and SYMBOLGEN
+   its values. Turn them on to find a bug, not for every run: they hide the lines
+   that matter. */
+%if &G_LOG_LVL. = DEBUG %then %do;
+  options mprint mlogic symbolgen;
+%end;
 
 /* Forget errors from before this program, so %validate_no_errors sees only its own. */
 %let syscc = 0;

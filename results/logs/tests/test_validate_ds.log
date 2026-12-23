@@ -2,29 +2,29 @@ NOTE: PROCEDURE PRINTTO used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              113.76k
-      OS Memory           15780.00k
-      Timestamp           12/23/2026 09:29:00 AM
-      Step Count                        61  Switch Count  0
+      memory              111.59k
+      OS Memory           15524.00k
+      Timestamp           12/23/2026 09:39:18 AM
+      Step Count                        69  Switch Count  0
       Page Faults                       0
       Page Reclaims                     16
       Page Swaps                        0
       Voluntary Context Switches        8
       Involuntary Context Switches      0
       Block Input Operations            0
-      Block Output Operations           8
+      Block Output Operations           0
       
 
 
-NOTE: [save_log] START tests/test_validate_ds commit=b559ef3229d08ca99355c010d06411e0e1197315 sas=9.04.01M9P060525
+NOTE: [save_log] START tests/test_validate_ds commit=2b06a73a99d4b8755b1cf958a1dc5fc973736b60 sas=9.04.01M9P060525
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.00 seconds
-      memory              414.53k
-      OS Memory           15780.00k
-      Timestamp           12/23/2026 09:29:00 AM
-      Step Count                        62  Switch Count  0
+      memory              416.03k
+      OS Memory           15524.00k
+      Timestamp           12/23/2026 09:39:18 AM
+      Step Count                        70  Switch Count  0
       Page Faults                       0
       Page Reclaims                     14
       Page Swaps                        0
@@ -37,20 +37,20 @@ NOTE: DATA statement used (Total process time):
 
 NOTE: [save_log] SOURCE tests/test_validate_ds.sas sha256=a7fdb5e9df4afffa60a2a67a03b5220d25b03fb44728a0b2f0c93e749b72006a
 NOTE: [save_log] SOURCE src/macros/aca_rules.sas sha256=d8f353b8fc24247a0499ac7a8e29786c466359d7574a6295ecfb7c9f4fd0caef
-NOTE: [save_log] SOURCE src/macros/logging.sas sha256=fee574b12dcd768d2f5b5df2127c52d345905c59007a7b5a9bde4742c0429df5
+NOTE: [save_log] SOURCE src/macros/logging.sas sha256=aa19db7435e30a12b38df2b29c86782f3c0641e32a5bc0627ffec4eb25be89ce
 NOTE: [save_log] SOURCE src/macros/validation.sas sha256=9036335251b7f4b418d013094dcb1b74e0b3c88bf48a160181d5d5bea10786ff
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              615.28k
-      OS Memory           15780.00k
-      Timestamp           12/23/2026 09:29:00 AM
-      Step Count                        63  Switch Count  0
+      memory              614.82k
+      OS Memory           15524.00k
+      Timestamp           12/23/2026 09:39:18 AM
+      Step Count                        71  Switch Count  0
       Page Faults                       0
-      Page Reclaims                     73
+      Page Reclaims                     68
       Page Swaps                        0
-      Voluntary Context Switches        14
+      Voluntary Context Switches        15
       Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           0
@@ -62,14 +62,14 @@ NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              514.89k
-      OS Memory           16040.00k
-      Timestamp           12/23/2026 09:29:00 AM
-      Step Count                        64  Switch Count  2
+      memory              518.56k
+      OS Memory           15784.00k
+      Timestamp           12/23/2026 09:39:18 AM
+      Step Count                        72  Switch Count  2
       Page Faults                       0
       Page Reclaims                     78
       Page Swaps                        0
-      Voluntary Context Switches        9
+      Voluntary Context Switches        8
       Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           264
@@ -82,17 +82,17 @@ NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              876.54k
-      OS Memory           16300.00k
-      Timestamp           12/23/2026 09:29:00 AM
-      Step Count                        65  Switch Count  2
+      memory              878.92k
+      OS Memory           16044.00k
+      Timestamp           12/23/2026 09:39:18 AM
+      Step Count                        73  Switch Count  2
       Page Faults                       0
       Page Reclaims                     127
       Page Swaps                        0
       Voluntary Context Switches        8
       Involuntary Context Switches      0
       Block Input Operations            0
-      Block Output Operations           272
+      Block Output Operations           264
       
 
 
@@ -101,11 +101,11 @@ NOTE: The data set WORK.TV_CLAIMS has been updated.  There were 0 observations r
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
-      system cpu time     0.01 seconds
-      memory              594.81k
-      OS Memory           16040.00k
-      Timestamp           12/23/2026 09:29:00 AM
-      Step Count                        66  Switch Count  0
+      system cpu time     0.00 seconds
+      memory              597.35k
+      OS Memory           15784.00k
+      Timestamp           12/23/2026 09:39:18 AM
+      Step Count                        74  Switch Count  0
       Page Faults                       0
       Page Reclaims                     55
       Page Swaps                        0
@@ -121,12 +121,12 @@ NOTE: View WORK.TV_CLAIMS_V.VIEW used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              5841.70k
-      OS Memory           21164.00k
-      Timestamp           12/23/2026 09:29:00 AM
-      Step Count                        67  Switch Count  7
+      memory              5845.70k
+      OS Memory           20908.00k
+      Timestamp           12/23/2026 09:39:18 AM
+      Step Count                        75  Switch Count  7
       Page Faults                       0
-      Page Reclaims                     46
+      Page Reclaims                     47
       Page Swaps                        0
       Voluntary Context Switches        14
       Involuntary Context Switches      0
@@ -136,14 +136,14 @@ NOTE: View WORK.TV_CLAIMS_V.VIEW used (Total process time):
 NOTE: There were 10 observations read from the data set WORK.TV_CLAIMS.
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.00 seconds
-      memory              5841.70k
-      OS Memory           21164.00k
-      Timestamp           12/23/2026 09:29:00 AM
-      Step Count                        67  Switch Count  8
+      memory              5845.70k
+      OS Memory           20908.00k
+      Timestamp           12/23/2026 09:39:18 AM
+      Step Count                        75  Switch Count  8
       Page Faults                       0
-      Page Reclaims                     141
+      Page Reclaims                     142
       Page Swaps                        0
       Voluntary Context Switches        18
       Involuntary Context Switches      0
@@ -163,6 +163,6 @@ NOTE: [test_validate_ds] case 6: the next line is an expected ERROR and the prog
 ERROR: [validate_ds] mode= must be ABORT or WARN, got [WARNN].
 ERROR: Execution canceled by an %ABORT CANCEL statement.
 NOTE: The SAS System stopped processing due to receiving a CANCEL request.
-2299       
-2300       proc printto;run;
+2613       
+2614       proc printto;run;
 

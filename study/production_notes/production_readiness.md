@@ -14,7 +14,7 @@ and either warns (`mode=WARN`) or stops with `%ABORT CANCEL` (`mode=ABORT`). `%A
 
 | Gap | Why it matters | Production version |
 | --- | --- | --- |
-| Not run in CI | No SAS runtime in CI | [`tests/test_validate_ds.sas`](../../tests/test_validate_ds.sas) is run by hand in SAS OnDemand; a saved log would make it reviewable |
+| Not run in CI | No SAS runtime in CI | [`tests/test_validate_ds.sas`](../../tests/test_validate_ds.sas) runs in SAS OnDemand; CI checks its saved log |
 | Counts only | Row counts miss bad keys and nulls | Built as separate checks in the same file: `%validate_key`, `%validate_none`, `%validate_header`, `%validate_no_errors` |
 
 ## `%AUDIT_LOG` (`pipeline_config.sas`)

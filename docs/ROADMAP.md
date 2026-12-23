@@ -15,4 +15,5 @@ criteria. An item moves to "Built" in the README only when its code is merged.
 | 7 | Late-correction (restatement) path with audit trail | [build_7](../study/exercises/build_7_restatement.md) |
 | 8 | Healthcare flow in SAS then Python, with a parity check | [build_8](../study/exercises/build_8_migration_parity.md) |
 
-Known limit: no test runs SAS code yet. CI checks SAS files statically only.
+Known limit: CI cannot run SAS. The SAS tests run in SAS OnDemand, and CI checks their saved logs. The
+three modules are stubs, so no log is required for them yet.

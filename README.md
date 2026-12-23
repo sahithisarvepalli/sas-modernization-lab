@@ -59,7 +59,7 @@ Raw CSVs become Bronze, Silver and Gold datasets and then Excel and PDF reports.
 | `src/macros/` logging and validation helpers | Built (`%validate_ds`, [Build 3](study/exercises/build_3_validation_macro.md)) |
 | Modules A, B, C | Stubs ([Build 4 to 6](docs/ROADMAP.md)) |
 | SAS tests | [`tests/`](tests/README.md): the data checks and the ACA rules in `src/macros/` |
-| Saved SAS OnDemand logs | Pipeline and SAS tests saved and checked in CI; none yet for the study examples |
+| Saved SAS OnDemand logs | Pipeline, SAS tests and all 41 study examples, checked in CI |
 | SASPy and Viya REST helpers | Built, not tested against a live SAS server |
 | `make sas-run`: SASPy runs programs in SAS OnDemand and saves their logs | Built and used for the saved logs |
 | Execution notebook | Planned, not in the repo yet |
@@ -88,6 +88,7 @@ On Windows, or to set up without the container, see
 
 - [`docs/beginner-guide.md`](docs/beginner-guide.md): new here? The whole project from the basics
 - [`docs/SAS_ONDEMAND.md`](docs/SAS_ONDEMAND.md): the SAS OnDemand workflow, end to end
+- [`docs/DEBUG_LOGGING.md`](docs/DEBUG_LOGGING.md): turn on macro tracing to find a bug
 - [`docs/DEV_ENVIRONMENT.md`](docs/DEV_ENVIRONMENT.md): dev container, Windows and WSL, local setup
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): how the pieces connect
 - [`docs/ACA_RULES.md`](docs/ACA_RULES.md): ACA rules, 1095-C codes, SAS techniques
