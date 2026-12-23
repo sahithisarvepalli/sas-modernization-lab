@@ -14,7 +14,7 @@ On this page:
 5. [Follow Three Employees Through the Pipeline](#5-follow-three-employees-through-the-pipeline)
 6. [How We Know It Ran](#6-how-we-know-it-ran)
 7. [The Study Guide](#7-the-study-guide)
-8. [How It Got Here](#8-how-it-got-here)
+8. [Best Practices to Take Away](#8-best-practices-to-take-away)
 9. [Run It Yourself](#9-run-it-yourself)
 10. [Where to Find Things](#10-where-to-find-things)
 11. [What It Does Not Do](#11-what-it-does-not-do)
@@ -254,21 +254,18 @@ A good order for a beginner:
 
 Comments marked `REMEMBER:` hold the points worth keeping.
 
-## 8. How It Got Here
+## 8. Best Practices to Take Away
 
-| When | What was added | Why |
-| --- | --- | --- |
-| July 2026 | The pipeline, the dev container and the first checks | A working example to learn from |
-| December | Study guide, examples and drills | Turn the code into something to study |
-| December | Log checks | Without SAS on GitHub, the log is the only proof |
-| December | `%validate_ds` and its test | The first macro with a test of its own |
-| December | New folder layout | Files were named `00` to `04`. Names that say what a program does are easier to follow |
-| December | `make sas-run` | Copying code and logs by hand was slow and easy to forget |
+You can use these in any SAS project.
 
-The first real run paid off at once. It showed that some code never finished: an `%IF` without `%DO`, which
-looked fine to every check on GitHub. **Reading code is not the same as running it.**
-
-[PROGRESS_LOG.md](PROGRESS_LOG.md) has the lesson from each change.
+- **Keep the raw data.** With Bronze, Silver and Gold you can trace a wrong number back to its source.
+- **Explain every change in row count.** 104 rows became 103 for a reason you can name.
+- **Run the code.** Reading it does not show that it works. The log does.
+- **Test that a check complains.** Give it bad data on purpose.
+- **Name programs by what they do.** `clean_bronze_to_silver.sas` needs no explanation.
+- **Keep limits in one place.** The 130 hours are set once, in `pipeline_config.sas`.
+- **Never type your home folder into a program.** The code finds the repo through `PROJECT_ROOT`, so it runs for
+  anyone.
 
 ## 9. Run It Yourself
 
