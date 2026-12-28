@@ -13,7 +13,7 @@ run. CI has no SAS. Python exists only to check the SAS.
 | `results/logs/` | Saved SAS OnDemand logs | Same path as the program: `results/logs/<program path>.log` |
 | `results/reports/` | ODS output | Written by the pipeline; git-ignored, never committed |
 | `ondemand/` | SAS programs that run in SAS OnDemand | `get_repo`, `check_setup`, `save_logs`, `zip_results` |
-| `study/` | Field guide and examples e01 to e41 | Each example runs as one file |
+| `study/` | Field guide and examples e01 to e43 | Each example runs as one file |
 | `ci/` | Python CI checks and their pytest tests | Standard library only |
 | `integrations/python/` | `make sas-run`, `sas-login` and `sas-check`; Viya helpers | CI tests it without SAS and never connects; add nothing here unasked |
 

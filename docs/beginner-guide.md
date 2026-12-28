@@ -33,7 +33,7 @@ On this page:
 It is a place to learn and show SAS. It has three parts:
 
 - **A pipeline** that takes made-up employee records and applies US health insurance rules for employers.
-- **A study guide** with 41 short examples, exercises and debugging practice.
+- **A study guide** with 43 short examples, exercises and debugging practice.
 - **A way to prove that the code runs**, although GitHub has no SAS.
 
 ## 2. SAS in Ten Minutes
@@ -255,7 +255,7 @@ data, so you can paste it into SAS Studio and run it.
 
 | Part | What it is |
 | --- | --- |
-| [`examples/`](../study/examples/README.md) | 41 worked examples, `e01` to `e41` |
+| [`examples/`](../study/examples/README.md) | 43 worked examples, `e01` to `e43` |
 | [`revision/`](../study/revision/) | Ten topic pages for looking things up |
 | [`debug_drills/`](../study/debug_drills/drills.md) | Broken code to repair, with answers |
 | [`exercises/`](../study/exercises/) | Eight larger things to build |

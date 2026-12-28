@@ -20,7 +20,7 @@ sas-modernization-lab/
 ├── results/             logs/ from SAS OnDemand runs (committed); reports/ (ignored)
 ├── data/                raw/ CSV inputs; processed/ Bronze, Silver, Gold datasets
 ├── ondemand/            SAS programs that run there: get_repo, check_setup, save_logs, zip_results
-├── study/               SAS field guide: topics, examples e01 to e41, drills, builds
+├── study/               SAS field guide: topics, examples e01 to e43, drills, builds
 ├── docs/                Guides and reference
 ├── ci/                  Python checks that CI runs, and their tests
 ├── integrations/python/ SASPy runner for SAS OnDemand; SAS Viya helpers
@@ -59,14 +59,14 @@ Raw CSVs become Bronze, Silver and Gold datasets and then Excel and PDF reports.
 | `src/macros/` logging and validation helpers | Built (`%validate_ds`, [Build 3](study/exercises/build_3_validation_macro.md)) |
 | Modules A, B, C | Stubs ([Build 4 to 6](docs/ROADMAP.md)) |
 | SAS tests | [`tests/`](tests/README.md): the data checks and the ACA rules in `src/macros/` |
-| Saved SAS OnDemand logs | Pipeline, SAS tests and all 41 study examples, checked in CI |
+| Saved SAS OnDemand logs | Pipeline, SAS tests and study examples, checked in CI |
 | SASPy and Viya REST helpers | Built, not tested against a live SAS server |
 | `make sas-run`: SASPy runs programs in SAS OnDemand and saves their logs | Built and used for the saved logs |
 | Execution notebook | Planned, not in the repo yet |
 
 ## Study Guide
 
-[`study/`](study/README.md) is a SAS field guide built on this repo: ten topic pages, 41 worked
+[`study/`](study/README.md) is a SAS field guide built on this repo: ten topic pages, 43 worked
 examples, debug drills, eight build exercises, and production readiness notes. Useful for
 learning or revising SAS Base and Macros.
 

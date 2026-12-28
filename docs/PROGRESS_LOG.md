@@ -5,6 +5,7 @@ or fixes something real. Entries describe this repo only.
 
 | Date | Change | What it shows | Lesson |
 | --- | --- | --- | --- |
+| 2026-12 | Study examples e42 (DS2 packages and threads) and e43 (`PROC SQL` rewritten in FedSQL) | The same rule in a DATA step and in DS2 threads, and the same summary in both SQL procedures, checked with `PROC COMPARE` | A thread knows only its own rows, so its total is a part. The same `WHERE` can count missing values in one mode and skip them in another |
 | 2026-12 | Macro tracing only with `G_LOG_LVL = DEBUG`; `%log_message` writes real `WARNING:` and `ERROR:` lines; modules find the repo through `PROJECT_ROOT` | A SAS test that fails if an error is logged as a note | Tracing filled more than half of the pipeline log, so the lines that matter were hard to find |
 | 2026-12 | Reports say what they show: practice data, average rows, only employees a form is due for, no wellness compliance claim | `PROC REPORT` summary rows with `ANALYSIS MEAN`; a count shown even when it is 0 | A report can be wrong while every number in it is right. The compliance flag compared points with points, but the rule is about dollars |
 | 2026-12 | 1095-C codes per employee and month, from what was offered; employer size from the yearly average; new made-up `plan_offers.csv` | Rules in macros, with a SAS test whose answers were worked out by hand first | One code per year hid that a person who left in August was full-time and covered until then. Dates compared with `today()` made old results change |
