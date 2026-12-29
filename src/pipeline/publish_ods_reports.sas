@@ -259,7 +259,10 @@ ods pdf text =
 /* -------- Section 1: ALE Determination ---------------------------------- */
 ods proclabel "Section 1: ALE Determination";
 
+/* Titles and footnotes carry over between procedures: clear the wellness note
+   left by the last Excel sheet. */
 footnote1 j=l height=8pt "&PRACTICE_NOTE.";
+footnote2;
 title1 height=14pt "Section 1: Applicable Large Employer (ALE) Determination";
 title2 height=10pt
   "Average FTE of the 12 months: &_avg_fte. | ALE (average of 50 or more): &_is_ale.";
