@@ -25,6 +25,7 @@ are set in [`pipeline_config.sas`](../src/pipeline/pipeline_config.sas).
 | Applicable Large Employer (ALE) | The average FTE of the 12 months, rounded down, is 50 or more |
 | Offered or enrolled | Only if the coverage applies to every day of the month |
 | Form 1095-C is due | Full-time in any month of the year |
+| Offer test | In a month, all full-time employees but 5% (or but 5, if more) are offered coverage that includes dependents |
 | Exposed | Full-time in a month and no line 16 code fits |
 | Penalty risk | Exposed in any month, and the employer is an ALE |
 
@@ -55,8 +56,8 @@ The first code that fits is used:
 | `2C` | Enrolled |
 | `2D` | Waiting period: a new employee whose offer starts by the first day of the fourth full month |
 | `2B` | Not full-time |
-| `2G` | Affordable by the federal poverty line: $101.94 a month or less |
-| `2H` | Affordable by rate of pay: at most 8.39% of the hourly rate × 130 |
+| `2G` | Affordable by the federal poverty line: $101.94 a month or less, in a month that passes the offer test |
+| `2H` | Affordable by rate of pay: at most 8.39% of the hourly rate × 130, in a month that passes the offer test |
 | blank | None fits |
 
 8.39% is the limit for plan year 2024. $101.94 is 8.39% of the 2023 poverty line of $14,580, divided by 12.

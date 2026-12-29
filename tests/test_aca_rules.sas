@@ -156,6 +156,61 @@ run;
 %expect_none(case=FTE in February, from=work.ta_fte,
   where=MONTH_NUM = 2 and round(TOTAL_FTE_UNITS, 0.01) ne 9)
 
+/* Every month above passes the offer test: at most two full-time employees
+   go without an offer that covers dependents (A3, and A6 with 1D). */
+%expect_none(case=the ten employees pass the offer test every month, from=work.ta_monthly,
+  where=not MET_95_OFFER)
+
+/* Seven full-time employees, and only C7 is offered coverage for dependents:
+   six go without, more than 5, so the offer test fails. C7's offer is
+   affordable (1A), but line 16 must stay blank. */
+data work.tb_payroll;
+  length EMPLOYEE_ID $ 20 EMP_STATUS $ 20;
+  array hrs{12} HOURS_JAN HOURS_FEB HOURS_MAR HOURS_APR HOURS_MAY HOURS_JUN
+                HOURS_JUL HOURS_AUG HOURS_SEP HOURS_OCT HOURS_NOV HOURS_DEC;
+  HIRE_DATE_SAS = '01MAR2020'd;
+  EMP_STATUS    = 'ACTIVE';
+  HOURLY_RATE   = 40;
+  do _n = 1 to 7;
+    EMPLOYEE_ID = cats('C', _n);
+    do _m = 1 to 12;
+      hrs{_m} = 160;
+    end;
+    output;
+  end;
+  format HIRE_DATE_SAS date9.;
+  drop _n _m;
+run;
+
+data work.tb_offers;
+  length EMPLOYEE_ID OFFERED_TIER $ 20 MIN_VALUE_FLAG $ 1;
+  EMPLOYEE_ID      = 'C7';
+  OFFER_START_SAS  = '01JAN2021'd;
+  OFFER_END_SAS    = .;
+  OFFERED_TIER     = 'EMPLOYEE+FAMILY';
+  MIN_VALUE_FLAG   = 'Y';
+  EMPLOYEE_COST_MO = 50;
+  format OFFER_START_SAS OFFER_END_SAS date9.;
+run;
+
+/* No enrollments: the table exists with its columns and no rows. */
+data work.tb_enrollments;
+  length EMPLOYEE_ID PLAN_CODE COVERAGE_TIER $ 20;
+  format ENROLLMENT_DT_SAS TERMINATION_DT_SAS date9.;
+  call missing(EMPLOYEE_ID, PLAN_CODE, COVERAGE_TIER, ENROLLMENT_DT_SAS, TERMINATION_DT_SAS);
+  stop;
+run;
+
+%aca_monthly(payroll=work.tb_payroll, offers=work.tb_offers, enrollments=work.tb_enrollments,
+             out=work.tb_monthly, year=2024, ft_hours=130, fpl_max=101.94, pay_pct=0.0839)
+
+%expect_none(case=six of seven without an offer fails the offer test, from=work.tb_monthly,
+  where=MET_95_OFFER)
+%expect_none(case=no affordability code in a month that fails the offer test, from=work.tb_monthly,
+  where=EMPLOYEE_ID = 'C7' and not (LINE_14_OFFER_CODE = '1A' and missing(LINE_16_SAFE_HBR)))
+%expect_none(case=no offer and no safe harbor, from=work.tb_monthly,
+  where=EMPLOYEE_ID ne 'C7' and not (LINE_14_OFFER_CODE = '1H' and missing(LINE_16_SAFE_HBR)))
+
 /* The average decides: half the months at 49 and half at 51 is large. 49.99 is not. */
 data work.ta_large work.ta_small;
   do MONTH_NUM = 1 to 12;

@@ -30,6 +30,9 @@ Line 16, why no penalty applies. The first that fits:
   2A  not employed               2C  enrolled
   2D  waiting period of a new employee    2B  not full-time
   2G  affordable, federal poverty line    2H  affordable, rate of pay
+      2G and 2H only in a month that passes the offer test: coverage for the
+      employee and dependents offered to all full-time employees but 5% (or
+      but 5, if more). MET_95_OFFER holds the result.
   blank  none of these: the employer is exposed to a penalty for that month
 Line 15, the employee's monthly share of the cheapest employee-only plan with
 minimum value (EMPLOYEE_COST_MO), only for 1B to 1E; blank for every other code.
@@ -87,10 +90,30 @@ so 1G is not used. Offers that depend on a condition (1J, 1K) are not covered.
       and e.ENROLLMENT_DT_SAS <= h.MONTH_START
       and coalesce(e.TERMINATION_DT_SAS, '31DEC9999'd) >= h.MONTH_END
     order by h.EMPLOYEE_ID, h.MONTH_NUM;
+
+    /* The offer test is for the whole employer, month by month. An offer counts
+       only if it covers dependents (1C, 1E or 1A), with or without minimum value. */
+    create table work._aca_offer_test as
+    select MONTH_NUM,
+           sum(FULL_TIME) as FT_EMPLOYEES,
+           sum(case when FULL_TIME and OFFERED
+                     and OFFERED_TIER in ('EMPLOYEE+DEPENDENTS', 'EMPLOYEE+FAMILY')
+                    then 1 else 0 end) as FT_OFFERED_DEPENDENTS
+    from work._aca_joined
+    group by MONTH_NUM;
+
+    create table work._aca_tested as
+    select j.*,
+           (t.FT_EMPLOYEES - t.FT_OFFERED_DEPENDENTS <= max(5, 0.05 * t.FT_EMPLOYEES))
+             as MET_95_OFFER
+    from work._aca_joined as j
+         inner join work._aca_offer_test as t
+         on j.MONTH_NUM = t.MONTH_NUM
+    order by j.EMPLOYEE_ID, j.MONTH_NUM;
   quit;
 
   data &out. (drop=WAITING FPL_OK PAY_OK);
-    set work._aca_joined;
+    set work._aca_tested;
     length LINE_14_OFFER_CODE LINE_16_SAFE_HBR $ 2 EXPOSED_FLAG $ 1;
 
     /* An offer must start by the first day of the fourth full calendar month.
@@ -122,8 +145,10 @@ so 1G is not used. Offers that depend on a condition (1J, 1K) are not covered.
       when (ENROLLED)      LINE_16_SAFE_HBR = '2C';
       when (WAITING)       LINE_16_SAFE_HBR = '2D';
       when (not FULL_TIME) LINE_16_SAFE_HBR = '2B';
-      when (FPL_OK)        LINE_16_SAFE_HBR = '2G';
-      when (PAY_OK)        LINE_16_SAFE_HBR = '2H';
+      /* The IRS instructions allow no affordability code in a month that fails
+         the offer test. */
+      when (FPL_OK and MET_95_OFFER) LINE_16_SAFE_HBR = '2G';
+      when (PAY_OK and MET_95_OFFER) LINE_16_SAFE_HBR = '2H';
       otherwise            LINE_16_SAFE_HBR = ' ';
     end;
 
