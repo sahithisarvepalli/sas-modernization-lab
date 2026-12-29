@@ -43,6 +43,12 @@
              fpl_max=&G_FPL_COST_MAX., pay_pct=&G_AFFORDABLE_PCT.)
 
 %validate_key(ds=GOLD.aca_1095c_monthly, key=EMPLOYEE_ID MONTH_NUM, label=ACA 1095-C Monthly Gold)
+/* Control total: every employee gets exactly 12 months, none lost in the joins. */
+proc sql noprint;
+  select 12 * count(*) format=20. into :_emp_months trimmed from SILVER.hr_payroll_clean;
+quit;
+%validate_ds(ds=GOLD.aca_1095c_monthly, min=&_emp_months., max=&_emp_months.,
+  label=ACA 1095-C Monthly Gold: 12 months per employee)
 /* The feeds contradict each other in these cases, so no code would be right. */
 %validate_none(ds=GOLD.aca_1095c_monthly, label=Months with hours before the hire date,
   where=not EMPLOYED and HOURS_WORKED > 0)

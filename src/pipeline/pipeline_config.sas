@@ -76,13 +76,11 @@ options nodlcreatedir;
 
 %let G_PIPELINE_RUN_DT   = %sysfunc(today(), date9.);
 /* Every program includes this file, so make the ID once and keep it: one run, one
-   ID. run_pipeline.sas clears it at the start. TOD8. writes 05:09:14 where TIME8.
-   writes 5:09:14, so the IDs sort in time order. */
+   ID. run_pipeline.sas clears it at the start. B8601DT15. is fixed width
+   (20261223T093924), so the IDs sort in time order; TOD8. dropped the leading zero
+   before 10 AM and wrote RUN_20261223_93924. */
 %if %length(&G_PIPELINE_RUN_ID.) = 0 %then %do;
-  %let G_PIPELINE_RUN_ID = %sysfunc(catx(_,
-                             RUN,
-                             %sysfunc(today(), yymmddn8.),
-                             %sysfunc(compress(%sysfunc(time(), tod8.), :))));
+  %let G_PIPELINE_RUN_ID = RUN_%sysfunc(datetime(), B8601DT15.);
 %end;
 %let G_ACA_REPORTING_YR  = 2024;
 %let G_FTE_THRESHOLD_HRS = 130;   /* ACA: 30 hrs/wk × 4.333 wks/mo ≈ 130 hrs */
