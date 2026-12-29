@@ -32,19 +32,6 @@
  *          table. Code that adds up partial totals already fits that.
  */
 
- *          the SETUP BEGIN and SETUP END lines, so each file runs on its
- *          own. After editing the block here, run
- *            python ci/sync_example_setup.py
- *          to copy it into the examples. The static checker fails if a copy
- *          drifts.
- *
- * Why not pipeline_config.sas? src/pipeline/pipeline_config.sas needs the repo uploaded
- * and the PROJECT_ROOT environment variable set, and %AUDIT_LOG writes a file
- * under it. The examples stay single files that run in SAS OnDemand as they
- * are. %EX_ASSERT_ROWS keeps the same ds=/min=/max=/label= parameters as
- * %ASSERT_ROWCOUNT but only writes to the log and never stops the session.
- */
-
 /* ---- SETUP BEGIN: copied from study/examples/_setup.sas; edit there, then run ci/sync_example_setup.py ---- */
 /* pipeline_config.sas turns on MPRINT, MLOGIC and SYMBOLGEN. Here they are off so each
    example's log shows only what that example is about. Examples that teach
