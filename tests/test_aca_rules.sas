@@ -1,6 +1,7 @@
 /*
 Purpose: Check the ACA rules in src/macros/aca_rules.sas on ten employees whose
-         codes for every month of 2024 were worked out by hand.
+         codes for every month of 2024 were worked out by hand, plus seven
+         (C1 to C7) for a month that fails the 95% offer test.
 Inputs:  src/macros/aca_rules.sas, found through the PROJECT_ROOT environment
          variable. Makes its own WORK tables.
 Outputs: One "NOTE: [test_aca_rules] PASS ..." line per case, or an ERROR line

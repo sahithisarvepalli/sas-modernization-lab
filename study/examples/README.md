@@ -53,7 +53,7 @@ belongs to. This works for any `.sas` file in the repo, not only the examples. C
 - has no program at the matching path;
 - sits beside its program instead of under `results/logs/`.
 
-An example with no log yet is only listed. Echoed source lines start with a line number, so
+An example with no log fails the check too, so an example that never ran cannot merge. Echoed source lines start with a line number, so
 `%put %str(E)RROR: ...;` in the code never counts; only real output does.
 
 **Saving logs.** Run `make sas-run`
