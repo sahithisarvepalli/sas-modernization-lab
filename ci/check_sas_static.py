@@ -91,6 +91,28 @@ def endless_code_violations(paths: list[Path]) -> list[str]:
     return violations
 
 
+# A statement that starts with * is a comment up to the next semicolon, but the macro
+# processor still resolves % and & inside it, and a stray one swallows the next statement.
+STAR_COMMENT = re.compile(r"(?:\A|;)\s*(\*[^;]*)")
+MACRO_TRIGGER = re.compile(r"[%&][A-Za-z_]\w*")
+
+
+def hidden_macro_violations(paths: list[Path]) -> list[str]:
+    """Find * comment statements that hold a macro call or reference."""
+    violations = []
+    for path in paths:
+        text = _blank(BLOCK_COMMENT, path.read_text(encoding="utf-8"))
+        for match in STAR_COMMENT.finditer(text):
+            trigger = MACRO_TRIGGER.search(match.group(1))
+            if trigger:
+                at = match.start(1) + trigger.start()
+                violations.append(
+                    f"{path}:{_line(text, at)}: {trigger.group()} inside a * comment still runs; "
+                    "use /* */ or %* for comments"
+                )
+    return violations
+
+
 def all_sas_files(root: Path = Path(".")) -> list[Path]:
     """Every .sas file in the repo, outside .git."""
     return sorted(p for p in root.rglob("*.sas") if ".git" not in p.parts)
@@ -126,6 +148,7 @@ def main() -> int:
     # Paths: every .sas file, including the pipeline programs in src/pipeline (Build 1).
     violations.extend(hardcoded_path_violations(all_sas_files()))
     violations.extend(endless_code_violations(all_sas_files()))
+    violations.extend(hidden_macro_violations(all_sas_files()))
 
     # Each example carries its own copy of the shared SETUP block so it runs
     # as a single file; fail if any copy has drifted from _setup.sas.

@@ -42,6 +42,8 @@ def test_clean_repo_passes(repo: Path) -> None:
         ("src/pipeline/bad.sas", "%let root = /opt/lab;\n", "absolute path in %let"),
         ("src/pipeline/bad.sas", "%if &n. > 0 %then\n  %put x;\n", "bad.sas:1: %IF outside"),
         ("src/pipeline/bad.sas", "%log(m=%str(0 to (500]));\nrun;\n", "%log( is never closed"),
+        ("src/macros/bad.sas", HEADER + "* %AUDIT_LOG writes a file\n;\n", "%AUDIT_LOG inside"),
+        ("src/macros/bad.sas", HEADER + "run;\n  * see &root. first;\n", "bad.sas:8: &root inside"),
         ("study/examples/e02_bad.sas", HEADER + SETUP.replace("1", "2"), "SETUP block differs"),
         ("study/examples/e02_bad.sas", HEADER, "expected one SETUP block, found 0"),
     ],
@@ -96,3 +98,16 @@ def test_paths_built_from_the_environment_pass(tmp_path: Path) -> None:
         encoding="utf-8",
     )
     assert static.hardcoded_path_violations([path]) == []
+
+
+def test_plain_and_macro_comments_pass(tmp_path: Path) -> None:
+    sas = tmp_path / "ok.sas"
+    sas.write_text(
+        "* a plain comment;\n"
+        "%* a macro comment that names %AUDIT_LOG;\n"
+        "/* * &x in a block comment */\n"
+        "proc sql; select * from work.a; quit;\n"
+        "data b; x = 2 * &n.; run;\n",
+        encoding="utf-8",
+    )
+    assert static.hidden_macro_violations([sas]) == []
