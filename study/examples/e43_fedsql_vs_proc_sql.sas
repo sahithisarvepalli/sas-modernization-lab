@@ -277,6 +277,18 @@ run;
 %EX_COMPARE_OK(label=e43 share of total vs PROC SQL remerge)
 
 %EX_ASSERT_ROWS(ds=work.e43_one_plan, min=12, max=12, label=e43 TSLIT filter)
+
+/* An inner join drops rows without a word. Count them, so the totals still
+   add up to the input: 48 claims joined plus 12 for plan BAD make 60. */
+proc sql noprint;
+  select sum(n_claims) into :E43_JOINED trimmed from work.e43_fed;
+  select count(*) into :E43_NO_PLAN trimmed
+    from work.e43_claims
+    where plan_cd not in (select plan_cd from work.e43_plans);
+quit;
+%EX_ASSERT_EQ(actual=&E43_NO_PLAN., expected=12, label=e43 claims whose plan is not in the plan table)
+%EX_ASSERT_EQ(actual=%eval(&E43_JOINED. + &E43_NO_PLAN.), expected=60,
+              label=e43 joined claims plus dropped claims add up to the input)
 %EX_ASSERT_EQ(actual=&E43_SMALL_SAS., expected=&E43_EXP_SAS., label=e43 SAS mode counts missing as small)
 %EX_ASSERT_EQ(actual=&E43_SMALL_ANSI., expected=&E43_EXP_ANSI., label=e43 ANSI mode leaves missing out)
 
