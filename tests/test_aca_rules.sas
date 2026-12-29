@@ -129,6 +129,13 @@ run;
 %expect_codes(id=A9, case=offer that costs too much)
 %expect_codes(id=B1, case=enrolled in the middle of March)
 
+/* Line 15: the monthly cost with 1B to 1E, blank with any other code. */
+%expect_none(case=line 15 only with codes 1B to 1E, from=work.ta_monthly,
+  where=(LINE_14_OFFER_CODE in ('1B', '1C', '1D', '1E') and LINE_15_CONTRIB ne EMPLOYEE_COST_MO)
+        or (LINE_14_OFFER_CODE not in ('1B', '1C', '1D', '1E') and not missing(LINE_15_CONTRIB)))
+%expect_none(case=line 15 of a 1E month is the cost of 150, from=work.ta_monthly,
+  where=EMPLOYEE_ID = 'A2' and LINE_15_CONTRIB ne 150)
+
 %expect_none(case=one row per employee and month, from=(select count(*) as n from work.ta_monthly),
   where=n ne 120)
 

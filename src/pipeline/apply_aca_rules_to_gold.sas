@@ -50,6 +50,8 @@
   where=EMPLOYED and ENROLLED and not OFFERED)
 %validate_none(ds=GOLD.aca_1095c_monthly, label=Months without a line 14 code,
   where=missing(LINE_14_OFFER_CODE))
+%validate_none(ds=GOLD.aca_1095c_monthly, label=Months coded 1B to 1E without a line 15 amount,
+  where=LINE_14_OFFER_CODE in ('1B', '1C', '1D', '1E') and missing(LINE_15_CONTRIB))
 
 /* ============================================================
    3.2  EMPLOYER SIZE: FTE PER MONTH, THEN THE YEARLY AVERAGE

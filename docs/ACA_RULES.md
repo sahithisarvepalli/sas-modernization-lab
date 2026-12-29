@@ -40,6 +40,11 @@ are set in [`pipeline_config.sas`](../src/pipeline/pipeline_config.sas).
 | `1F` | Below minimum value |
 | `1H` | No offer, or not employed |
 
+### Line 15: What the Employee Pays
+
+With codes `1B` to `1E` only: the employee's monthly share of the cheapest employee-only plan with minimum
+value (`LINE_15_CONTRIB` in `GOLD.aca_1095c_monthly`). Blank with `1A`, `1F` and `1H`.
+
 ### Line 16: Why No Penalty Applies
 
 The first code that fits is used:
@@ -64,7 +69,6 @@ The first code that fits is used:
 - Plans count as fully insured, so `1G` is not used. Offers that depend on a condition (`1J`, `1K`), union
   plans (`2E`) and the W-2 safe harbor (`2F`) are not covered.
 - Hours are compared per month. The look-back method, which uses a past period, is not covered.
-- Line 15, the monthly cost, is not reported.
 - The legal limits on wellness incentives (30% of the cost of coverage, 50% with a tobacco program) are not
   tested, because the files hold no premiums. The tiers and dollar values are made up.
 

@@ -31,6 +31,8 @@ Line 16, why no penalty applies. The first that fits:
   2D  waiting period of a new employee    2B  not full-time
   2G  affordable, federal poverty line    2H  affordable, rate of pay
   blank  none of these: the employer is exposed to a penalty for that month
+Line 15, the employee's monthly share of the cheapest employee-only plan with
+minimum value (EMPLOYEE_COST_MO), only for 1B to 1E; blank for every other code.
 
 Simplified: a terminated employee counts as employed up to the last month with
 hours, because payroll has no termination date. Plans are taken as fully insured,
@@ -126,6 +128,11 @@ so 1G is not used. Offers that depend on a condition (1J, 1K) are not covered.
     end;
 
     EXPOSED_FLAG = ifc(missing(LINE_16_SAFE_HBR), 'Y', 'N');
+
+    /* The form asks for line 15 with 1B to 1E only; 1A needs none. */
+    if LINE_14_OFFER_CODE in ('1B', '1C', '1D', '1E') then LINE_15_CONTRIB = EMPLOYEE_COST_MO;
+    else LINE_15_CONTRIB = .;
+    format LINE_15_CONTRIB 8.2;
   run;
 %mend aca_monthly;
 
