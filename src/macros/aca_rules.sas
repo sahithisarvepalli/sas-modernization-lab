@@ -203,14 +203,15 @@ so 1G is not used. Offers that depend on a condition (1J, 1K) are not covered.
 %mend aca_fte;
 
 /* The average of the 12 months decides, not any single month, and a fraction is
-   dropped. The law looks at the year before the reporting year; the files hold one
+   dropped: 49.995 is not 50. The 1E-9 only absorbs floating-point error, so an
+   average that is 50 on paper is not read as 49.99999999. The law looks at the year before the reporting year; the files hold one
    year only, so this uses the reporting year. */
 %macro aca_ale(fte=, out=, year=);
   proc sql;
     create table &out. as
     select &year. as REPORTING_YEAR,
            mean(TOTAL_FTE_UNITS) as AVG_FTE_UNITS format=8.2,
-           case when floor(round(mean(TOTAL_FTE_UNITS), 0.01)) >= 50 then 'Y' else 'N' end
+           case when floor(mean(TOTAL_FTE_UNITS) + 1e-9) >= 50 then 'Y' else 'N' end
              as IS_ALE length=1
     from &fte.;
   quit;

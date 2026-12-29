@@ -211,16 +211,21 @@ run;
 %expect_none(case=no offer and no safe harbor, from=work.tb_monthly,
   where=EMPLOYEE_ID ne 'C7' and not (LINE_14_OFFER_CODE = '1H' and missing(LINE_16_SAFE_HBR)))
 
-/* The average decides: half the months at 49 and half at 51 is large. 49.99 is not. */
-data work.ta_large work.ta_small;
+/* The average decides: half the months at 49 and half at 51 is large. 49.99 is
+   not, and neither is 49.995, which rounding to cents first would make 50. */
+data work.ta_large work.ta_small work.ta_edge;
   do MONTH_NUM = 1 to 12;
     TOTAL_FTE_UNITS = 49 + 2 * (MONTH_NUM > 6);
     output work.ta_large;
     TOTAL_FTE_UNITS = 49.99;
     output work.ta_small;
+    TOTAL_FTE_UNITS = 49.995;
+    output work.ta_edge;
   end;
 run;
 %aca_ale(fte=work.ta_large, out=work.ta_large_ale, year=2024)
 %aca_ale(fte=work.ta_small, out=work.ta_small_ale, year=2024)
+%aca_ale(fte=work.ta_edge, out=work.ta_edge_ale, year=2024)
 %expect_none(case=average of 50 is a large employer, from=work.ta_large_ale, where=IS_ALE ne 'Y')
 %expect_none(case=average of 49.99 is not, from=work.ta_small_ale, where=IS_ALE ne 'N')
+%expect_none(case=average of 49.995 is not, from=work.ta_edge_ale, where=IS_ALE ne 'N')
