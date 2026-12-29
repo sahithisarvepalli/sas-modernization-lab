@@ -129,6 +129,9 @@ proc sql;
          e.LINE_14_OFFER_CODE, put(e.LINE_14_OFFER_CODE, $line14d.) as LINE_14_DESC length=80,
          e.LINE_16_SAFE_HBR,   put(e.LINE_16_SAFE_HBR,   $line16d.) as LINE_16_DESC length=60,
          e.MONTHS_EXPOSED,
+         /* Only a large employer (ALE) files Form 1095-C. */
+         case when "&_is_ale." = 'Y' and e.ACA_FULLTIME_EMPLOYEE = 'Y' then 'Y' else 'N' end
+           as FORM_1095C_DUE length=1,
          /* Only a large employer can owe a penalty (IRC 4980H). */
          case when "&_is_ale." = 'Y' and e.MONTHS_EXPOSED > 0 then 'Y' else 'N' end
            as PENALTY_RISK_FLAG length=1
@@ -211,8 +214,9 @@ run;
    3.6  GOLD LAYER SUMMARY  (written to the SAS log)
    ============================================================ */
 proc sql noprint;
-  select sum(ACA_FULLTIME_EMPLOYEE = 'Y'), sum(MONTHS_EXPOSED > 0), sum(PENALTY_RISK_FLAG = 'Y')
-    into :_forms trimmed, :_exposed trimmed, :_penalty trimmed
+  select sum(ACA_FULLTIME_EMPLOYEE = 'Y'), sum(FORM_1095C_DUE = 'Y'),
+         sum(MONTHS_EXPOSED > 0), sum(PENALTY_RISK_FLAG = 'Y')
+    into :_fulltime trimmed, :_forms trimmed, :_exposed trimmed, :_penalty trimmed
     from GOLD.aca_1095c_determination;
 quit;
 
@@ -225,7 +229,7 @@ proc sql noprint;
 quit;
 
 %AUDIT_LOG(step=GOLD_SUMMARY, status=SUCCESS,
-           msg=%str(Average FTE &_avg_fte., large employer &_is_ale., forms due &_forms., employees exposed &_exposed., at penalty risk &_penalty., line 14 months: &_codes.));
+           msg=%str(Average FTE &_avg_fte., large employer &_is_ale., full-time in a month &_fulltime., forms due &_forms., employees exposed &_exposed., at penalty risk &_penalty., line 14 months: &_codes.));
 
 %validate_no_errors(label=Gold stage)
 %AUDIT_LOG(step=GOLD_STAGE_COMPLETE, status=SUCCESS,

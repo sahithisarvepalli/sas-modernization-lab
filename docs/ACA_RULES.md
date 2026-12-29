@@ -24,7 +24,7 @@ are set in [`pipeline_config.sas`](../src/pipeline/pipeline_config.sas).
 | Full-time equivalent (FTE) | Full-time people, plus part-time hours ÷ 120, counting at most 120 hours per person |
 | Applicable Large Employer (ALE) | The average FTE of the 12 months, rounded down, is 50 or more |
 | Offered or enrolled | Only if the coverage applies to every day of the month |
-| Form 1095-C is due | Full-time in any month of the year |
+| Form 1095-C is due | The employer is an ALE and the employee is full-time in any month of the year |
 | Offer test | In a month, all full-time employees but 5% (or but 5, if more) are offered coverage that includes dependents |
 | Exposed | Full-time in a month and no line 16 code fits |
 | Penalty risk | Exposed in any month, and the employer is an ALE |
