@@ -7,6 +7,9 @@ Outputs: One "NOTE: [test_aca_rules] PASS ..." line per case, or an ERROR line
          with FAIL.
 Usage:   make sas-run PROGRAMS=tests/test_aca_rules.sas, on your computer.
          By hand: see tests/test_validate_ds.sas; the steps are the same.
+         Add one to the count below with each new case, so a case that is
+         dropped or never runs fails the CI log check.
+EXPECT-LOG: 26 NOTE [test_aca_rules] PASS
 */
 %include "%sysget(PROJECT_ROOT)/src/macros/aca_rules.sas";
 

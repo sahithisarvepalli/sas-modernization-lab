@@ -16,6 +16,9 @@
  * NOTES    : A failed check stops the run, so nothing is published from bad data.
  *            wellness_activity.csv has one unverified row dated "07", so expect:
  * EXPECT-LOG: 1 WARNING Unverified wellness rows with an unreadable date
+ *            Control totals of the Gold stage on data/raw/, all on one log line.
+ *            CI fails if a change moves them; update them only when it is meant to.
+ * EXPECT-LOG: 1 NOTE large employer N, full-time in a month 17, forms due 0, employees exposed 0, at penalty risk 0, line 14 months: 1A 54 / 1B 36 / 1E 146 / 1H 4
  ******************************************************************************/
 
 /* A new run gets a new run ID; pipeline_config.sas makes it. */
