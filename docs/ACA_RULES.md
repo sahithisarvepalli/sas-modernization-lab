@@ -70,6 +70,12 @@ The first code that fits is used:
 - Plans count as fully insured, so `1G` is not used. Offers that depend on a condition (`1J`, `1K`), union
   plans (`2E`) and the W-2 safe harbor (`2F`) are not covered.
 - Hours are compared per month. The look-back method, which uses a past period, is not covered.
+- Payroll holds hours worked. The law counts hours of service, which include paid leave, so an employee on
+  paid leave can show as part-time here.
+- The rate of pay safe harbor uses the one `HOURLY_RATE` in payroll. The rule uses the lowest rate in the
+  month, and salaried employees are not covered.
+- Exposed is not a penalty. A §4980H(b) penalty needs an employee who got a premium tax credit, and the files
+  hold no such data (`SUBSIDY_ELIGIBLE` is read but not used); no penalty amount is worked out.
 - The legal limits on wellness incentives (30% of the cost of coverage, 50% with a tobacco program) are not
   tested, because the files hold no premiums. The tiers and dollar values are made up.
 

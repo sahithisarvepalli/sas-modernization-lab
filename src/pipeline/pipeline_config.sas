@@ -2,11 +2,8 @@
  * PROGRAM  : pipeline_config.sas
  * PURPOSE  : Global configuration, library assignments (4-layer Medallion
  *            Architecture), and reusable audit/validation macros for the
- *            ACA Healthcare Analytics pipeline.
+ *            ACA employer reporting pipeline.
  * LAYER    : Cross-cutting concern — %include'd by all pipeline stages
- * AUTHOR   : SAS Healthcare Playground
- * VERSION  : 1.0
- * DATE     : 2024
  *
  * MEDALLION LAYERS:
  *   BRONZE  → data/processed/bronze/  (raw SAS datasets from PROC IMPORT)
@@ -30,7 +27,7 @@ options
 /* ==========================================================================
    SECTION 2: Project Root & Library Assignments
    PROJECT_ROOT comes from the environment variable of the same name, set by
-   whoever launches the stage (see README "Running The Pipeline"):
+   whoever launches the stage (see config/.env.example and docs/SAS_ONDEMAND.md):
      batch / saspy : export PROJECT_ROOT=/path/to/sas-modernization-lab
      SAS Studio    : options set=PROJECT_ROOT="/path/to/sas-modernization-lab";
    No default on purpose: a wrong default writes BRONZE/SILVER/GOLD into

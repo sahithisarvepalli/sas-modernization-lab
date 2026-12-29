@@ -1,7 +1,8 @@
-# SAS Healthcare Analytics Playground
+# SAS Modernization Lab
 
-A SAS portfolio and learning lab: an ACA healthcare payer pipeline, reusable macros, SAS tests,
-and the logs from running them in SAS OnDemand for Academics as proof that they work.
+A SAS portfolio and learning lab: an ACA employer reporting pipeline (Form 1095-C), reusable
+macros, SAS tests, and the logs from running them in SAS OnDemand for Academics as evidence that
+they ran.
 
 [![SAS](https://img.shields.io/badge/SAS-9.4-0275d8?logo=sas)](https://www.sas.com)
 [![SAS OnDemand](https://img.shields.io/badge/runs%20in-SAS%20OnDemand%20for%20Academics-0275d8)](docs/SAS_ONDEMAND.md)
@@ -55,7 +56,7 @@ Raw CSVs become Bronze, Silver and Gold datasets and then Excel and PDF reports.
 | Area | Status |
 | --- | --- |
 | ACA pipeline (config, ingest, clean, ACA rules, reports) | Built |
-| `pipeline_config.sas` macros: `%AUDIT_LOG`, `%ASSERT_ROWCOUNT`, `%CHECK_NULLS`, `%PROFILE_DATASET` | Built ([production readiness notes](study/production_notes/production_readiness.md)) |
+| `pipeline_config.sas` macros: `%AUDIT_LOG`, `%ASSERT_ROWCOUNT` | Built and used ([production readiness notes](study/production_notes/production_readiness.md)); `%CHECK_NULLS` and `%PROFILE_DATASET` are there but not called |
 | `src/macros/` logging and validation helpers | Built (`%validate_ds`, [Build 3](study/exercises/build_3_validation_macro.md)) |
 | Modules A, B, C | Stubs ([Build 4 to 6](docs/ROADMAP.md)) |
 | SAS tests | [`tests/`](tests/README.md): the data checks and the ACA rules in `src/macros/` |
