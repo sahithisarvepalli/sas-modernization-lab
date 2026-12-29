@@ -237,6 +237,10 @@ quit;
 %AUDIT_LOG(step=GOLD_SUMMARY, status=SUCCESS,
            msg=%str(Average FTE &_avg_fte., large employer &_is_ale., full-time in a month &_fulltime., forms due &_forms., employees exposed &_exposed., at penalty risk &_penalty., line 14 months: &_codes.));
 
+/* The same totals on a line of their own, printed whatever G_LOG_LVL is.
+   run_pipeline.sas declares this line with EXPECT-LOG, so CI fails if they move. */
+%put NOTE: [GOLD_CONTROL] large employer &_is_ale., full-time in a month &_fulltime., forms due &_forms., employees exposed &_exposed., at penalty risk &_penalty., line 14 months: &_codes.;
+
 %validate_no_errors(label=Gold stage)
 %AUDIT_LOG(step=GOLD_STAGE_COMPLETE, status=SUCCESS,
            msg=%str(All 6 Gold datasets created));
