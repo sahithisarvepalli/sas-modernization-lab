@@ -26,7 +26,8 @@ A ``NOTE:`` that often means a bug (``REVIEW_NOTES``) is printed for a person to
 not fail the check, unless the program declares it.
 
 The pipeline and every SAS test must have a log, so a pull request cannot merge without one.
-Study examples without a log are listed but do not fail, unless ``--require-all`` is given.
+Study examples without a log are listed but do not fail, unless ``--require-all`` is given;
+``make validate`` and CI give it.
 
 Declare an expected line anywhere in the program, usually in its header:
 

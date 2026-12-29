@@ -279,8 +279,8 @@ the raw counts.
 A program is **verified** when all five rows hold and its saved log is committed with CI green.
 
 The `validate` check on a pull request fails until `src/pipeline/run_pipeline.sas` and every
-`tests/test_*.sas` have a passing log of the code in that pull request. A study example may have
-no log yet, but a log it does have must pass too.
+`tests/test_*.sas` and every `study/examples/eNN_*.sas` have a passing log of the code in that
+pull request, so an example that was never run cannot merge.
 
 ## Saving Logs and Outputs
 

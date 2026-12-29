@@ -76,4 +76,4 @@ validate:
 	python ci/check_repo_guardrails.py
 	pre-commit run --all-files
 	@# Last, so a missing log does not hide another problem.
-	python ci/check_sas_logs.py
+	python ci/check_sas_logs.py --require-all

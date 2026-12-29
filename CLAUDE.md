@@ -33,8 +33,9 @@ counts as verified. The README only links to it; keep detail out of the README.
   `python ci/sync_example_setup.py`.
 - You cannot run SAS. Never write, edit or fake a `.log`; ask the user to run `make sas-run`
   (skill `verify-in-sas-ondemand`).
-- CI fails until the pipeline and every SAS test have a log of the current code. After changing
-  `src/`, `tests/` or `data/raw/` it stays red until the user runs `make sas-run`.
+- CI fails until the pipeline, every SAS test and every study example have a log of the current
+  code. After changing `src/`, `tests/`, `data/raw/` or an example it stays red until the user
+  runs `make sas-run`.
 - A SAS login never goes in the repo, GitHub or CI. Only the user runs `make sas-login` and
   `make sas-run`.
 
