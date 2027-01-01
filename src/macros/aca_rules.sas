@@ -30,7 +30,12 @@ Line 16, why no penalty applies. The first that fits:
   2A  not employed               2C  enrolled
   2D  waiting period of a new employee    2B  not full-time
   2G  affordable, federal poverty line    2H  affordable, rate of pay
+      2G and 2H only in a month that passes the offer test: coverage for the
+      employee and dependents offered to all full-time employees but 5% (or
+      but 5, if more). MET_95_OFFER holds the result.
   blank  none of these: the employer is exposed to a penalty for that month
+Line 15, the employee's monthly share of the cheapest employee-only plan with
+minimum value (EMPLOYEE_COST_MO), only for 1B to 1E; blank for every other code.
 
 Simplified: a terminated employee counts as employed up to the last month with
 hours, because payroll has no termination date. Plans are taken as fully insured,
@@ -85,10 +90,30 @@ so 1G is not used. Offers that depend on a condition (1J, 1K) are not covered.
       and e.ENROLLMENT_DT_SAS <= h.MONTH_START
       and coalesce(e.TERMINATION_DT_SAS, '31DEC9999'd) >= h.MONTH_END
     order by h.EMPLOYEE_ID, h.MONTH_NUM;
+
+    /* The offer test is for the whole employer, month by month. An offer counts
+       only if it covers dependents (1C, 1E or 1A), with or without minimum value. */
+    create table work._aca_offer_test as
+    select MONTH_NUM,
+           sum(FULL_TIME) as FT_EMPLOYEES,
+           sum(case when FULL_TIME and OFFERED
+                     and OFFERED_TIER in ('EMPLOYEE+DEPENDENTS', 'EMPLOYEE+FAMILY')
+                    then 1 else 0 end) as FT_OFFERED_DEPENDENTS
+    from work._aca_joined
+    group by MONTH_NUM;
+
+    create table work._aca_tested as
+    select j.*,
+           (t.FT_EMPLOYEES - t.FT_OFFERED_DEPENDENTS <= max(5, 0.05 * t.FT_EMPLOYEES))
+             as MET_95_OFFER
+    from work._aca_joined as j
+         inner join work._aca_offer_test as t
+         on j.MONTH_NUM = t.MONTH_NUM
+    order by j.EMPLOYEE_ID, j.MONTH_NUM;
   quit;
 
   data &out. (drop=WAITING FPL_OK PAY_OK);
-    set work._aca_joined;
+    set work._aca_tested;
     length LINE_14_OFFER_CODE LINE_16_SAFE_HBR $ 2 EXPOSED_FLAG $ 1;
 
     /* An offer must start by the first day of the fourth full calendar month.
@@ -120,12 +145,19 @@ so 1G is not used. Offers that depend on a condition (1J, 1K) are not covered.
       when (ENROLLED)      LINE_16_SAFE_HBR = '2C';
       when (WAITING)       LINE_16_SAFE_HBR = '2D';
       when (not FULL_TIME) LINE_16_SAFE_HBR = '2B';
-      when (FPL_OK)        LINE_16_SAFE_HBR = '2G';
-      when (PAY_OK)        LINE_16_SAFE_HBR = '2H';
+      /* The IRS instructions allow no affordability code in a month that fails
+         the offer test. */
+      when (FPL_OK and MET_95_OFFER) LINE_16_SAFE_HBR = '2G';
+      when (PAY_OK and MET_95_OFFER) LINE_16_SAFE_HBR = '2H';
       otherwise            LINE_16_SAFE_HBR = ' ';
     end;
 
     EXPOSED_FLAG = ifc(missing(LINE_16_SAFE_HBR), 'Y', 'N');
+
+    /* The form asks for line 15 with 1B to 1E only; 1A needs none. */
+    if LINE_14_OFFER_CODE in ('1B', '1C', '1D', '1E') then LINE_15_CONTRIB = EMPLOYEE_COST_MO;
+    else LINE_15_CONTRIB = .;
+    format LINE_15_CONTRIB 8.2;
   run;
 %mend aca_monthly;
 
@@ -171,14 +203,15 @@ so 1G is not used. Offers that depend on a condition (1J, 1K) are not covered.
 %mend aca_fte;
 
 /* The average of the 12 months decides, not any single month, and a fraction is
-   dropped. The law looks at the year before the reporting year; the files hold one
+   dropped: 49.995 is not 50. The 1E-9 only absorbs floating-point error, so an
+   average that is 50 on paper is not read as 49.99999999. The law looks at the year before the reporting year; the files hold one
    year only, so this uses the reporting year. */
 %macro aca_ale(fte=, out=, year=);
   proc sql;
     create table &out. as
     select &year. as REPORTING_YEAR,
            mean(TOTAL_FTE_UNITS) as AVG_FTE_UNITS format=8.2,
-           case when floor(round(mean(TOTAL_FTE_UNITS), 0.01)) >= 50 then 'Y' else 'N' end
+           case when floor(mean(TOTAL_FTE_UNITS) + 1e-9) >= 50 then 'Y' else 'N' end
              as IS_ALE length=1
     from &fte.;
   quit;

@@ -41,6 +41,14 @@ proc sql noprint;
     from GOLD.ale_determination;
 quit;
 
+/* Only a large employer files Form 1095-C; say so wherever the forms are listed. */
+%if &_is_ale. = Y %then %do;
+  %let FILING_NOTE = Large employer: a Form 1095-C is due for each employee listed.;
+%end;
+%else %do;
+  %let FILING_NOTE = Not a large employer: no Form 1095-C is due. The codes show what a form would say.;
+%end;
+
 /* ===========================================================================
    4.1  ODS EXCEL — MULTI-SHEET WORKBOOK
    =========================================================================== */
@@ -129,19 +137,21 @@ run;
 
 /* ---------------------------------------------------------------------------
    Sheet 3: Employee-Level 1095-C Detail
-   Employees who are full-time in at least one month: those a form is due for.
+   Employees who are full-time in at least one month. A form is due for them
+   only when the employer is large (FORM_1095C_DUE).
    --------------------------------------------------------------------------- */
 ods excel options(sheet_name='Employee 1095-C Detail' tab_color='cxFFC107');
 
 title1 "Employee-Level Form 1095-C Detail";
 title2 "Reporting Year: &G_ACA_REPORTING_YR. | Full-time in at least one month";
 footnote1 j=l height=8pt "&PRACTICE_NOTE.";
+footnote2 j=l height=8pt "&FILING_NOTE.";
 
 proc report data=GOLD.aca_1095c_determination (where=(ACA_FULLTIME_EMPLOYEE = 'Y')) nowd;
   columns EMPLOYEE_ID LAST_NAME FIRST_NAME STATE_CD JOB_CLASS EMP_STATUS
           ACA_FULLTIME_EMPLOYEE MONTHS_FULLTIME AVG_MONTHLY_HOURS
           LINE_14_OFFER_CODE LINE_16_SAFE_HBR
-          PLAN_CODE COVERAGE_TIER PENALTY_RISK_FLAG;
+          PLAN_CODE COVERAGE_TIER FORM_1095C_DUE PENALTY_RISK_FLAG;
 
   define EMPLOYEE_ID          / display 'Employee ID'
     style(column)=[width=12 background=cxF8F9FA];
@@ -159,6 +169,7 @@ proc report data=GOLD.aca_1095c_determination (where=(ACA_FULLTIME_EMPLOYEE = 'Y
     style(column)=[just=center width=10];
   define PLAN_CODE            / display 'Plan Code';
   define COVERAGE_TIER        / display 'Coverage Tier';
+  define FORM_1095C_DUE       / display 'Form Due?' style(column)=[just=center width=10];
   define PENALTY_RISK_FLAG    / display 'Penalty Risk?'
     style(column)=[just=center width=12];
 
@@ -248,7 +259,10 @@ ods pdf text =
 /* -------- Section 1: ALE Determination ---------------------------------- */
 ods proclabel "Section 1: ALE Determination";
 
+/* Titles and footnotes carry over between procedures: clear the wellness note
+   left by the last Excel sheet. */
 footnote1 j=l height=8pt "&PRACTICE_NOTE.";
+footnote2;
 title1 height=14pt "Section 1: Applicable Large Employer (ALE) Determination";
 title2 height=10pt
   "Average FTE of the 12 months: &_avg_fte. | ALE (average of 50 or more): &_is_ale.";
@@ -279,6 +293,7 @@ ods proclabel "Section 2: Form 1095-C Statistics";
 title1 height=14pt "Section 2: Form 1095-C — Offer of Coverage Statistics";
 title2 height=10pt
   "Employees who are full-time in at least one month. VARIES: the code changes during the year.";
+footnote2 j=l height=8pt "&FILING_NOTE.";
 
 proc report data=GOLD.aca_1095c_determination (where=(ACA_FULLTIME_EMPLOYEE = 'Y')) nowd
   style(report) = [rules=all frame=box]

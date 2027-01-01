@@ -14,6 +14,7 @@ Usage:   make sas-run PROGRAMS=tests/test_validate_ds.sas, on your computer.
          results/logs/tests/test_validate_ds.log; commit it as proof. Case 6 cancels the rest of
          the submission, so submit "proc printto; run;" afterwards to get the
          log back in SAS Studio. Not run in CI: CI has no SAS.
+EXPECT-LOG: 5 NOTE [test_validate_ds] PASS
 EXPECT-LOG: 3 WARNING [validate_ds]
 EXPECT-LOG: 1 ERROR [validate_ds] mode= must be ABORT or WARN
 EXPECT-LOG: 1 ERROR ABORT CANCEL

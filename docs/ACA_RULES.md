@@ -24,7 +24,8 @@ are set in [`pipeline_config.sas`](../src/pipeline/pipeline_config.sas).
 | Full-time equivalent (FTE) | Full-time people, plus part-time hours ÷ 120, counting at most 120 hours per person |
 | Applicable Large Employer (ALE) | The average FTE of the 12 months, rounded down, is 50 or more |
 | Offered or enrolled | Only if the coverage applies to every day of the month |
-| Form 1095-C is due | Full-time in any month of the year |
+| Form 1095-C is due | The employer is an ALE and the employee is full-time in any month of the year |
+| Offer test | In a month, all full-time employees but 5% (or but 5, if more) are offered coverage that includes dependents |
 | Exposed | Full-time in a month and no line 16 code fits |
 | Penalty risk | Exposed in any month, and the employer is an ALE |
 
@@ -40,6 +41,11 @@ are set in [`pipeline_config.sas`](../src/pipeline/pipeline_config.sas).
 | `1F` | Below minimum value |
 | `1H` | No offer, or not employed |
 
+### Line 15: What the Employee Pays
+
+With codes `1B` to `1E` only: the employee's monthly share of the cheapest employee-only plan with minimum
+value (`LINE_15_CONTRIB` in `GOLD.aca_1095c_monthly`). Blank with `1A`, `1F` and `1H`.
+
 ### Line 16: Why No Penalty Applies
 
 The first code that fits is used:
@@ -50,8 +56,8 @@ The first code that fits is used:
 | `2C` | Enrolled |
 | `2D` | Waiting period: a new employee whose offer starts by the first day of the fourth full month |
 | `2B` | Not full-time |
-| `2G` | Affordable by the federal poverty line: $101.94 a month or less |
-| `2H` | Affordable by rate of pay: at most 8.39% of the hourly rate × 130 |
+| `2G` | Affordable by the federal poverty line: $101.94 a month or less, in a month that passes the offer test |
+| `2H` | Affordable by rate of pay: at most 8.39% of the hourly rate × 130, in a month that passes the offer test |
 | blank | None fits |
 
 8.39% is the limit for plan year 2024. $101.94 is 8.39% of the 2023 poverty line of $14,580, divided by 12.
@@ -64,7 +70,12 @@ The first code that fits is used:
 - Plans count as fully insured, so `1G` is not used. Offers that depend on a condition (`1J`, `1K`), union
   plans (`2E`) and the W-2 safe harbor (`2F`) are not covered.
 - Hours are compared per month. The look-back method, which uses a past period, is not covered.
-- Line 15, the monthly cost, is not reported.
+- Payroll holds hours worked. The law counts hours of service, which include paid leave, so an employee on
+  paid leave can show as part-time here.
+- The rate of pay safe harbor uses the one `HOURLY_RATE` in payroll. The rule uses the lowest rate in the
+  month, and salaried employees are not covered.
+- Exposed is not a penalty. A §4980H(b) penalty needs an employee who got a premium tax credit, and the files
+  hold no such data (`SUBSIDY_ELIGIBLE` is read but not used); no penalty amount is worked out.
 - The legal limits on wellness incentives (30% of the cost of coverage, 50% with a tobacco program) are not
   tested, because the files hold no premiums. The tiers and dollar values are made up.
 

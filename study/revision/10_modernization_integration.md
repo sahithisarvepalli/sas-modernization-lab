@@ -17,6 +17,10 @@ handoff and an audit trail at each boundary.
 - **SAS to Python mapping** for migration work: DATA step to pandas, `PROC SQL` to SQL via
   SQLAlchemy, `PROC SORT NODUPKEY` to `drop_duplicates(subset=...)`, macros to functions.
   See [`sas-to-python-project-ideas/concept_1.md`](https://github.com/sahithisarvepalli/sas-to-python-project-ideas/blob/HEAD/concept_1.md).
+- **DS2 and FedSQL** are part of Base SAS 9.4 and also run in CAS. DS2 threads each see only their
+  own rows, so add up the partial totals ([e42](../examples/e42_ds2_packages_threads.sas)). FedSQL is
+  ANSI SQL: no remerge, no `CALCULATED`, single quotes for text
+  ([e43](../examples/e43_fedsql_vs_proc_sql.sas)).
 - **Parity check:** after migrating, compare SAS and Python outputs on the same input
   (topic 09). Without it, "migrated" is just a claim.
 

@@ -17,6 +17,8 @@ under [`../results/logs/tests/`](../results/logs/) as proof; CI then checks that
   header that the static checker requires.
 - Find code through `%sysget(PROJECT_ROOT)`, never a hardcoded path.
 - Print one `PASS` NOTE or `FAIL` ERROR line per case, as `test_validate_ds.sas` does.
+- Declare the number of `PASS` lines with `EXPECT-LOG: <n> NOTE [test_<what>] PASS`, so a
+  case that is dropped or never runs fails the log check.
 - Declare every `WARNING:` or `ERROR:` the test triggers on purpose with an `EXPECT-LOG:` line
   in the header, or the log check fails.
 - Commit it, then run `make sas-run`, which saves and commits the log

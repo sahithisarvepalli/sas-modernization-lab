@@ -43,6 +43,12 @@
              fpl_max=&G_FPL_COST_MAX., pay_pct=&G_AFFORDABLE_PCT.)
 
 %validate_key(ds=GOLD.aca_1095c_monthly, key=EMPLOYEE_ID MONTH_NUM, label=ACA 1095-C Monthly Gold)
+/* Control total: every employee gets exactly 12 months, none lost in the joins. */
+proc sql noprint;
+  select 12 * count(*) format=20. into :_emp_months trimmed from SILVER.hr_payroll_clean;
+quit;
+%validate_ds(ds=GOLD.aca_1095c_monthly, min=&_emp_months., max=&_emp_months.,
+  label=ACA 1095-C Monthly Gold: 12 months per employee)
 /* The feeds contradict each other in these cases, so no code would be right. */
 %validate_none(ds=GOLD.aca_1095c_monthly, label=Months with hours before the hire date,
   where=not EMPLOYED and HOURS_WORKED > 0)
@@ -50,6 +56,8 @@
   where=EMPLOYED and ENROLLED and not OFFERED)
 %validate_none(ds=GOLD.aca_1095c_monthly, label=Months without a line 14 code,
   where=missing(LINE_14_OFFER_CODE))
+%validate_none(ds=GOLD.aca_1095c_monthly, label=Months coded 1B to 1E without a line 15 amount,
+  where=LINE_14_OFFER_CODE in ('1B', '1C', '1D', '1E') and missing(LINE_15_CONTRIB))
 
 /* ============================================================
    3.2  EMPLOYER SIZE: FTE PER MONTH, THEN THE YEARLY AVERAGE
@@ -127,6 +135,9 @@ proc sql;
          e.LINE_14_OFFER_CODE, put(e.LINE_14_OFFER_CODE, $line14d.) as LINE_14_DESC length=80,
          e.LINE_16_SAFE_HBR,   put(e.LINE_16_SAFE_HBR,   $line16d.) as LINE_16_DESC length=60,
          e.MONTHS_EXPOSED,
+         /* Only a large employer (ALE) files Form 1095-C. */
+         case when "&_is_ale." = 'Y' and e.ACA_FULLTIME_EMPLOYEE = 'Y' then 'Y' else 'N' end
+           as FORM_1095C_DUE length=1,
          /* Only a large employer can owe a penalty (IRC 4980H). */
          case when "&_is_ale." = 'Y' and e.MONTHS_EXPOSED > 0 then 'Y' else 'N' end
            as PENALTY_RISK_FLAG length=1
@@ -209,8 +220,9 @@ run;
    3.6  GOLD LAYER SUMMARY  (written to the SAS log)
    ============================================================ */
 proc sql noprint;
-  select sum(ACA_FULLTIME_EMPLOYEE = 'Y'), sum(MONTHS_EXPOSED > 0), sum(PENALTY_RISK_FLAG = 'Y')
-    into :_forms trimmed, :_exposed trimmed, :_penalty trimmed
+  select sum(ACA_FULLTIME_EMPLOYEE = 'Y'), sum(FORM_1095C_DUE = 'Y'),
+         sum(MONTHS_EXPOSED > 0), sum(PENALTY_RISK_FLAG = 'Y')
+    into :_fulltime trimmed, :_forms trimmed, :_exposed trimmed, :_penalty trimmed
     from GOLD.aca_1095c_determination;
 quit;
 
@@ -223,7 +235,11 @@ proc sql noprint;
 quit;
 
 %AUDIT_LOG(step=GOLD_SUMMARY, status=SUCCESS,
-           msg=%str(Average FTE &_avg_fte., large employer &_is_ale., forms due &_forms., employees exposed &_exposed., at penalty risk &_penalty., line 14 months: &_codes.));
+           msg=%str(Average FTE &_avg_fte., large employer &_is_ale., full-time in a month &_fulltime., forms due &_forms., employees exposed &_exposed., at penalty risk &_penalty., line 14 months: &_codes.));
+
+/* The same totals on a line of their own, printed whatever G_LOG_LVL is.
+   run_pipeline.sas declares this line with EXPECT-LOG, so CI fails if they move. */
+%put NOTE: [GOLD_CONTROL] large employer &_is_ale., full-time in a month &_fulltime., forms due &_forms., employees exposed &_exposed., at penalty risk &_penalty., line 14 months: &_codes.;
 
 %validate_no_errors(label=Gold stage)
 %AUDIT_LOG(step=GOLD_STAGE_COMPLETE, status=SUCCESS,

@@ -8,6 +8,7 @@ Outputs: One "NOTE: [test_validation_checks] PASS ..." line per case, or an ERRO
          line with FAIL. The last case stops the program on purpose.
 Usage:   make sas-run PROGRAMS=tests/test_validation_checks.sas, on your computer.
          By hand: see tests/test_validate_ds.sas; the steps are the same.
+EXPECT-LOG: 12 NOTE [test_validation_checks] PASS
 EXPECT-LOG: 2 WARNING [validate_none]
 EXPECT-LOG: 3 WARNING [validate_key]
 EXPECT-LOG: 2 WARNING [validate_header]

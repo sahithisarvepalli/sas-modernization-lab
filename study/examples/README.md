@@ -53,7 +53,7 @@ belongs to. This works for any `.sas` file in the repo, not only the examples. C
 - has no program at the matching path;
 - sits beside its program instead of under `results/logs/`.
 
-An example with no log yet is only listed. Echoed source lines start with a line number, so
+An example with no log fails the check too, so an example that never ran cannot merge. Echoed source lines start with a line number, so
 `%put %str(E)RROR: ...;` in the code never counts; only real output does.
 
 **Saving logs.** Run `make sas-run`
@@ -184,7 +184,17 @@ In SAS Studio, use **Edit > Find** on `REMEMBER:` inside an open example.
 | e40 | [Read CSV and Excel files](e40_import_csv_xlsx.sas) | `PROC IMPORT` `GUESSINGROWS=`, DATA step `INFILE`, `DBMS=XLSX`, `LIBNAME XLSX` (writes to `ODA_HOME`) | Client member list | Integration | [answers](answers/e40.md) |
 | e41 | [Review a junior's program](e41_review_junior_program.sas) | Code review findings, rewrite with checks, [filled tech spec](e41_tech_spec.md) | Monthly paid by plan | SME and mentoring; documentation | [answers](answers/e41.md) |
 
-### Group G: Debug Drills
+### Group G: SAS 9.4 Languages That Also Run on Viya
+
+DS2 and FedSQL are part of Base SAS 9.4 and also run in CAS. Neither replaces the DATA step or
+`PROC SQL` for everyday work.
+
+| # | Title | Topic | Scenario | Skill | Questions |
+| --- | --- | --- | --- | --- | --- |
+| e42 | [Price claims in parallel](e42_ds2_packages_threads.sas) | `PROC DS2` packages, methods and threads; partial totals; `BY` without a sort; `DECIMAL` | Plan share of each claim | Data manipulation; optimize | [answers](answers/e42.md) |
+| e43 | [Rewrite a PROC SQL summary in FedSQL](e43_fedsql_vs_proc_sql.sas) | `PROC FEDSQL` quotes and `%TSLIT`, no remerge, `LIMIT`, `ANSIMODE` and missing values | Paid by plan | Data manipulation (SQL); validation | [answers](answers/e43.md) |
+
+### Group H: Debug Drills
 
 Short broken snippets in [`../debug_drills/drills.md`](../debug_drills/drills.md), with answers in
 [`../debug_drills/answers.md`](../debug_drills/answers.md). Predict the log first, then run.
