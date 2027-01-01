@@ -2,10 +2,10 @@ NOTE: PROCEDURE PRINTTO used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              114.73k
-      OS Memory           12196.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        24  Switch Count  0
+      memory              114.25k
+      OS Memory           11940.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        26  Switch Count  0
       Page Faults                       0
       Page Reclaims                     18
       Page Swaps                        0
@@ -16,44 +16,44 @@ NOTE: PROCEDURE PRINTTO used (Total process time):
       
 
 
-NOTE: [save_log] START tests/test_aca_rules commit=2b06a73a99d4b8755b1cf958a1dc5fc973736b60 sas=9.04.01M9P060525
+NOTE: [save_log] START tests/test_aca_rules commit=c4c41eca847b7467cde47de4a4d020958e3d62b9 sas=9.04.01M9P060525
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              414.25k
+      memory              414.60k
       OS Memory           12196.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        25  Switch Count  0
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        27  Switch Count  0
       Page Faults                       0
-      Page Reclaims                     44
+      Page Reclaims                     59
       Page Swaps                        0
-      Voluntary Context Switches        0
+      Voluntary Context Switches        1
       Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           0
       
 
 
-NOTE: [save_log] SOURCE tests/test_aca_rules.sas sha256=5fcb0ab119f3bf1488652357b085afd055328bf3010e124be5fff2aea9e27327
-NOTE: [save_log] SOURCE src/macros/aca_rules.sas sha256=d8f353b8fc24247a0499ac7a8e29786c466359d7574a6295ecfb7c9f4fd0caef
+NOTE: [save_log] SOURCE tests/test_aca_rules.sas sha256=6a930f5bab3d6224351e2b5aef4fd42397251e827a65232debc7748717d03bc1
+NOTE: [save_log] SOURCE src/macros/aca_rules.sas sha256=a681717a67c38164a4f13a9939e050df64da97ae4e2e3c8f8120e395965a5735
 NOTE: [save_log] SOURCE src/macros/logging.sas sha256=aa19db7435e30a12b38df2b29c86782f3c0641e32a5bc0627ffec4eb25be89ce
 NOTE: [save_log] SOURCE src/macros/validation.sas sha256=9036335251b7f4b418d013094dcb1b74e0b3c88bf48a160181d5d5bea10786ff
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.01 seconds
       system cpu time     0.00 seconds
-      memory              647.96k
+      memory              648.06k
       OS Memory           12452.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        26  Switch Count  0
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        28  Switch Count  0
       Page Faults                       0
-      Page Reclaims                     188
+      Page Reclaims                     194
       Page Swaps                        0
       Voluntary Context Switches        16
-      Involuntary Context Switches      0
+      Involuntary Context Switches      10
       Block Input Operations            0
-      Block Output Operations           8
+      Block Output Operations           0
       
 
 
@@ -62,34 +62,34 @@ NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              558.32k
+      memory              559.23k
       OS Memory           12712.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        27  Switch Count  2
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        29  Switch Count  2
       Page Faults                       0
-      Page Reclaims                     122
+      Page Reclaims                     128
       Page Swaps                        0
-      Voluntary Context Switches        8
-      Involuntary Context Switches      0
+      Voluntary Context Switches        11
+      Involuntary Context Switches      11
       Block Input Operations            0
-      Block Output Operations           264
+      Block Output Operations           272
       
 
 
 NOTE: The data set WORK.TA_OFFERS has 9 observations and 6 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.00 seconds
-      memory              526.62k
+      memory              527.53k
       OS Memory           12712.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        28  Switch Count  2
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        30  Switch Count  2
       Page Faults                       0
-      Page Reclaims                     81
+      Page Reclaims                     92
       Page Swaps                        0
-      Voluntary Context Switches        8
-      Involuntary Context Switches      0
+      Voluntary Context Switches        11
+      Involuntary Context Switches      10
       Block Input Operations            0
       Block Output Operations           264
       
@@ -100,17 +100,17 @@ NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              526.62k
+      memory              527.64k
       OS Memory           12712.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        29  Switch Count  2
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        31  Switch Count  2
       Page Faults                       0
       Page Reclaims                     78
       Page Swaps                        0
-      Voluntary Context Switches        8
-      Involuntary Context Switches      0
+      Voluntary Context Switches        11
+      Involuntary Context Switches      11
       Block Input Operations            0
-      Block Output Operations           272
+      Block Output Operations           264
       
 
 
@@ -118,16 +118,16 @@ NOTE: The data set WORK.TA_EXPECTED has 120 observations and 4 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              536.92k
+      system cpu time     0.01 seconds
+      memory              537.82k
       OS Memory           12712.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        30  Switch Count  2
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        32  Switch Count  2
       Page Faults                       0
-      Page Reclaims                     78
+      Page Reclaims                     86
       Page Swaps                        0
-      Voluntary Context Switches        8
-      Involuntary Context Switches      0
+      Voluntary Context Switches        11
+      Involuntary Context Switches      10
       Block Input Operations            0
       Block Output Operations           264
       
@@ -138,55 +138,59 @@ NOTE: The data set WORK._ACA_HOURS has 120 observations and 10 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
-      system cpu time     0.01 seconds
-      memory              854.28k
+      system cpu time     0.00 seconds
+      memory              855.78k
       OS Memory           12972.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        31  Switch Count  2
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        33  Switch Count  2
       Page Faults                       0
       Page Reclaims                     148
       Page Swaps                        0
-      Voluntary Context Switches        8
-      Involuntary Context Switches      0
+      Voluntary Context Switches        11
+      Involuntary Context Switches      11
       Block Input Operations            0
       Block Output Operations           264
       
 
 NOTE: Table WORK._ACA_JOINED created, with 120 rows and 18 columns.
 
+NOTE: Table WORK._ACA_OFFER_TEST created, with 12 rows and 3 columns.
+
+NOTE: Table WORK._ACA_TESTED created, with 120 rows and 19 columns.
+
 NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.01 seconds
-      user cpu time       0.02 seconds
-      system cpu time     0.00 seconds
-      memory              16002.71k
+      real time           0.04 seconds
+      user cpu time       0.03 seconds
+      system cpu time     0.01 seconds
+      memory              16004.32k
       OS Memory           29180.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        32  Switch Count  2
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        34  Switch Count  6
       Page Faults                       0
-      Page Reclaims                     1343
+      Page Reclaims                     1803
       Page Swaps                        0
-      Voluntary Context Switches        39
-      Involuntary Context Switches      2
+      Voluntary Context Switches        86
+      Involuntary Context Switches      48
       Block Input Operations            0
-      Block Output Operations           280
+      Block Output Operations           816
       
 
 
-NOTE: There were 120 observations read from the data set WORK._ACA_JOINED.
-NOTE: The data set WORK.TA_MONTHLY has 120 observations and 21 variables.
+NOTE: There were 120 observations read from the data set WORK._ACA_TESTED.
+NOTE: The data set WORK.TA_MONTHLY has 120 observations and 23 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
-      system cpu time     0.00 seconds
-      memory              863.45k
+      system cpu time     0.01 seconds
+      memory              896.04k
       OS Memory           16556.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        33  Switch Count  2
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        35  Switch Count  2
       Page Faults                       0
-      Page Reclaims                     133
+      Page Reclaims                     131
       Page Swaps                        0
-      Voluntary Context Switches        9
-      Involuntary Context Switches      0
+      Voluntary Context Switches        10
+      Involuntary Context Switches      3
       Block Input Operations            0
       Block Output Operations           264
       
@@ -195,17 +199,17 @@ NOTE: Table WORK.TA_YEARLY created, with 10 rows and 7 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.01 seconds
+      user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              12333.40k
-      OS Memory           26556.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        34  Switch Count  2
+      memory              12346.12k
+      OS Memory           26300.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        36  Switch Count  2
       Page Faults                       0
-      Page Reclaims                     277
+      Page Reclaims                     263
       Page Swaps                        0
-      Voluntary Context Switches        17
-      Involuntary Context Switches      0
+      Voluntary Context Switches        19
+      Involuntary Context Switches      11
       Block Input Operations            0
       Block Output Operations           280
       
@@ -214,17 +218,17 @@ NOTE: Table WORK.TA_FTE created, with 12 rows and 5 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.00 seconds
-      memory              5549.82k
+      memory              5550.59k
       OS Memory           21420.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        35  Switch Count  2
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        37  Switch Count  2
       Page Faults                       0
-      Page Reclaims                     232
+      Page Reclaims                     230
       Page Swaps                        0
-      Voluntary Context Switches        19
-      Involuntary Context Switches      0
+      Voluntary Context Switches        21
+      Involuntary Context Switches      14
       Block Input Operations            0
       Block Output Operations           264
       
@@ -233,15 +237,15 @@ NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              5772.01k
-      OS Memory           21424.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        36  Switch Count  0
+      memory              5768.42k
+      OS Memory           21680.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        38  Switch Count  0
       Page Faults                       0
       Page Reclaims                     170
       Page Swaps                        0
       Voluntary Context Switches        0
-      Involuntary Context Switches      0
+      Involuntary Context Switches      1
       Block Input Operations            0
       Block Output Operations           16
       
@@ -249,17 +253,17 @@ NOTE: PROCEDURE SQL used (Total process time):
 NOTE: [test_aca_rules] PASS A1 chose employee-only but was offered family at low cost
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.00 seconds
       memory              5775.51k
-      OS Memory           21424.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        37  Switch Count  0
+      OS Memory           21680.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        39  Switch Count  0
       Page Faults                       0
       Page Reclaims                     162
       Page Swaps                        0
       Voluntary Context Switches        0
-      Involuntary Context Switches      1
+      Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           16
       
@@ -270,9 +274,9 @@ NOTE: PROCEDURE SQL used (Total process time):
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
       memory              5775.51k
-      OS Memory           21424.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        38  Switch Count  0
+      OS Memory           21680.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        40  Switch Count  0
       Page Faults                       0
       Page Reclaims                     162
       Page Swaps                        0
@@ -287,10 +291,10 @@ NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              5775.51k
-      OS Memory           21424.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        39  Switch Count  0
+      memory              5775.43k
+      OS Memory           21680.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        41  Switch Count  0
       Page Faults                       0
       Page Reclaims                     162
       Page Swaps                        0
@@ -303,12 +307,12 @@ NOTE: PROCEDURE SQL used (Total process time):
 NOTE: [test_aca_rules] PASS A4 part-time and enrolled
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.00 seconds
-      memory              5775.51k
-      OS Memory           21424.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        40  Switch Count  0
+      memory              5775.43k
+      OS Memory           21680.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        42  Switch Count  0
       Page Faults                       0
       Page Reclaims                     162
       Page Swaps                        0
@@ -321,17 +325,17 @@ NOTE: PROCEDURE SQL used (Total process time):
 NOTE: [test_aca_rules] PASS A5 left in August with coverage until September
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.01 seconds
-      system cpu time     0.00 seconds
-      memory              5775.51k
-      OS Memory           21424.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        41  Switch Count  0
+      user cpu time       0.00 seconds
+      system cpu time     0.01 seconds
+      memory              5775.43k
+      OS Memory           21680.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        43  Switch Count  0
       Page Faults                       0
       Page Reclaims                     162
       Page Swaps                        0
       Voluntary Context Switches        0
-      Involuntary Context Switches      0
+      Involuntary Context Switches      1
       Block Input Operations            0
       Block Output Operations           16
       
@@ -339,12 +343,12 @@ NOTE: PROCEDURE SQL used (Total process time):
 NOTE: [test_aca_rules] PASS A6 hired in July with a waiting period
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.01 seconds
+      user cpu time       0.01 seconds
+      system cpu time     0.00 seconds
       memory              5775.51k
-      OS Memory           21424.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        42  Switch Count  0
+      OS Memory           21680.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        44  Switch Count  0
       Page Faults                       0
       Page Reclaims                     162
       Page Swaps                        0
@@ -359,10 +363,10 @@ NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              5775.51k
-      OS Memory           21424.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        43  Switch Count  0
+      memory              5775.46k
+      OS Memory           21680.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        45  Switch Count  0
       Page Faults                       0
       Page Reclaims                     162
       Page Swaps                        0
@@ -377,15 +381,15 @@ NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              5775.09k
-      OS Memory           21424.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        44  Switch Count  0
+      memory              5775.39k
+      OS Memory           21680.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        46  Switch Count  0
       Page Faults                       0
       Page Reclaims                     162
       Page Swaps                        0
       Voluntary Context Switches        0
-      Involuntary Context Switches      1
+      Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           16
       
@@ -395,15 +399,15 @@ NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.01 seconds
       system cpu time     0.00 seconds
-      memory              5775.09k
-      OS Memory           21424.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        45  Switch Count  0
+      memory              5775.46k
+      OS Memory           21680.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        47  Switch Count  0
       Page Faults                       0
       Page Reclaims                     162
       Page Swaps                        0
       Voluntary Context Switches        0
-      Involuntary Context Switches      1
+      Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           16
       
@@ -413,15 +417,51 @@ NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              5464.95k
-      OS Memory           21164.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        46  Switch Count  0
+      memory              5494.21k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        48  Switch Count  0
+      Page Faults                       0
+      Page Reclaims                     53
+      Page Swaps                        0
+      Voluntary Context Switches        0
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           0
+      
+
+NOTE: [test_aca_rules] PASS line 15 only with codes 1B to 1E
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.01 seconds
+      memory              5464.45k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        49  Switch Count  0
+      Page Faults                       0
+      Page Reclaims                     52
+      Page Swaps                        0
+      Voluntary Context Switches        0
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           0
+      
+
+NOTE: [test_aca_rules] PASS line 15 of a 1E month is the cost of 150
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              5465.09k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        50  Switch Count  0
       Page Faults                       0
       Page Reclaims                     56
       Page Swaps                        0
       Voluntary Context Switches        0
-      Involuntary Context Switches      1
+      Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           0
       
@@ -431,10 +471,10 @@ NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              5462.59k
-      OS Memory           21164.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        47  Switch Count  0
+      memory              5461.70k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        51  Switch Count  0
       Page Faults                       0
       Page Reclaims                     52
       Page Swaps                        0
@@ -447,12 +487,12 @@ NOTE: PROCEDURE SQL used (Total process time):
 NOTE: [test_aca_rules] PASS yearly status of someone who left
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.00 seconds
+      user cpu time       0.01 seconds
       system cpu time     0.00 seconds
-      memory              5460.79k
-      OS Memory           21164.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        48  Switch Count  0
+      memory              5459.82k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        52  Switch Count  0
       Page Faults                       0
       Page Reclaims                     52
       Page Swaps                        0
@@ -467,10 +507,28 @@ NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              5460.60k
-      OS Memory           21164.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        49  Switch Count  0
+      memory              5459.75k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        53  Switch Count  0
+      Page Faults                       0
+      Page Reclaims                     52
+      Page Swaps                        0
+      Voluntary Context Switches        0
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           0
+      
+
+NOTE: [test_aca_rules] PASS a part-time employee gets no form
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              5467.12k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        54  Switch Count  0
       Page Faults                       0
       Page Reclaims                     52
       Page Swaps                        0
@@ -480,38 +538,20 @@ NOTE: PROCEDURE SQL used (Total process time):
       Block Output Operations           0
       
 
-NOTE: [test_aca_rules] PASS a part-time employee gets no form
-NOTE: PROCEDURE SQL used (Total process time):
-      real time           0.00 seconds
-      user cpu time       0.00 seconds
-      system cpu time     0.01 seconds
-      memory              5468.04k
-      OS Memory           21164.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        50  Switch Count  0
-      Page Faults                       0
-      Page Reclaims                     53
-      Page Swaps                        0
-      Voluntary Context Switches        0
-      Involuntary Context Switches      0
-      Block Input Operations            0
-      Block Output Operations           0
-      
-
 NOTE: [test_aca_rules] PASS a blank line 16 all year stays blank
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              5466.90k
-      OS Memory           21164.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        51  Switch Count  0
+      memory              5465.20k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        55  Switch Count  0
       Page Faults                       0
       Page Reclaims                     52
       Page Swaps                        0
       Voluntary Context Switches        0
-      Involuntary Context Switches      0
+      Involuntary Context Switches      1
       Block Input Operations            0
       Block Output Operations           0
       
@@ -521,10 +561,10 @@ NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              5466.90k
-      OS Memory           21164.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        52  Switch Count  0
+      memory              5465.12k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        56  Switch Count  0
       Page Faults                       0
       Page Reclaims                     52
       Page Swaps                        0
@@ -535,36 +575,229 @@ NOTE: PROCEDURE SQL used (Total process time):
       
 
 NOTE: [test_aca_rules] PASS FTE in February
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              5463.78k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        57  Switch Count  0
+      Page Faults                       0
+      Page Reclaims                     52
+      Page Swaps                        0
+      Voluntary Context Switches        0
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           0
+      
 
-NOTE: The data set WORK.TA_LARGE has 12 observations and 2 variables.
-NOTE: The data set WORK.TA_SMALL has 12 observations and 2 variables.
+NOTE: [test_aca_rules] PASS the ten employees pass the offer test every month
+
+NOTE: The data set WORK.TB_PAYROLL has 7 observations and 16 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.01 seconds
+      memory              529.14k
+      OS Memory           16296.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        58  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     78
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      1
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+
+NOTE: The data set WORK.TB_OFFERS has 1 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.01 seconds
+      system cpu time     0.00 seconds
+      memory              520.34k
+      OS Memory           16296.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        59  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     78
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+
+NOTE: The data set WORK.TB_ENROLLMENTS has 0 observations and 5 variables.
 NOTE: DATA statement used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              796.78k
-      OS Memory           16300.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        53  Switch Count  4
+      memory              521.34k
+      OS Memory           16296.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        60  Switch Count  2
       Page Faults                       0
-      Page Reclaims                     142
+      Page Reclaims                     86
       Page Swaps                        0
-      Voluntary Context Switches        16
+      Voluntary Context Switches        12
+      Involuntary Context Switches      12
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+
+NOTE: There were 7 observations read from the data set WORK.TB_PAYROLL.
+NOTE: The data set WORK._ACA_HOURS has 84 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              847.50k
+      OS Memory           16556.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        61  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     111
+      Page Swaps                        0
+      Voluntary Context Switches        9
       Involuntary Context Switches      1
       Block Input Operations            0
-      Block Output Operations           528
+      Block Output Operations           264
+      
+
+NOTE: Table WORK._ACA_JOINED created, with 84 rows and 18 columns.
+
+NOTE: Table WORK._ACA_OFFER_TEST created, with 12 rows and 3 columns.
+
+NOTE: Table WORK._ACA_TESTED created, with 84 rows and 19 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.04 seconds
+      user cpu time       0.01 seconds
+      system cpu time     0.01 seconds
+      memory              15690.15k
+      OS Memory           29436.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        62  Switch Count  6
+      Page Faults                       0
+      Page Reclaims                     1164
+      Page Swaps                        0
+      Voluntary Context Switches        71
+      Involuntary Context Switches      26
+      Block Input Operations            0
+      Block Output Operations           808
+      
+
+
+NOTE: There were 84 observations read from the data set WORK._ACA_TESTED.
+NOTE: The data set WORK.TB_MONTHLY has 84 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              906.70k
+      OS Memory           16556.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        63  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     108
+      Page Swaps                        0
+      Voluntary Context Switches        8
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              5462.65k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        64  Switch Count  0
+      Page Faults                       0
+      Page Reclaims                     52
+      Page Swaps                        0
+      Voluntary Context Switches        0
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           0
+      
+
+NOTE: [test_aca_rules] PASS six of seven without an offer fails the offer test
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              5495.28k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        65  Switch Count  0
+      Page Faults                       0
+      Page Reclaims                     52
+      Page Swaps                        0
+      Voluntary Context Switches        0
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           0
+      
+
+NOTE: [test_aca_rules] PASS no affordability code in a month that fails the offer test
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              5496.15k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        66  Switch Count  0
+      Page Faults                       0
+      Page Reclaims                     52
+      Page Swaps                        0
+      Voluntary Context Switches        0
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           0
+      
+
+NOTE: [test_aca_rules] PASS no offer and no safe harbor
+
+NOTE: The data set WORK.TA_LARGE has 12 observations and 2 variables.
+NOTE: The data set WORK.TA_SMALL has 12 observations and 2 variables.
+NOTE: The data set WORK.TA_EDGE has 12 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.01 seconds
+      system cpu time     0.01 seconds
+      memory              1146.87k
+      OS Memory           16816.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        67  Switch Count  6
+      Page Faults                       0
+      Page Reclaims                     206
+      Page Swaps                        0
+      Voluntary Context Switches        26
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           792
       
 
 NOTE: Table WORK.TA_LARGE_ALE created, with 1 rows and 3 columns.
 
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
-      user cpu time       0.01 seconds
+      user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              5490.09k
-      OS Memory           21164.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        54  Switch Count  2
+      memory              5490.57k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        68  Switch Count  2
       Page Faults                       0
       Page Reclaims                     116
       Page Swaps                        0
@@ -580,10 +813,10 @@ NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              5490.09k
-      OS Memory           21164.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        55  Switch Count  2
+      memory              5490.70k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        69  Switch Count  2
       Page Faults                       0
       Page Reclaims                     116
       Page Swaps                        0
@@ -593,19 +826,38 @@ NOTE: PROCEDURE SQL used (Total process time):
       Block Output Operations           264
       
 
+NOTE: Table WORK.TA_EDGE_ALE created, with 1 rows and 3 columns.
+
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.01 seconds
+      system cpu time     0.00 seconds
+      memory              5490.57k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        70  Switch Count  2
+      Page Faults                       0
+      Page Reclaims                     116
+      Page Swaps                        0
+      Voluntary Context Switches        9
+      Involuntary Context Switches      1
+      Block Input Operations            0
+      Block Output Operations           264
+      
+
 NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              5456.81k
-      OS Memory           21164.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        56  Switch Count  0
+      memory              5455.81k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        71  Switch Count  0
       Page Faults                       0
       Page Reclaims                     52
       Page Swaps                        0
       Voluntary Context Switches        0
-      Involuntary Context Switches      1
+      Involuntary Context Switches      0
       Block Input Operations            0
       Block Output Operations           0
       
@@ -615,10 +867,10 @@ NOTE: PROCEDURE SQL used (Total process time):
       real time           0.00 seconds
       user cpu time       0.00 seconds
       system cpu time     0.00 seconds
-      memory              5456.81k
-      OS Memory           21164.00k
-      Timestamp           12/23/2026 09:39:13 AM
-      Step Count                        57  Switch Count  0
+      memory              5455.81k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        72  Switch Count  0
       Page Faults                       0
       Page Reclaims                     52
       Page Swaps                        0
@@ -629,5 +881,23 @@ NOTE: PROCEDURE SQL used (Total process time):
       
 
 NOTE: [test_aca_rules] PASS average of 49.99 is not
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      user cpu time       0.00 seconds
+      system cpu time     0.00 seconds
+      memory              5455.81k
+      OS Memory           21420.00k
+      Timestamp           01/01/2027 06:20:21 AM
+      Step Count                        73  Switch Count  0
+      Page Faults                       0
+      Page Reclaims                     52
+      Page Swaps                        0
+      Voluntary Context Switches        0
+      Involuntary Context Switches      0
+      Block Input Operations            0
+      Block Output Operations           0
+      
+
+NOTE: [test_aca_rules] PASS average of 49.995 is not
 NOTE: [save_log] END tests/test_aca_rules
 
